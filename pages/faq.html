@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - Component Taxonomy Architecture | SLDS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand': { 50: '#f0f4ff', 100: '#e1e9ff', 500: '#667eea', 600: '#5a67d8', 700: '#4c51bf' },
+                        'success': { 500: '#38a169', 600: '#319795' },
+                        'warning': { 500: '#f6ad55' },
+                        'error': { 500: '#e53e3e' }
+                    },
+                    fontFamily: { 'inter': ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="../styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="top-navigation">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="../index.html" class="logo-link">
+                    <img src="../images/sf-logo.png" alt="Salesforce Logo" class="salesforce-logo">
+                </a>
+            </div>
+            <ul class="nav-list">
+                <li><a href="architecture.html" class="nav-link">Architecture</a></li>
+                <li><a href="schema-guide.html" class="nav-link">Schema Guide</a></li>
+                <li><a href="interactive-states.html" class="nav-link">Interactive States</a></li>
+                <li class="nav-dropdown">
+                    <span class="nav-link nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Pilot Components</span>
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="component-explorer.html">View all</a></li>
+                        <li><a href="components/accordions.html">Accordions</a></li>
+                        <li><a href="components/avatar.html">Avatar</a></li>
+                        <li><a href="components/badges.html">Badges</a></li>
+                        <li><a href="components/buttons.html">Buttons</a></li>
+                        <li><a href="components/popovers.html">Popovers</a></li>
+                        <li><a href="components/text-inputs.html">Text Inputs</a></li>
+                        <li><a href="components/toggle-switch.html">Toggle Switch</a></li>
+                        <li><a href="components/toast.html">Toast</a></li>
+                    </ul>
+                </li>
+                <li class="nav-dropdown">
+                    <span class="nav-link nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Resources</span>
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="glossary.html">Glossary</a></li>
+                        <li><a href="axis-index.html">Axis Index</a></li>
+                        <li><a href="faq.html" class="active">FAQs</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container">
+            <nav class="breadcrumb">
+                <a href="../index.html">Component Taxonomy Architecture</a>
+                <span>/</span>
+                <span>FAQ</span>
+            </nav>
+            <h1>Frequently Asked Questions</h1>
+            <p class="hero-subtitle">Component Taxonomy Architecture</p>
+            <p class="hero-description">
+                Common questions about the 3-Axis model, how it differs from other approaches, and how to use it.
+            </p>
+        </div>
+    </header>
+
+    <main>
+        <section class="section">
+            <div class="container faq-content">
+                <p>This FAQ explains the thinking behind our taxonomy model and how it supports a scalable, adaptable design system. The questions below address common points of confusion—why we use a dimensional approach, how it differs from traditional models, and how it responds to change over time. The goal is to make the structure of the system easier to understand, reason about, and evolve.</p>
+                <br>
+                <p><strong>Q: Why use Dimensional Taxonomy instead of Atomic Design?</strong></p>
+                <p class="faq-answer"><strong>A:</strong> Atomic Design is a useful conceptual framework for learning how interfaces are composed, but it breaks down as systems scale. Dimensional taxonomy is designed for enterprise design systems where components have multiple truths at once—structure, intent, behavior, constraints, and usage. Instead of forcing components into a single hierarchy, dimensional taxonomy allows each of these concerns to be modeled independently, making the system more resilient to change.</p>
+
+                <p><strong>Q: Why does biological taxonomy not work as a model for components?</strong></p>
+                <p class="faq-answer"><strong>A:</strong> Biological taxonomy assumes stable, mutually exclusive categories that evolve slowly over time. UI components do not behave this way. Components can change purpose, gain new capabilities, or be reused across entirely different contexts. Applying biological hierarchy to components creates rigidity, ambiguity, and frequent reclassification. Dimensional taxonomy better reflects the fluid, intentional nature of software systems.</p>
+
+                <p><strong>Q: What problem is this taxonomy actually solving?</strong></p>
+                <p class="faq-answer"><strong>A:</strong> It solves scale and ambiguity. As design systems grow, informal rules and naming conventions stop being sufficient. Dimensional taxonomy provides a shared, explicit model for understanding what components are, how they're used, and how they relate—without relying on fragile hierarchies or tribal knowledge.</p>
+
+                <p><strong>Q: Is taxonomy the same as documentation or site navigation?</strong></p>
+                <p class="faq-answer"><strong>A:</strong> No. Taxonomy is the underlying model, not the presentation layer. Documentation pages, navigation, filters, and search are expressions of the taxonomy. This separation allows the system structure to remain stable even as tools, sites, or organizational needs change.</p>
+
+                <p><strong>Q: Why use multiple lenses instead of a single hierarchy?</strong></p>
+                <p class="faq-answer"><strong>A:</strong> Components are multi-dimensional by nature. A single component can have a structural role, a functional intent, a visual treatment, and platform constraints—all at once. Multiple lenses allow each concern to be evaluated independently, avoiding the tradeoffs and contradictions inherent in single-axis hierarchies.</p>
+
+                <p><strong>Q: Why do we keep structure and intent separate?</strong></p>
+                <p class="faq-answer"><strong>A:</strong> Structure describes what a component is. Intent describes why it's used. Keeping them separate prevents false coupling. A component's structure may remain stable while its intent changes across contexts. Separating the two allows reuse, flexibility, and clearer decision-making without redefining the component itself.</p>
+
+                <p><strong>Q: What happens if a component changes behavior or gains a new capability?</strong></p>
+                <p class="faq-answer"><strong>A:</strong> The taxonomy does not break. The component remains the same structural entity, while its values within one or more lenses can be updated. This allows the system to evolve without requiring renaming, reorganization, or reclassification across the entire taxonomy.</p>
+
+                <p><strong>Q: What happens to the system if we change a value within any lens?</strong></p>
+                <p class="faq-answer"><strong>A:</strong> The change is contained to that lens. Other lenses remain unaffected because they are intentionally independent. This isolation prevents cascading updates and makes change safer, more predictable, and easier to document.</p>
+
+                <p><strong>Q: Does changing one lens affect other lenses?</strong></p>
+                <p class="faq-answer"><strong>A:</strong> No. Lenses are orthogonal by design. Each lens answers a different question, and changes in one do not force changes in others. This independence is what gives the taxonomy its resilience.</p>
+
+                <p><strong>Q: How does this taxonomy handle deprecations or migrations?</strong></p>
+                <p class="faq-answer"><strong>A:</strong> Deprecations are handled by updating or flagging lens values rather than restructuring the system. This makes transitions explicit and traceable, allowing old and new values to coexist during migrations without breaking documentation, tooling, or mental models.</p>
+
+                <p><strong>Q: Who is this taxonomy for?</strong></p>
+                <p class="faq-answer"><strong>A:</strong> It supports multiple audiences with a single model. Designers, engineers, content strategists, and tooling all rely on different aspects of the taxonomy. Most users interact with only the lenses relevant to their role, while the full model ensures consistency across the system.</p>
+
+                <p><strong>Q: Do teams need to understand the entire taxonomy to use the design system?</strong></p>
+                <p class="faq-answer"><strong>A:</strong> No. The taxonomy is designed for progressive disclosure. Teams only need to understand the parts relevant to their work. The full structure exists to support clarity and scalability, not to increase cognitive load.</p>
+
+                <p><strong>Q: How does this help teams move faster?</strong></p>
+                <p class="faq-answer"><strong>A:</strong> By reducing ambiguity. When intent, structure, and constraints are explicit, teams spend less time debating edge cases or reinventing solutions. Shared understanding leads to faster, more confident decisions.</p>
+
+                <p><strong>Q: Is this over-engineering for a design system?</strong></p>
+                <p class="faq-answer"><strong>A:</strong> Not for systems operating at scale. As teams, products, and requirements grow, the cost of not having a formal taxonomy becomes higher than the cost of maintaining one. Dimensional taxonomy is an investment in long-term stability and adaptability.</p>
+
+                <p><strong>Q: Why not rely on patterns instead of taxonomy?</strong></p>
+                <p class="faq-answer"><strong>A:</strong> Patterns describe solutions to recurring problems. Taxonomy describes the building blocks and constraints those solutions are made from. Patterns change more frequently; taxonomy ensures they are built on a stable, shared foundation.</p>
+
+                <p><strong>Q: How is this different from "just having good naming conventions"?</strong></p>
+                <p class="faq-answer"><strong>A:</strong> Naming conventions are outcomes, not systems. Without an underlying model, names drift and meanings blur over time. Taxonomy gives names structure, intent, and consistency, making them durable rather than stylistic.</p>
+
+                <p><strong>Q: What if this taxonomy turns out to be wrong?</strong></p>
+                <p class="faq-answer"><strong>A:</strong> That's expected. The taxonomy is designed to be corrected and refined without collapsing. Dimensional models allow iteration and learning without requiring wholesale rewrites, unlike rigid hierarchical systems.</p>
+
+                <p><strong>Q: How does this support AI-assisted design and development?</strong></p>
+                <p class="faq-answer"><strong>A:</strong> Dimensional taxonomies are inherently machine-readable. They enable structured reasoning, better filtering, and more reliable automation. This makes them foundational for AI-assisted workflows, not just documentation.</p>
+                
+                <p><strong>Q: What is the difference between an example and a variant?</strong></p>
+                <p class="faq-answer"><strong>A:</strong> A <strong>variant</strong> is a defined, supported form of a component. It is codified, documented, and intended to be used directly in production. Variants represent deliberate design and engineering decisions about how a component can change while remaining the same component.</p>
+                <p class="faq-answer">An <strong>example</strong> shows how one or more components can be composed or configured in context. Examples are illustrative, not prescriptive. From a Blueprint perspective, examples are closer to <strong>recipes or patterns</strong>—they demonstrate usage, intent, and interaction, but they are not standalone, reusable components.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>UX Foundations | SLDS | Built with Frustration and 💙.</p>
+            <div class="footer-nav">
+                <a href="../index.html">← Back to Overview</a>
+                <a href="architecture.html">View Architecture</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+</body>
+</html>

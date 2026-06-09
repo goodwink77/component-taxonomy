@@ -1,0 +1,288 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://design-system.example.com/schemas/component-taxonomy.json",
+  "title": "Component Taxonomy Metadata",
+  "type": "object",
+  "required": ["component", "taxonomy"],
+  "additionalProperties": false,
+
+  "properties": {
+    "component": {
+      "type": "object",
+      "required": ["id", "name", "description", "version"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Stable, machine-readable component identifier"
+        },
+        "name": {
+          "type": "string",
+          "description": "Human-readable component name"
+        },
+        "description": {
+          "type": "string",
+          "description": "Conceptual description of the component"
+        },
+        "version": {
+          "type": "string",
+          "description": "Metadata schema version for this component"
+        },
+        "related": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Optional list of similar or related component names or ids for cross-referencing",
+          "minItems": 0
+        }
+      }
+    },
+
+    "taxonomy": {
+      "type": "object",
+      "required": ["core", "design", "context"],
+      "additionalProperties": false,
+      "properties": {
+        "core": {
+          "type": "object",
+          "required": ["universal", "functionalGroup", "structure"],
+          "additionalProperties": false,
+          "properties": {
+            "universal": {
+              "type": "string",
+              "enum": ["standard", "system-specific"],
+              "description": "Whether the component is universal or system-specific"
+            },
+            "functionalGroup": {
+              "type": "string",
+              "enum": [
+                "actions & menus",
+                "containers",
+                "images (Visuals)",
+                "input",
+                "forms",
+                "navigation",
+                "notifications",
+                "progress",
+                "tables & trees"
+              ],
+              "description": "Functional grouping for categorization only"
+            },
+            "structure": {
+              "type": "string",
+              "enum": ["atomic", "compound", "recipe"],
+              "description": "Structural complexity of the component"
+            }
+          }
+        },
+
+        "design": {
+          "type": "object",
+          "required": ["variants", "styles", "sizes", "content", "states"],
+          "additionalProperties": false,
+          "properties": {
+            "variants": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Visual or structural variants of the component"
+            },
+            "styles": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Stylistic treatments independent of variants"
+            },
+            "sizes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": ["xx-small", "x-small", "small", "medium", "large", "x-large"  ]
+              },
+              "description": "Supported component sizes"
+            },
+            "content": {
+              "type": "object",
+              "additionalProperties": false,
+              "description": "Agnostic content model; component-specific content goes in extensions.",
+              "properties": {
+                "label": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "required": { "type": "boolean" },
+                    "maxLength": { "type": "integer" }
+                  },
+                  "description": "Label. Required/optional and max length when applicable."
+                },
+                "icon": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "supported": { "type": "boolean" },
+                    "positions": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": ["leading", "trailing", "only"]
+                      }
+                    },
+                    "optional": { "type": "boolean" }
+                  },
+                  "description": "Icon support and positions."
+                },
+                "supportText": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "supported": { "type": "boolean" }
+                  },
+                  "description": "Helper or support text. Component-specific options go in extensions."
+                },
+                "header": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "optional": { "type": "boolean" }
+                  },
+                  "description": "Header region (e.g. popover, modal). Optional when present."
+                },
+                "body": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "required": { "type": "boolean" }
+                  },
+                  "description": "Body/content region. Required when present."
+                },
+                "footer": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "optional": { "type": "boolean" }
+                  },
+                  "description": "Footer region. Optional when present."
+                },
+                "closeButton": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "required": { "type": "boolean" }
+                  },
+                  "description": "Close/dismiss button. Required when present."
+                },
+                "badge": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "optional": { "type": "boolean" }
+                  },
+                  "description": "Badge (e.g. status, category). Optional when present."
+                },
+                "extensions": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "description": "Component-specific content; keys and structure defined per component (e.g. nested, nubbin, inputType, overflowMenu)."
+                }
+              }
+            },
+            "states": {
+              "type": "object",
+              "description": "Interactive states grouped by category. Definitions (description, appliesTo, persistence) are in components/interactive_states.json.",
+              "additionalProperties": false,
+              "properties": {
+                "core": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": ["enabled", "hover", "focus", "focusVisible", "focusWithin", "pressed", "active", "disabled"]
+                  },
+                  "description": "Foundational interactive behaviors (interactive_states.json core)"
+                },
+                "functional": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": ["selected", "toggled", "expandedCollapsed", "readOnly", "viewOnly", "unsavedDirty", "paused"]
+                  },
+                  "description": "Contextual, component-specific states (interactive_states.json functional)"
+                },
+                "systemDriven": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": ["loading", "visible", "hidden", "autoDismiss", "triggered", "persistent", "completed", "inProgress", "info", "errorFailure", "success", "warning", "empty", "required"]
+                  },
+                  "description": "System-triggered or feedback states (interactive_states.json systemDriven)"
+                }
+              }
+            }
+          }
+        },
+
+        "context": {
+          "type": "object",
+          "required": ["themes", "modes", "implementations"],
+          "additionalProperties": false,
+          "properties": {
+            "themes": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Design themes in which the component exists"
+            },
+            "modes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": ["light", "dark", "compact", "cozy"]
+              },
+              "description": "Context or density modes"
+            },
+            "implementations": {
+              "type": "object",
+              "required": ["blueprints", "lbc", "platformApi"],
+              "additionalProperties": false,
+              "properties": {
+                "blueprints": {
+                  "type": "object",
+                  "required": ["ga"],
+                  "additionalProperties": false,
+                  "description": "Blueprints are always GA.",
+                  "properties": {
+                    "ga": {
+                      "type": "boolean",
+                      "const": true,
+                      "description": "Blueprints are always GA; INT is not applicable."
+                    }
+                  }
+                },
+                "lbc": {
+                  "type": "object",
+                  "required": ["ga", "int"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "ga": { "type": "boolean" },
+                    "int": { "type": "boolean" }
+                  }
+                },
+                "platformApi": {
+                  "type": "object",
+                  "required": ["supported"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "supported": { "type": "boolean" },
+                    "notes": { "type": "string" }
+                  }
+                },
+                "figma": {
+                  "type": "object",
+                  "description": "Figma Design Library availability.",
+                  "properties": {
+                    "ga": { "type": "boolean" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

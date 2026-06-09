@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive States - SLDS Taxonomy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand': {
+                            50: 'var(--slds-c-brand-blue-tint)',
+                            100: 'rgba(2, 42, 192, 0.12)',
+                            500: 'var(--slds-c-brand-primary)',
+                            600: 'var(--slds-c-brand-primary-hover)',
+                            700: 'var(--slds-c-brand-primary-active)'
+                        },
+                        'success': { 500: '#2e844a', 600: '#2d7d47' },
+                        'warning': { 500: '#fe9339' },
+                        'error': { 500: '#c23934' }
+                    },
+                    fontFamily: {
+                        'inter': [ 'var(--slds-font-ui)', 'sans-serif' ]
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="../styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .state-card {
+            background: var(--slds-card-gradient);
+            border: none;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--slds-card-shadow);
+            transition: box-shadow 0.2s;
+        }
+        .state-card:hover {
+            box-shadow: var(--slds-card-shadow);
+        }
+        .state-name-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .state-name-text {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #1e293b;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+        }
+        .state-badge-icon,
+        .state-card .badge-with-icon svg {
+            width: 1em;
+            height: 1em;
+            flex-shrink: 0;
+        }
+        .state-name {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+        }
+        /* Component examples: SLDS 2 Cosmos theme (only these examples) */
+        .visual-example {
+            background: var(--slds-c-background-primary);
+            border: 1px solid var(--slds-c-border-secondary);
+            border-radius: var(--slds-border-radius-medium);
+            padding: var(--slds-spacing-large);
+            margin: 1rem 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--slds-spacing-medium);
+            align-items: center;
+        }
+        main .benefit-card {
+            background: var(--slds-card-gradient);
+            border: none;
+            box-shadow: var(--slds-card-shadow);
+        }
+        .usage-notes-card {
+            background: var(--slds-card-gradient);
+            border: none;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: var(--slds-card-shadow);
+        }
+        .example-button {
+            padding: var(--slds-spacing-x-small) var(--slds-spacing-medium);
+            border-radius: var(--slds-border-radius-small);
+            font-weight: var(--slds-font-weight-medium);
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid;
+            font-family: var(--slds-font-ui);
+        }
+        .example-input {
+            padding: var(--slds-spacing-x-small) var(--slds-spacing-small);
+            border: 1px solid var(--slds-c-border-secondary);
+            border-radius: var(--slds-border-radius-small);
+            min-width: 200px;
+            color: var(--slds-c-text-primary);
+            font-family: var(--slds-font-ui);
+        }
+        .example-checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--slds-c-border-secondary);
+            border-radius: var(--slds-border-radius-small);
+            cursor: pointer;
+        }
+        .example-badge {
+            display: inline-block;
+            padding: var(--slds-spacing-xx-small) var(--slds-spacing-small);
+            border-radius: var(--slds-border-radius-small);
+            font-size: 0.875rem;
+            font-weight: var(--slds-font-weight-medium);
+            font-family: var(--slds-font-ui);
+        }
+        .example-progress {
+            width: 200px;
+            height: 8px;
+            background: var(--slds-c-border-tertiary);
+            border-radius: var(--slds-border-radius-small);
+            overflow: hidden;
+        }
+        .example-progress-bar {
+            height: 100%;
+            background: var(--slds-c-brand-primary);
+            transition: width 0.3s;
+        }
+        .example-progress-bar-paused {
+            width: 50%;
+            background: var(--slds-c-text-tertiary);
+        }
+        .example-label-inline {
+            margin-left: var(--slds-spacing-x-small);
+        }
+        .state-enabled .example-button {
+            background: var(--slds-c-brand-primary);
+            color: var(--slds-c-text-inverse);
+            border-color: var(--slds-c-brand-primary);
+        }
+        .state-hover .example-button:hover {
+            background: var(--slds-c-brand-primary-hover);
+            transform: translateY(-1px);
+            box-shadow: var(--slds-shadow-medium);
+        }
+        .state-focus .example-input:focus,
+        .state-focus .example-button:focus {
+            outline: 2px solid var(--slds-c-brand-primary);
+            outline-offset: 2px;
+        }
+        .state-focusVisible .example-button:focus-visible {
+            outline: 2px solid var(--slds-c-brand-primary);
+            outline-offset: 2px;
+        }
+        .example-combobox {
+            position: relative;
+            width: 250px;
+            border: 1px solid var(--slds-c-border-secondary);
+            border-radius: var(--slds-border-radius-small);
+            background: var(--slds-c-background-primary);
+        }
+        .example-combobox-input {
+            width: 100%;
+            padding: var(--slds-spacing-x-small) var(--slds-spacing-small);
+            border: none;
+            border-radius: var(--slds-border-radius-small);
+            outline: none;
+            color: var(--slds-c-text-primary);
+            font-family: var(--slds-font-ui);
+        }
+        .example-combobox-list {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            margin-top: var(--slds-spacing-xx-small);
+            background: var(--slds-c-background-primary);
+            border: 1px solid var(--slds-c-border-secondary);
+            border-radius: var(--slds-border-radius-small);
+            box-shadow: var(--slds-shadow-medium);
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        .example-combobox-list-item {
+            padding: var(--slds-spacing-x-small) var(--slds-spacing-small);
+            cursor: pointer;
+            border-bottom: 1px solid var(--slds-c-border-tertiary);
+            color: var(--slds-c-text-primary);
+        }
+        .example-combobox-list-item:last-child {
+            border-bottom: none;
+        }
+        .example-combobox-list-item:hover {
+            background: var(--slds-c-background-secondary);
+        }
+        .state-focusWithin .example-combobox:focus-within {
+            border-color: var(--slds-c-brand-primary);
+            box-shadow: 0 0 0 2px var(--slds-c-brand-blue-tint);
+        }
+        .state-focusWithin .example-combobox:focus-within .example-combobox-list {
+            display: block;
+        }
+        .state-focusWithin .example-combobox-list-item:focus,
+        .state-focusWithin .example-combobox-list-item.example-combobox-list-item-focused {
+            background: var(--slds-c-brand-blue-tint);
+            outline: none;
+        }
+        .state-pressed .example-button:active {
+            background: var(--slds-c-brand-primary-active);
+            transform: translateY(1px);
+        }
+        .example-tabs {
+            display: flex;
+            border-bottom: 2px solid var(--slds-c-border-secondary);
+            gap: 0;
+        }
+        .example-tab {
+            padding: var(--slds-spacing-small) var(--slds-spacing-large);
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid transparent;
+            cursor: pointer;
+            font-weight: var(--slds-font-weight-medium);
+            color: var(--slds-c-text-secondary);
+            transition: all 0.2s;
+            margin-bottom: -2px;
+            font-family: var(--slds-font-ui);
+        }
+        .example-tab:hover {
+            color: var(--slds-c-text-primary);
+            background: var(--slds-c-background-secondary);
+        }
+        .state-active .example-tab {
+            color: var(--slds-c-text-primary);
+        }
+        .state-active .example-tab.active {
+            color: var(--slds-c-brand-primary);
+            border-bottom-color: var(--slds-c-brand-primary);
+            font-weight: var(--slds-font-weight-bold);
+        }
+        .state-disabled .example-button,
+        .state-disabled .example-input {
+            opacity: 0.5;
+            cursor: not-allowed;
+            background: var(--slds-c-background-tertiary);
+            color: var(--slds-c-text-tertiary);
+        }
+        /* Checkbox selected state: by class so it can be toggled interactively */
+        .state-selected .example-checkbox.selected,
+        .example-checkbox.selected {
+            background: var(--slds-c-brand-primary);
+            border-color: var(--slds-c-brand-primary);
+            position: relative;
+        }
+        .state-selected .example-checkbox.selected::after,
+        .example-checkbox.selected::after {
+            content: '✓';
+            color: var(--slds-c-text-inverse);
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 14px;
+        }
+        .example-checkbox[role="checkbox"] {
+            cursor: pointer;
+        }
+        .functional-checkbox-label {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--slds-spacing-x-small);
+            cursor: pointer;
+        }
+        .example-toggle {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .example-toggle-switch {
+            position: relative;
+            width: 44px;
+            height: 24px;
+            background: var(--slds-c-border-primary);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .example-toggle-switch::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 20px;
+            height: 20px;
+            background: var(--slds-c-background-primary);
+            border-radius: 50%;
+            transition: transform 0.2s;
+            box-shadow: var(--slds-shadow-small);
+        }
+        /* Toggle on state: by class so it can be toggled interactively */
+        .state-toggled .example-toggle-switch.toggled,
+        .example-toggle-switch.toggled {
+            background: #2e844a;
+        }
+        .state-toggled .example-toggle-switch.toggled::after,
+        .example-toggle-switch.toggled::after {
+            transform: translateX(20px);
+        }
+        .example-toggle-switch[role="switch"] {
+            cursor: pointer;
+        }
+        .example-toggle-label {
+            font-size: 0.875rem;
+            color: var(--slds-c-text-primary);
+            font-weight: var(--slds-font-weight-medium);
+            font-family: var(--slds-font-ui);
+        }
+        .state-expandedCollapsed .example-button::after {
+            content: ' ▼';
+        }
+        .example-expand-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+        .example-expand-trigger[aria-expanded="true"]::after {
+            content: ' ▲';
+        }
+        .example-expand-trigger[aria-expanded="false"]::after {
+            content: ' ▼';
+        }
+        .example-expand-panel {
+            display: block;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            margin-top: var(--slds-spacing-xx-small);
+            min-width: 100%;
+            background: var(--slds-c-background-primary);
+            border: 1px solid var(--slds-c-border-secondary);
+            border-radius: var(--slds-border-radius-small);
+            box-shadow: var(--slds-shadow-medium);
+            z-index: 10;
+            padding: var(--slds-spacing-xx-small);
+        }
+        .example-expand-panel[hidden] {
+            display: none;
+        }
+        .example-expand-item {
+            padding: var(--slds-spacing-x-small) var(--slds-spacing-small);
+            cursor: pointer;
+            border-radius: var(--slds-border-radius-small);
+            color: var(--slds-c-text-primary);
+            font-family: var(--slds-font-ui);
+            font-size: 0.875rem;
+        }
+        .example-expand-item:hover {
+            background: var(--slds-c-background-secondary);
+        }
+        .example-expand-item:focus {
+            background: var(--slds-c-brand-blue-tint);
+            outline: none;
+        }
+        .state-readOnly .example-input {
+            background: var(--slds-c-background-secondary);
+            cursor: default;
+        }
+        .readonly-field-wrapper {
+            display: flex;
+            align-items: center;
+            gap: var(--slds-spacing-x-small);
+            position: relative;
+        }
+        .readonly-edit-icon {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            color: var(--slds-c-text-secondary);
+            flex-shrink: 0;
+            transition: color 0.2s;
+        }
+        .readonly-edit-icon:hover {
+            color: var(--slds-c-brand-primary);
+        }
+        .readonly-lock-icon {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            color: var(--slds-c-text-secondary);
+            flex-shrink: 0;
+            transition: color 0.2s;
+            display: none;
+        }
+        .readonly-lock-icon:hover {
+            color: var(--slds-c-brand-primary);
+        }
+        .readonly-field-wrapper.editable .readonly-edit-icon {
+            display: none;
+        }
+        .readonly-field-wrapper.editable .readonly-lock-icon {
+            display: block;
+        }
+        .viewonly-field-wrapper {
+            display: flex;
+            align-items: center;
+            gap: var(--slds-spacing-x-small);
+            position: relative;
+        }
+        .viewonly-content-box {
+            padding: var(--slds-spacing-x-small);
+            background: var(--slds-c-background-secondary);
+            border: 1px solid var(--slds-c-border-secondary);
+            border-radius: var(--slds-border-radius-small);
+            color: var(--slds-c-text-secondary);
+            flex: 1;
+        }
+        .viewonly-icon {
+            width: 20px;
+            height: 20px;
+            color: var(--slds-c-text-tertiary);
+            flex-shrink: 0;
+        }
+        .unsaveddirty-field-wrapper {
+            display: flex;
+            align-items: center;
+            gap: var(--slds-spacing-x-small);
+            position: relative;
+        }
+        .unsaveddirty-input {
+            border-color: var(--slds-c-border-secondary);
+            transition: border-color 0.2s;
+        }
+        .unsaveddirty-input.changed {
+            border-color: #fe9339;
+        }
+        .unsaveddirty-undo-icon {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            color: var(--slds-c-text-secondary);
+            flex-shrink: 0;
+            transition: color 0.2s;
+            display: none;
+        }
+        .unsaveddirty-undo-icon:hover {
+            color: var(--slds-c-brand-primary);
+        }
+        .unsaveddirty-field-wrapper.has-changes .unsaveddirty-undo-icon {
+            display: block;
+        }
+        .example-spinner {
+            width: 32px;
+            height: 32px;
+            border: 3px solid var(--slds-c-border-tertiary);
+            border-top-color: var(--slds-c-brand-primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .state-loading .example-button {
+            position: relative;
+            color: transparent;
+        }
+        .state-loading .example-button::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            top: 50%;
+            left: 50%;
+            margin-left: -8px;
+            margin-top: -8px;
+            border: 2px solid var(--slds-c-text-inverse);
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 0.6s linear infinite;
+        }
+        .state-visible .example-badge {
+            background: var(--slds-c-brand-primary);
+            color: var(--slds-c-text-inverse);
+        }
+        .state-hidden .example-badge {
+            display: none;
+        }
+        .state-completed .example-progress-bar {
+            width: 100%;
+            background: #2e844a;
+        }
+        .state-inProgress .example-progress-bar {
+            width: 60%;
+            background: var(--slds-c-brand-primary);
+        }
+        .state-errorFailure .example-badge {
+            background: #c23934;
+            color: var(--slds-c-text-inverse);
+        }
+        .example-file-upload {
+            background: var(--slds-c-background-primary);
+            border: 1px solid var(--slds-c-border-secondary);
+            border-radius: var(--slds-border-radius-medium);
+            padding: var(--slds-spacing-medium);
+            min-width: 320px;
+        }
+        .example-file-upload-header {
+            display: flex;
+            align-items: center;
+            gap: var(--slds-spacing-small);
+            margin-bottom: var(--slds-spacing-small);
+        }
+        .example-file-upload-icon {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+            color: var(--slds-c-text-secondary);
+        }
+        .example-file-upload-name {
+            flex: 1;
+            font-size: 0.875rem;
+            font-weight: var(--slds-font-weight-medium);
+            color: var(--slds-c-text-primary);
+            font-family: var(--slds-font-ui);
+        }
+        .example-file-upload-size {
+            font-size: 0.75rem;
+            color: var(--slds-c-text-secondary);
+        }
+        .example-file-upload-progress {
+            width: 100%;
+            height: 8px;
+            background: var(--slds-c-border-tertiary);
+            border-radius: var(--slds-border-radius-small);
+            overflow: hidden;
+            margin-bottom: var(--slds-spacing-x-small);
+        }
+        .example-file-upload-progress-bar {
+            height: 100%;
+            background: #c23934;
+            width: 65%;
+            transition: width 0.3s;
+        }
+        .example-file-upload-error {
+            display: flex;
+            align-items: center;
+            gap: var(--slds-spacing-x-small);
+            color: #c23934;
+            font-size: 0.75rem;
+            margin-top: var(--slds-spacing-x-small);
+        }
+        .example-file-upload-error-icon {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+        }
+        .state-success .example-badge {
+            background: #2e844a;
+            color: var(--slds-c-text-inverse);
+        }
+        .state-warning .example-badge {
+            background: #fe9339;
+            color: var(--slds-c-text-primary);
+        }
+        .state-info .example-badge {
+            background: var(--slds-c-brand-primary);
+            color: var(--slds-c-text-inverse);
+        }
+        .example-alert-banner {
+            display: flex;
+            align-items: center;
+            gap: var(--slds-spacing-small);
+            padding: var(--slds-spacing-small) var(--slds-spacing-medium);
+            background: var(--slds-c-brand-blue-tint);
+            border: 1px solid rgba(2, 42, 192, 0.2);
+            border-left: 4px solid var(--slds-c-brand-primary);
+            border-radius: var(--slds-border-radius-small);
+            color: var(--slds-c-brand-primary-active);
+            min-width: 320px;
+        }
+        .example-alert-banner-icon {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+            color: var(--slds-c-brand-primary);
+        }
+        .example-alert-banner-message {
+            flex: 1;
+            font-size: 0.875rem;
+            font-weight: var(--slds-font-weight-medium);
+            font-family: var(--slds-font-ui);
+        }
+        .example-toast {
+            display: flex;
+            align-items: center;
+            gap: var(--slds-spacing-small);
+            padding: var(--slds-spacing-small) var(--slds-spacing-medium);
+            background: #2e844a;
+            color: var(--slds-c-text-inverse);
+            border-radius: var(--slds-border-radius-small);
+            box-shadow: var(--slds-shadow-medium);
+            min-width: 280px;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            pointer-events: none;
+        }
+        .example-toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .example-toast-icon {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+        .example-toast-message {
+            flex: 1;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        .toast-close-btn:hover {
+            background: rgba(255, 255, 255, 0.2) !important;
+        }
+        .warning-toast .toast-close-btn:hover {
+            background: rgba(0, 0, 0, 0.1) !important;
+        }
+        .error-toast {
+            pointer-events: auto;
+        }
+        .success-toast {
+            pointer-events: auto;
+        }
+        .warning-toast {
+            pointer-events: auto;
+        }
+        .state-empty {
+            text-align: left;
+            color: var(--slds-c-text-tertiary);
+        }
+        .state-required .example-input {
+            border-color: #c23934;
+        }
+        .example-required-field {
+            display: flex;
+            flex-direction: column;
+            gap: var(--slds-spacing-x-small);
+            min-width: 280px;
+        }
+        .example-required-label {
+            font-size: 0.875rem;
+            font-weight: var(--slds-font-weight-medium);
+            color: var(--slds-c-text-primary);
+            display: flex;
+            align-items: center;
+            gap: var(--slds-spacing-xx-small);
+            font-family: var(--slds-font-ui);
+        }
+        .example-required-asterisk {
+            color: #c23934;
+            font-weight: var(--slds-font-weight-bold);
+        }
+        .example-required-help {
+            display: flex;
+            align-items: center;
+            gap: var(--slds-spacing-x-small);
+            color: #c23934;
+            font-size: 0.75rem;
+        }
+        .example-required-help-icon {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+        }
+        .example-avatar-container {
+            position: relative;
+            display: inline-block;
+        }
+        .example-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--slds-c-brand-primary) 0%, var(--slds-c-brand-primary-active) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--slds-c-text-inverse);
+            font-weight: var(--slds-font-weight-bold);
+            font-size: 1.125rem;
+            cursor: pointer;
+            border: 2px solid var(--slds-c-background-primary);
+            box-shadow: var(--slds-shadow-small);
+            font-family: var(--slds-font-ui);
+        }
+        .example-tooltip {
+            position: absolute;
+            bottom: calc(100% + 8px);
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--slds-c-text-primary);
+            color: var(--slds-c-text-inverse);
+            padding: var(--slds-spacing-x-small) var(--slds-spacing-small);
+            border-radius: var(--slds-border-radius-small);
+            font-size: 0.875rem;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            transform: translateX(-50%) translateY(-4px);
+            box-shadow: var(--slds-shadow-medium);
+            font-family: var(--slds-font-ui);
+        }
+        .example-tooltip::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 6px solid transparent;
+            border-top-color: var(--slds-c-text-primary);
+        }
+        .state-triggered .example-avatar-container:hover .example-tooltip {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+        .examples-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="top-navigation">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="../index.html" class="logo-link">
+                    <img src="../images/sf-logo.png" alt="Salesforce Logo" class="salesforce-logo">
+                </a>
+            </div>
+            <ul class="nav-list">
+                <li><a href="architecture.html" class="nav-link">Architecture</a></li>
+                <li><a href="schema-guide.html" class="nav-link">Schema Guide</a></li>
+                <li><a href="interactive-states.html" class="nav-link active">Interactive States</a></li>
+                <li class="nav-dropdown">
+                    <span class="nav-link nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Pilot Components</span>
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="component-explorer.html">View all</a></li>
+                        <li><a href="components/accordions.html">Accordions</a></li>
+                        <li><a href="components/avatar.html">Avatar</a></li>
+                        <li><a href="components/badges.html">Badges</a></li>
+                        <li><a href="components/buttons.html">Buttons</a></li>
+                        <li><a href="components/popovers.html">Popovers</a></li>
+                        <li><a href="components/text-inputs.html">Text Inputs</a></li>
+                        <li><a href="components/toggle-switch.html">Toggle Switch</a></li>
+                        <li><a href="components/toast.html">Toast</a></li>
+                    </ul>
+                </li>
+                <li class="nav-dropdown">
+                    <span class="nav-link nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Resources</span>
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="glossary.html">Glossary</a></li>
+                        <li><a href="axis-index.html">Axis Index</a></li>
+                        <li><a href="faq.html">FAQs</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container">
+            <nav class="breadcrumb">
+                <a href="../index.html">Component Taxonomy Architecture</a>
+                <span>/</span>
+                <span>Interactive States</span>
+            </nav>
+            <h1>Interactive States Guide</h1>
+            <p class="hero-subtitle">Comprehensive Reference for Component State Metadata</p>
+            <p class="hero-description">
+                Explore all interactive states available in the SLDS taxonomy system. Each state includes descriptions, use cases, visual examples, and component applications.
+            </p>
+        </div>
+    </header>
+
+    <main>
+        <!-- Introduction Section -->
+        <section class="section">
+            <div class="container">
+                <h2>Understanding Interactive States</h2>
+                <p class="section-intro">
+                    Interactive states are organized into three categories that reflect different aspects of component behavior and system feedback. This structure enables consistent implementation across all components and supports accessibility and user experience best practices.
+                </p>
+                
+                <div class="stats-grid" style="margin-top: 2rem;">
+                    <div class="stat-card">
+                        <div class="stat-number">8</div>
+                        <div class="stat-label">Core States</div>
+                        <div class="stat-description">Foundational interactive behaviors required for every interactive component</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">7</div>
+                        <div class="stat-label">Functional States</div>
+                        <div class="stat-description">Contextual and component-specific states reflecting role or status</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">14</div>
+                        <div class="stat-label">System-Driven States</div>
+                        <div class="stat-description">Triggered by application or system without direct user interaction</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Statefulness Section -->
+        <section class="section">
+            <div class="container">
+                <h2>Statefulness</h2>
+                <p class="section-intro">
+                    Stateful is a broad category in which a component holds and reflects its own state—whether that's selection, visibility, validity, or something else. That state influences the component's appearance, behavior, or both. In the SLDS context, this means the component visually and semantically reflects its current condition, whether selected, open, invalid, loading, or otherwise.
+                </p>
+
+                <div class="benefit-grid" style="margin-top: 2rem;">
+                    <div class="benefit-card">
+                        <div class="benefit-icon"><i data-lucide="message-circle" aria-hidden="true"></i></div>
+                        <h3>Why it matters</h3>
+                        <ul style="text-align: left; margin-top: 1rem; padding-left: 1.5rem; list-style: none;">
+                            <li style="margin-bottom: 0.5rem;">Communicates continuity to the user (e.g., remembering what was selected)</li>
+                            <li style="margin-bottom: 0.5rem;">Supports accessibility (e.g., using <code style="background: #f1f5f9; padding: 0.125rem 0.25rem; border-radius: 0.25rem; font-size: 0.875em;">aria-pressed="true"</code>)</li>
+                            <li>Enables data binding or system logic to respond (e.g., toggling a form section open)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div style="margin-top: 3rem;">
+                    <h3 style="font-size: 1.5rem; font-weight: 600; color: #1e293b; margin-bottom: 1.5rem;">Stateless vs. Stateful</h3>
+                    <div class="benefit-grid" style="grid-template-columns: repeat(2, 1fr); gap: 1.5rem;">
+                        <div class="benefit-card">
+                            <h4 style="font-size: 1.125rem; font-weight: 600; color: #1e293b; margin-bottom: 0.75rem;">Stateless</h4>
+                            <p style="color: #64748b; margin-bottom: 0.75rem;">Only responds to input but doesn't remember anything</p>
+                            <p style="font-size: 0.875rem; color: #94a3b8; font-style: italic;">Example: a plain button</p>
+                        </div>
+                        <div class="benefit-card">
+                            <h4 style="font-size: 1.125rem; font-weight: 600; color: #1e293b; margin-bottom: 0.75rem;">Stateful</h4>
+                            <p style="color: #64748b; margin-bottom: 0.75rem;">Remembers and reflects its current value or condition</p>
+                            <p style="font-size: 0.875rem; color: #94a3b8; font-style: italic;">Example: a toggle button that stays pressed</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 3rem;">
+                    <p style="color: #64748b; margin-bottom: 1.5rem;">
+                        A toggled component switches between two (or more) defined states, typically on/off, open/closed, or selected/unselected. It is inherently stateful, but not all stateful components are toggleable.
+                    </p>
+                </div>
+
+                <div style="margin-top: 3rem;">
+                    <h3 style="font-size: 1.5rem; font-weight: 600; color: #1e293b; margin-bottom: 1.5rem;">Examples of Toggled and Stateful</h3>
+                    <div style="overflow-x: auto; margin-top: 1.5rem;">
+                        <table style="width: 100%; border-collapse: collapse; background: white; border-radius: 0.5rem; overflow: hidden; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);">
+                            <thead>
+                                <tr style="background: #f8fafc; border-bottom: 2px solid #e2e8f0;">
+                                    <th style="padding: 1rem; text-align: left; font-weight: 600; color: #1e293b; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em;">Component</th>
+                                    <th style="padding: 1rem; text-align: center; font-weight: 600; color: #1e293b; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em;">Toggled?</th>
+                                    <th style="padding: 1rem; text-align: center; font-weight: 600; color: #1e293b; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em;">Stateful?</th>
+                                    <th style="padding: 1rem; text-align: left; font-weight: 600; color: #1e293b; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em;">State</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid #e2e8f0;">
+                                    <td style="padding: 1rem; color: #1e293b; font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace; font-size: 0.875rem;">lightning-button-stateful</td>
+                                    <td style="padding: 1rem; text-align: center; color: #10b981; font-weight: 600;">✅</td>
+                                    <td style="padding: 1rem; text-align: center; color: #10b981; font-weight: 600;">✅</td>
+                                    <td style="padding: 1rem; color: #64748b; font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace; font-size: 0.875rem;">pressed=true/false</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid #e2e8f0; background: #f8fafc;">
+                                    <td style="padding: 1rem; color: #1e293b; font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace; font-size: 0.875rem;">lightning-accordion-section</td>
+                                    <td style="padding: 1rem; text-align: center; color: #10b981; font-weight: 600;">✅</td>
+                                    <td style="padding: 1rem; text-align: center; color: #10b981; font-weight: 600;">✅</td>
+                                    <td style="padding: 1rem; color: #64748b; font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace; font-size: 0.875rem;">expanded=true/false</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid #e2e8f0;">
+                                    <td style="padding: 1rem; color: #1e293b; font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace; font-size: 0.875rem;">lightning-combobox</td>
+                                    <td style="padding: 1rem; text-align: center; color: #e53e3e; font-weight: 600;">❌</td>
+                                    <td style="padding: 1rem; text-align: center; color: #10b981; font-weight: 600;">✅</td>
+                                    <td style="padding: 1rem; color: #64748b; font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace; font-size: 0.875rem;">selectedItem, isOpen</td>
+                                </tr>
+                                <tr style="background: #f8fafc;">
+                                    <td style="padding: 1rem; color: #1e293b; font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace; font-size: 0.875rem;">lightning-input</td>
+                                    <td style="padding: 1rem; text-align: center; color: #e53e3e; font-weight: 600;">❌</td>
+                                    <td style="padding: 1rem; text-align: center; color: #10b981; font-weight: 600;">✅</td>
+                                    <td style="padding: 1rem; color: #64748b; font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace; font-size: 0.875rem;">value, valid/invalid</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Core States Section -->
+        <section class="section bg-light">
+            <div class="container">
+                <h2>Core States</h2>
+                <p class="section-intro">
+                    Core states are foundational interactive behaviors that every interactive component must support, regardless of complexity, context, or use case. They're required and establish the baseline for usability, accessibility, and consistency across the Salesforce ecosystem.
+                </p>
+
+                <div id="core-states-container">
+                    <!-- States will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Functional States Section -->
+        <section class="section">
+            <div class="container">
+                <h2>Functional States</h2>
+                <p class="section-intro">
+                    Functional states are contextual and component-specific. They reflect the role or status of a component during an interaction. These states are often tied to user intent and go beyond basic interactivity.
+                </p>
+
+                <div id="functional-states-container">
+                    <!-- States will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- System-Driven States Section -->
+        <section class="section bg-light">
+            <div class="container">
+                <h2>System-Driven States</h2>
+                <p class="section-intro">
+                    System-driven states are triggered by the application or underlying system, often without direct user interaction. They reflect system status or feedback, such as loading, success, or error conditions. These system-driven states are especially relevant in components like data tables, toast, and input. These components require async validation and accurate, timely, and sometimes interruptible feedback.
+                </p>
+                <p class="section-intro" style="margin-top: 1rem;">
+                    System-driven states often pair with Functional or Core states to create a full picture of a component's lifecycle—for example, a disabled button in a loading state with an error toast.
+                </p>
+
+                <div class="usage-notes-card" style="margin-top: 2.5rem;">
+                    <h3 style="font-size: 1.25rem; font-weight: 600; color: #1e293b; margin-bottom: 1rem;">Usage Notes</h3>
+                    <ul style="text-align: left; margin-top: 0.5rem; padding-left: 1.5rem; list-style: none; color: #64748b;">
+                        <li style="margin-bottom: 0.75rem;">These system-driven states don't reflect direct interaction states, but rather the status or lifecycle of the component.</li>
+                        <li style="margin-bottom: 0.75rem;">System-driven states often depend on smaller interactive elements, such as a dismiss button.</li>
+                        <li>System-driven states are especially important in asynchronous UI feedback and accessibility planning.</li>
+                    </ul>
+                </div>
+
+                <div id="system-states-container" style="margin-top: 2.5rem;">
+                    <!-- States will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Usage Guidelines Section -->
+        <section class="section">
+            <div class="container">
+                <h2>State Selection Guidelines</h2>
+                <div class="benefit-grid">
+                    <div class="benefit-card">
+                        <div class="benefit-icon"><i data-lucide="refresh-cw" aria-hidden="true"></i></div>
+                        <h3>Core States</h3>
+                        <p>Use states appropriate for component interactivity level. All interactive components should support at minimum: enabled, disabled, focus, and hover states.</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon"><i data-lucide="sliders" aria-hidden="true"></i></div>
+                        <h3>Functional States</h3>
+                        <p>Include states that match component purpose and user workflows. Consider the component's role in the interface and what contextual information it needs to convey.</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon"><i data-lucide="cpu" aria-hidden="true"></i></div>
+                        <h3>System-Driven States</h3>
+                        <p>Add states based on technical requirements and system feedback needs. These help communicate async operations, validation results, and system status.</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon"><i data-lucide="accessibility" aria-hidden="true"></i></div>
+                        <h3>Accessibility</h3>
+                        <p>Ensure all states are programmatically accessible. Use ARIA attributes, keyboard navigation, and screen reader announcements where appropriate.</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon"><i data-lucide="lock" aria-hidden="true"></i></div>
+                        <h3>Persistent States</h3>
+                        <p>States that maintain their value until explicitly changed by user action or system logic. Use for selections, toggles, validation status, and any state that should survive across interactions.</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon"><i data-lucide="timer" aria-hidden="true"></i></div>
+                        <h3>Ephemeral States</h3>
+                        <p>Temporary states that change automatically based on user interaction or system timing. Use for hover, focus, loading indicators, and other transient feedback that doesn't need to persist.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>UX Foundations | SLDS | Built with Frustration and 💙.</p>
+            <div class="footer-nav">
+                <a href="../index.html">← Back to Overview</a>
+                <a href="schema-guide.html">View Schema Guide</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Interactive states data - synced with interactive_states.json
+        const interactiveStates = {
+            "core": {
+                "about": "Core states are foundational interactive behaviors that every interactive component must support, regardless of complexity, context, or use case. They aren't optional and establish the baseline for usability, accessibility, and consistency across the Salesforce ecosystem.",
+                "enabled": {
+                    "description": "The default interactive state: ready for user input or action.",
+                    "appliesTo": "All interactive UI elements.",
+                    "examples": ["Button", "Input", "Checkbox"],
+                    "persistence": "persistent"
+                },
+                "hover": {
+                    "description": "The mouse pointer is resting over the component.",
+                    "appliesTo": "Pointer-based components.",
+                    "examples": ["Button", "Menu Item", "Link"],
+                    "persistence": "ephemeral"
+                },
+                "focus": {
+                    "description": "The component is currently receiving keyboard or screen reader input.",
+                    "appliesTo": "Inputs, links, and other focusable elements.",
+                    "examples": ["Input", "Button", "Textarea"],
+                    "persistence": "ephemeral"
+                },
+                "focusVisible": {
+                    "description": "A keyboard- or assistive-tech-specific version of focus that only displays when triggered by non-mouse input.",
+                    "appliesTo": "Inputs, links, and other focusable elements.",
+                    "examples": ["Input", "Button", "Textarea"],
+                    "persistence": "ephemeral"
+                },
+                "focusWithin": {
+                    "description": "Applies to a parent element when any of its child elements has focus. Useful for styling containers or groups.",
+                    "appliesTo": "Components with hidden content or interactive containers.",
+                    "examples": ["Accordion", "Combobox", "Dropdown"],
+                    "persistence": "ephemeral"
+                },
+                "pressed": {
+                    "description": "The component is actively being triggered via mouse or keyboard input.",
+                    "appliesTo": "Buttons, toggles, and other actionable components.",
+                    "examples": ["Button", "Split Menu", "Icon Button"],
+                    "persistence": "ephemeral"
+                },
+                "active": {
+                    "description": "The component is currently in an engaged or selected state.",
+                    "appliesTo": "Tabs, toggles, and selected items.",
+                    "examples": ["Tab", "Toggle", "Pill", "List Item"],
+                    "persistence": "persistent"
+                },
+                "disabled": {
+                    "description": "Not interactive. Visually and programmatically inactive.",
+                    "whenToUse": "Use disabled states to block all interactivity when an action is temporarily or conditionally unavailable. Disabled elements do not need to meet accessibility contrast requirements.",
+                    "appliesTo": "All interactive UI elements.",
+                    "examples": ["Button", "Input", "Checkbox"],
+                    "persistence": "persistent"
+                }
+            },
+            "functional": {
+                "about": "Functional states are contextual and component-specific. They reflect the role or status of a component during an interaction. These states are often tied to user intent and go beyond basic interactivity.",
+                "selected": {
+                    "description": "Indicates the component is chosen or highlighted within a group or set.",
+                    "appliesTo": "Tabs, options, lists, and checkboxes.",
+                    "examples": ["Radio Button", "Tab", "List Option"],
+                    "persistence": "persistent"
+                },
+                "toggled": {
+                    "description": "Indicates the component is in an on/off or selected state.",
+                    "appliesTo": "Switches, checkboxes, and toggle buttons.",
+                    "examples": ["Toggle", "Checkbox", "Icon Button"],
+                    "persistence": "persistent"
+                },
+                "expandedCollapsed": {
+                    "description": "Indicates whether a component is showing or hiding additional content.",
+                    "appliesTo": "Components with expandable containers, lists, or menus.",
+                    "examples": ["Accordion", "Dropdown", "Tree Item", "Docked Component"],
+                    "persistence": "persistent"
+                },
+                "readOnly": {
+                    "description": "Displays data without allowing edits, but may be switched into an enabled state.",
+                    "whenToUse": "Use when data is normally editable but should temporarily be view-only.",
+                    "appliesTo": "Inputs, tables.",
+                    "examples": ["Read-Only Input", "Data Cell"],
+                    "persistence": "persistent"
+                },
+                "viewOnly": {
+                    "description": "Non-editable and not interactive. For display purposes only.",
+                    "whenToUse": "Use when the entire experience is locked down, such as in review steps, restricted roles, or demo views.",
+                    "appliesTo": "Complex forms and display-only states.",
+                    "examples": ["Form Summary", "Disabled Card"],
+                    "accessibility": "Use viewOnly instead of disabled when content needs to be readable. Disabled elements often have reduced contrast that doesn't meet WCAG requirements. ViewOnly maintains proper contrast ratios while clearly indicating the content is not editable.",
+                    "persistence": "persistent"
+                },
+                "unsavedDirty": {
+                    "description": "Indicates that the user has made changes that haven't been committed or saved.",
+                    "appliesTo": "Editable forms and inputs.",
+                    "examples": ["Textarea", "Editable Field"],
+                    "persistence": "persistent"
+                },
+                "paused": {
+                    "description": "The component has temporarily halted its process.",
+                    "appliesTo": "Media or data-processing components.",
+                    "examples": ["Progress Bar with pause/resume"],
+                    "persistence": "persistent"
+                }
+            },
+            "systemDriven": {
+                "about": "System-driven states are triggered by the application or underlying system, often without direct user interaction. They reflect system status or feedback, such as loading, success, or error conditions.",
+                "loading": {
+                    "description": "Indicates a determinate or indeterminate operation is in progress.",
+                    "appliesTo": "Asynchronous actions or data loads.",
+                    "examples": ["Button", "Data Table", "Spinner"],
+                    "persistence": "ephemeral"
+                },
+                "visible": {
+                    "description": "The component is currently displayed due to an external trigger or system condition.",
+                    "appliesTo": "System-triggered components.",
+                    "examples": ["Toast", "Modal", "Banner", "Tooltip"],
+                    "persistence": "ephemeral"
+                },
+                "hidden": {
+                    "description": "The component exists in the DOM but is not visible or accessible due to dismissal, timeout, or condition.",
+                    "appliesTo": "System-triggered components.",
+                    "examples": ["Dismissed Toast", "Closed Modal", "Collapsed Combobox List"],
+                    "persistence": "ephemeral"
+                },
+                "autoDismiss": {
+                    "description": "The component appears briefly and then dismisses automatically, without user input.",
+                    "appliesTo": "Notification and alert components.",
+                    "examples": ["Toast"],
+                    "persistence": "ephemeral"
+                },
+                "triggered": {
+                    "description": "The component initiates or reflects a change in another component's state, such as toggling visibility or interactivity.",
+                    "appliesTo": "Event-driven components.",
+                    "examples": ["Tooltip (hover-triggered)", "Popover"],
+                    "persistence": "ephemeral"
+                },
+                "persistent": {
+                    "description": "Remains visible until the user explicitly dismisses or resolves it. May reappear after a delay if the underlying condition persists.",
+                    "appliesTo": "Persistent notifications or overlays.",
+                    "examples": ["Error Toast (dismissible, returns after 5s)", "Tooltip", "Popover"],
+                    "persistence": "persistent"
+                },
+                "completed": {
+                    "description": "Indicates that a process has finished.",
+                    "appliesTo": "Progress indicators or async feedback components.",
+                    "examples": ["Progress Bar", "Upload Indicator", "Progress Ring"],
+                    "persistence": "persistent"
+                },
+                "inProgress": {
+                    "description": "Indicates ongoing progress through a process or flow.",
+                    "appliesTo": "Step-based components or async flows.",
+                    "examples": ["File Upload", "Path", "Activity Timeline"],
+                    "persistence": "persistent"
+                },
+                "info": {
+                    "description": "Displays general or neutral information.",
+                    "appliesTo": "Feedback and notification components.",
+                    "examples": ["Alert Banner", "Toast", "Alert", "Prompt"],
+                    "persistence": "persistent"
+                },
+                "errorFailure": {
+                    "description": "Indicates that a process has failed or cannot proceed.",
+                    "appliesTo": "Form submissions and API-based components.",
+                    "examples": ["File Upload (disconnected from server)", "Progress Bar", "Form Submission"],
+                    "persistence": "persistent"
+                },
+                "success": {
+                    "description": "Confirms that an action was completed successfully.",
+                    "appliesTo": "Form submissions and validation feedback.",
+                    "examples": ["Success Toast (persistent)", "Alert", "Prompt"],
+                    "persistence": "persistent"
+                },
+                "warning": {
+                    "description": "Provides cautionary messages about possible issues.",
+                    "appliesTo": "Feedback components or limit-based flows.",
+                    "examples": ["Warning Toast (persistent)", "Alert", "Prompt"],
+                    "persistence": "persistent"
+                },
+                "empty": {
+                    "description": "Displays messaging when no data or content is available.",
+                    "appliesTo": "New workflows or empty states.",
+                    "examples": ["Empty State Illustration", "Placeholder Text"],
+                    "persistence": "persistent"
+                },
+                "required": {
+                    "description": "Indicates that input is needed before the user can proceed.",
+                    "appliesTo": "Form and input components.",
+                    "examples": ["Text Input", "Dropdown", "Checkbox Group"],
+                    "persistence": "persistent"
+                }
+            }
+        };
+
+        function createStateCard(stateName, stateData, category) {
+            const categoryLabels = {
+                'core': 'Core',
+                'functional': 'Functional',
+                'systemDriven': 'System-Driven'
+            };
+            const categoryClasses = {
+                'core': 'badge badge-category',
+                'functional': 'badge badge-domain-core',
+                'systemDriven': 'badge badge-system'
+            };
+            const persistenceBadgeHtml = {
+                'persistent': '<span class="base-badge badge-persistent badge-with-icon"><i data-lucide="lock" aria-hidden="true"></i>Persistent</span>',
+                'ephemeral': '<span class="base-badge badge-ephemeral badge-with-icon"><i data-lucide="timer" aria-hidden="true"></i>Ephemeral</span>'
+            };
+
+            const card = document.createElement('div');
+            card.className = `state-card state-${stateName}`;
+            
+            const visualExample = getVisualExample(stateName, category);
+            const categoryBadge = `<span class="${categoryClasses[category]}">${categoryLabels[category]}</span>`;
+            const persistenceBadge = stateData.persistence ? (persistenceBadgeHtml[stateData.persistence] || '') : '';
+            
+            card.innerHTML = `
+                <div class="state-name-row">
+                    <span class="state-name-text">${stateName}</span>
+                    ${categoryBadge}
+                    ${persistenceBadge}
+                </div>
+                <p class="text-gray-700 mt-2">${stateData.description}</p>
+                ${stateData.whenToUse ? `<p class="text-gray-600 mt-2 italic">${stateData.whenToUse}</p>` : ''}
+                <p class="text-gray-600 mt-2"><strong>Applies to:</strong> ${stateData.appliesTo}</p>
+                ${stateData.accessibility ? `<div class="mt-3 p-3 bg-blue-50 border-l-4 border-blue-500 rounded"><p class="text-sm text-gray-700"><strong>♿ Accessibility:</strong> ${stateData.accessibility}</p></div>` : ''}
+                <div class="visual-example">
+                    ${visualExample}
+                </div>
+                <div class="examples-list">
+                    ${stateData.examples.map(ex => `<span class="badge">${ex}</span>`).join('')}
+                </div>
+            `;
+            
+            return card;
+        }
+
+        function getVisualExample(stateName, category) {
+            const examples = {
+                'enabled': '<button class="example-button">Enabled Button</button>',
+                'hover': '<button class="example-button">Hover Me</button>',
+                'focus': '<input type="text" class="example-input" placeholder="Focus me" value="Focused input">',
+                'focusVisible': '<button class="example-button">Focus Visible</button>',
+                'focusWithin': '<div class="example-combobox"><input type="text" class="example-combobox-input" placeholder="Search options..." value="Ac"><div class="example-combobox-list"><div class="example-combobox-list-item" tabindex="0">Account</div><div class="example-combobox-list-item" tabindex="0">Activity</div><div class="example-combobox-list-item example-combobox-list-item-focused" tabindex="0">Acme Corp</div><div class="example-combobox-list-item" tabindex="0">Action</div></div></div>',
+                'pressed': '<button class="example-button">Press Me</button>',
+                'active': '<div class="example-tabs"><button class="example-tab">Home</button><button class="example-tab active">Products</button><button class="example-tab">About</button></div>',
+                'disabled': '<button class="example-button">Disabled Button</button><input type="text" class="example-input" placeholder="Disabled input" disabled>',
+                'selected': '<label class="functional-checkbox-label"><div class="example-checkbox selected" role="checkbox" aria-checked="true" tabindex="0" aria-label="Selected option"></div><span class="example-label-inline">Selected option</span></label>',
+                'toggled': '<div class="example-toggle"><div class="example-toggle-switch toggled" role="switch" aria-checked="true" tabindex="0" aria-label="Notifications on"></div><span class="example-toggle-label">Notifications</span></div>',
+                'expandedCollapsed': '<div class="example-expand-wrapper"><button type="button" class="example-button example-expand-trigger" aria-expanded="false" aria-haspopup="listbox" aria-controls="example-expand-panel" id="example-expand-trigger">Expand Section</button><div id="example-expand-panel" class="example-expand-panel" hidden role="listbox"><div class="example-expand-item" role="option" tabindex="0">Option A</div><div class="example-expand-item" role="option" tabindex="0">Option B</div><div class="example-expand-item" role="option" tabindex="0">Option C</div></div></div>',
+                'readOnly': '<div class="readonly-field-wrapper" id="readonly-wrapper-example"><input type="text" class="example-input" id="readonly-input-example" value="Read-only value" readonly><svg class="readonly-edit-icon" id="readonly-edit-btn" onclick="toggleReadOnlyField()" aria-label="Edit field" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg><svg class="readonly-lock-icon" id="readonly-lock-btn" onclick="toggleReadOnlyField()" aria-label="Lock field" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg></div>',
+                'viewOnly': '<div class="viewonly-field-wrapper"><div class="viewonly-content-box">View-only content</div><svg class="viewonly-icon" aria-label="View only" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg></div>',
+                'unsavedDirty': '<div class="unsaveddirty-field-wrapper" id="unsaveddirty-wrapper-example"><input type="text" class="example-input unsaveddirty-input" id="unsaveddirty-input-example" value="Original value"><svg class="unsaveddirty-undo-icon" id="unsaveddirty-undo-btn" onclick="undoUnsavedDirtyField()" aria-label="Undo changes" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"></path></svg></div>',
+                'paused': '<div class="example-progress"><div class="example-progress-bar example-progress-bar-paused"></div></div><span class="example-label-inline">Paused</span>',
+                'loading': '<div class="example-spinner"></div>',
+                'visible': '<span class="example-badge">Visible Notification</span>',
+                'hidden': '<span class="example-badge">Hidden (not shown)</span>',
+                'autoDismiss': '<div class="example-toast" id="autoDismissToast"><svg class="example-toast-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg><span class="example-toast-message">Successfully saved!</span></div>',
+                'triggered': '<div class="example-avatar-container"><div class="example-avatar">JD</div><div class="example-tooltip">John Doe</div></div>',
+                'persistent': '<div class="example-toast error-toast" id="persistentErrorToast" style="background: #c23934; position: relative;"><svg class="example-toast-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path></svg><span class="example-toast-message">Error: Failed to save changes</span><button class="toast-close-btn" onclick="dismissPersistentToast()" aria-label="Close" style="background: transparent; border: none; color: white; cursor: pointer; padding: 0; margin-left: 0.5rem; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; border-radius: 0.25rem; transition: background 0.2s;"><svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg></button></div>',
+                'completed': '<div class="example-progress"><div class="example-progress-bar"></div></div><span class="example-label-inline">Completed</span>',
+                'inProgress': '<div class="example-progress"><div class="example-progress-bar"></div></div><span class="example-label-inline">60% Complete</span>',
+                'info': '<div class="example-alert-banner"><svg class="example-alert-banner-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg><span class="example-alert-banner-message">The system is running as normal</span></div>',
+                'errorFailure': '<div class="example-file-upload"><div class="example-file-upload-header"><svg class="example-file-upload-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z" clip-rule="evenodd"></path></svg><div><div class="example-file-upload-name">document.pdf</div><div class="example-file-upload-size">2.4 MB</div></div></div><div class="example-file-upload-progress"><div class="example-file-upload-progress-bar"></div></div><div class="example-file-upload-error"><svg class="example-file-upload-error-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path></svg><span>Disconnected from server</span></div></div>',
+                'success': '<div class="example-toast success-toast" id="persistentSuccessToast" style="background: #2e844a; position: relative;"><svg class="example-toast-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg><span class="example-toast-message">Successfully saved!</span><button class="toast-close-btn" onclick="dismissPersistentSuccessToast()" aria-label="Close" style="background: transparent; border: none; color: white; cursor: pointer; padding: 0; margin-left: 0.5rem; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; border-radius: 0.25rem; transition: background 0.2s;"><svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg></button></div>',
+                'warning': '<div class="example-toast warning-toast" id="persistentWarningToast" style="background: #fe9339; position: relative;"><svg class="example-toast-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg><span class="example-toast-message">Warning: Please review your changes</span><button class="toast-close-btn" onclick="dismissPersistentWarningToast()" aria-label="Close" style="background: transparent; border: none; color: #1e293b; cursor: pointer; padding: 0; margin-left: 0.5rem; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; border-radius: 0.25rem; transition: background 0.2s;"><svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg></button></div>',
+                'empty': '<div class="state-empty">No data available</div>',
+                'required': '<div class="example-required-field"><label class="example-required-label"><span class="example-required-asterisk">*</span>Email Address</label><input type="text" class="example-input" placeholder="Enter your email" required><div class="example-required-help"><svg class="example-required-help-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path></svg><span>This field is required.</span></div></div>'
+            };
+            
+            return examples[stateName] || '<div class="text-gray-400">Visual example</div>';
+        }
+
+        function renderStates() {
+            const coreContainer = document.getElementById('core-states-container');
+            const functionalContainer = document.getElementById('functional-states-container');
+            const systemContainer = document.getElementById('system-states-container');
+
+            // Render core states
+            Object.entries(interactiveStates.core).forEach(([key, value]) => {
+                if (key !== 'about') {
+                    const card = createStateCard(key, value, 'core');
+                    coreContainer.appendChild(card);
+                }
+            });
+
+            // Render functional states
+            Object.entries(interactiveStates.functional).forEach(([key, value]) => {
+                if (key !== 'about') {
+                    const card = createStateCard(key, value, 'functional');
+                    functionalContainer.appendChild(card);
+                }
+            });
+
+            // Render system-driven states
+            Object.entries(interactiveStates.systemDriven).forEach(([key, value]) => {
+                if (key !== 'about') {
+                    const card = createStateCard(key, value, 'systemDriven');
+                    systemContainer.appendChild(card);
+                }
+            });
+        }
+
+        // Auto-dismiss toast animation
+        function startAutoDismissToast() {
+            const toast = document.getElementById('autoDismissToast');
+            if (!toast) return;
+
+            function showToast() {
+                toast.classList.add('show');
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 2500); // Dismiss after 2.5 seconds
+            }
+
+            // Show immediately
+            showToast();
+
+            // Repeat cycle every 5 seconds (2.5s visible + 2.5s hidden)
+            setInterval(() => {
+                showToast();
+            }, 5000);
+        }
+
+        // Persistent error toast with dismiss and auto-return
+        let persistentToastTimeout = null;
+        function startPersistentErrorToast() {
+            const toast = document.getElementById('persistentErrorToast');
+            if (!toast) return;
+
+            function showToast() {
+                toast.classList.add('show');
+            }
+
+            // Show immediately
+            showToast();
+        }
+
+        function dismissPersistentToast() {
+            const toast = document.getElementById('persistentErrorToast');
+            if (!toast) return;
+
+            // Hide the toast
+            toast.classList.remove('show');
+
+            // Clear any existing timeout
+            if (persistentToastTimeout) {
+                clearTimeout(persistentToastTimeout);
+            }
+
+            // Show again after 5 seconds
+            persistentToastTimeout = setTimeout(() => {
+                toast.classList.add('show');
+            }, 5000);
+        }
+
+        // Persistent success toast with dismiss and auto-return
+        let persistentSuccessToastTimeout = null;
+        function startPersistentSuccessToast() {
+            const toast = document.getElementById('persistentSuccessToast');
+            if (!toast) return;
+
+            function showToast() {
+                toast.classList.add('show');
+            }
+
+            // Show immediately
+            showToast();
+        }
+
+        function dismissPersistentSuccessToast() {
+            const toast = document.getElementById('persistentSuccessToast');
+            if (!toast) return;
+
+            // Hide the toast
+            toast.classList.remove('show');
+
+            // Clear any existing timeout
+            if (persistentSuccessToastTimeout) {
+                clearTimeout(persistentSuccessToastTimeout);
+            }
+
+            // Show again after 5 seconds
+            persistentSuccessToastTimeout = setTimeout(() => {
+                toast.classList.add('show');
+            }, 5000);
+        }
+
+        // Persistent warning toast with dismiss and auto-return
+        let persistentWarningToastTimeout = null;
+        function startPersistentWarningToast() {
+            const toast = document.getElementById('persistentWarningToast');
+            if (!toast) return;
+
+            function showToast() {
+                toast.classList.add('show');
+            }
+
+            // Show immediately
+            showToast();
+        }
+
+        function dismissPersistentWarningToast() {
+            const toast = document.getElementById('persistentWarningToast');
+            if (!toast) return;
+
+            // Hide the toast
+            toast.classList.remove('show');
+
+            // Clear any existing timeout
+            if (persistentWarningToastTimeout) {
+                clearTimeout(persistentWarningToastTimeout);
+            }
+
+            // Show again after 5 seconds
+            persistentWarningToastTimeout = setTimeout(() => {
+                toast.classList.add('show');
+            }, 5000);
+        }
+
+        // Toggle readOnly field between editable and readonly states
+        function toggleReadOnlyField() {
+            const input = document.getElementById('readonly-input-example');
+            const wrapper = document.getElementById('readonly-wrapper-example');
+            if (input && wrapper) {
+                const isReadonly = input.hasAttribute('readonly');
+                if (isReadonly) {
+                    // Enable editing
+                    input.removeAttribute('readonly');
+                    input.style.background = 'white';
+                    input.style.cursor = 'text';
+                    wrapper.classList.add('editable');
+                    input.focus();
+                } else {
+                    // Make readonly
+                    input.setAttribute('readonly', 'readonly');
+                    input.style.background = 'var(--slds-c-background-secondary)';
+                    input.style.cursor = 'default';
+                    wrapper.classList.remove('editable');
+                }
+            }
+        }
+
+        // Track original value and handle changes for unsavedDirty field
+        let unsavedDirtyOriginalValue = 'Original value';
+        
+        function initUnsavedDirtyField() {
+            const input = document.getElementById('unsaveddirty-input-example');
+            const wrapper = document.getElementById('unsaveddirty-wrapper-example');
+            if (input && wrapper) {
+                // Store original value
+                unsavedDirtyOriginalValue = input.value;
+                
+                // Check for changes on input
+                input.addEventListener('input', function() {
+                    checkUnsavedDirtyChanges();
+                });
+                
+                // Initial check
+                checkUnsavedDirtyChanges();
+            }
+        }
+        
+        function checkUnsavedDirtyChanges() {
+            const input = document.getElementById('unsaveddirty-input-example');
+            const wrapper = document.getElementById('unsaveddirty-wrapper-example');
+            if (input && wrapper) {
+                const hasChanges = input.value !== unsavedDirtyOriginalValue;
+                if (hasChanges) {
+                    input.classList.add('changed');
+                    wrapper.classList.add('has-changes');
+                } else {
+                    input.classList.remove('changed');
+                    wrapper.classList.remove('has-changes');
+                }
+            }
+        }
+        
+        // Undo changes in unsavedDirty field
+        function undoUnsavedDirtyField() {
+            const input = document.getElementById('unsaveddirty-input-example');
+            if (input) {
+                input.value = unsavedDirtyOriginalValue;
+                checkUnsavedDirtyChanges();
+                // Maintain focus after undo
+                input.focus();
+            }
+        }
+
+        // Functional section: interactive checkbox, toggle, and dropdown
+        function initFunctionalExamples() {
+            const functionalContainer = document.getElementById('functional-states-container');
+            if (!functionalContainer) return;
+
+            // Checkbox: toggle selected state on click or Space
+            functionalContainer.addEventListener('click', (e) => {
+                const label = e.target.closest('.functional-checkbox-label');
+                const checkbox = label ? label.querySelector('.example-checkbox') : (e.target.matches('.example-checkbox') ? e.target : null);
+                if (checkbox) {
+                    e.preventDefault();
+                    toggleCheckbox(checkbox);
+                    return;
+                }
+                if (e.target.matches('.example-toggle-switch')) {
+                    e.preventDefault();
+                    toggleSwitch(e.target);
+                    return;
+                }
+                const expandTrigger = e.target.closest('.example-expand-trigger');
+                if (expandTrigger) {
+                    e.preventDefault();
+                    toggleExpandPanel(expandTrigger);
+                    return;
+                }
+                if (e.target.matches('.example-expand-item')) {
+                    closeExpandPanel();
+                    return;
+                }
+            });
+
+            functionalContainer.addEventListener('keydown', (e) => {
+                if (e.key !== ' ' && e.key !== 'Enter') return;
+                if (e.target.matches('.example-checkbox')) {
+                    e.preventDefault();
+                    toggleCheckbox(e.target);
+                } else if (e.target.matches('.example-toggle-switch')) {
+                    e.preventDefault();
+                    toggleSwitch(e.target);
+                } else if (e.target.matches('.example-expand-trigger')) {
+                    if (e.key === ' ') e.preventDefault();
+                    if (e.key === 'Enter' || e.key === ' ') toggleExpandPanel(e.target);
+                } else if (e.target.matches('.example-expand-item') && e.key === 'Enter') {
+                    e.preventDefault();
+                    closeExpandPanel();
+                }
+            });
+
+            // Close dropdown on Escape
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeExpandPanel();
+            });
+
+            // Close dropdown when clicking outside (use capture so it runs after toggle)
+            document.addEventListener('click', (e) => {
+                if (!document.getElementById('example-expand-panel')) return;
+                if (e.target.closest('.example-expand-wrapper')) return;
+                closeExpandPanel();
+            }, true);
+        }
+
+        function toggleCheckbox(checkbox) {
+            const isSelected = checkbox.classList.toggle('selected');
+            checkbox.setAttribute('aria-checked', isSelected);
+        }
+
+        function toggleSwitch(switchEl) {
+            const isOn = switchEl.classList.toggle('toggled');
+            switchEl.setAttribute('aria-checked', isOn);
+        }
+
+        function toggleExpandPanel(trigger) {
+            const panel = document.getElementById('example-expand-panel');
+            if (!panel) return;
+            const isOpen = panel.hidden;
+            panel.hidden = !isOpen;
+            trigger.setAttribute('aria-expanded', isOpen);
+            trigger.textContent = isOpen ? 'Collapse Section' : 'Expand Section';
+        }
+
+        function closeExpandPanel() {
+            const trigger = document.getElementById('example-expand-trigger');
+            const panel = document.getElementById('example-expand-panel');
+            if (trigger && panel && !panel.hidden) {
+                panel.hidden = true;
+                trigger.setAttribute('aria-expanded', 'false');
+                trigger.textContent = 'Expand Section';
+            }
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            renderStates();
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+            // Functional section: checkbox, toggle, dropdown
+            initFunctionalExamples();
+            // Start auto-dismiss toast after a short delay to ensure it's rendered
+            setTimeout(startAutoDismissToast, 100);
+            // Start persistent error toast
+            setTimeout(startPersistentErrorToast, 200);
+            // Start persistent success toast
+            setTimeout(startPersistentSuccessToast, 300);
+            // Start persistent warning toast
+            setTimeout(startPersistentWarningToast, 400);
+            // Initialize unsavedDirty field tracking
+            setTimeout(initUnsavedDirtyField, 500);
+        });
+    </script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="../script.js"></script>
+</body>
+</html>
+

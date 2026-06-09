@@ -1,0 +1,40 @@
+{
+  "component": {
+    "id": "badges",
+    "name": "Badges",
+    "description": "A label that holds a small amount of information, such as the number of unread notifications or a status. Badges can be text-only or include an icon before or after the text. They do not support navigation or nested elements; use Pills for labels that contain links.",
+    "version": "1.0",
+    "related": ["Pills", "Counter", "Label"]
+  },
+  "taxonomy": {
+    "core": {
+      "universal": "standard",
+      "functionalGroup": "notifications",
+      "structure": "atomic"
+    },
+    "design": {
+      "variants": ["text", "numeric"],
+      "styles": ["default", "dark/inverse", "light", "success", "warning", "error"],
+      "sizes": ["standard"],
+      "content": {
+        "label": { "required": true },
+        "icon": { "supported": true, "positions": ["leading", "trailing"], "optional": true }
+      },
+      "states": {
+        "core": [],
+        "functional": ["viewOnly"],
+        "systemDriven": []
+      }
+    },
+    "context": {
+      "themes": ["cosmos", "lightning-blue"],
+      "modes": ["light", "dark"],
+      "implementations": {
+        "blueprints": { "ga": true },
+        "lbc": { "ga": true },
+        "platformApi": { "supported": false },
+        "figma": { "ga": true }
+      }
+    }
+  }
+}

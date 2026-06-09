@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Badges - SLDS Taxonomy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand': {
+                            50: '#f0f4ff',
+                            100: '#e1e9ff',
+                            500: '#667eea',
+                            600: '#5a67d8',
+                            700: '#4c51bf'
+                        },
+                        'success': {
+                            500: '#38a169',
+                            600: '#319795'
+                        },
+                        'warning': {
+                            500: '#f6ad55'
+                        },
+                        'error': {
+                            500: '#e53e3e'
+                        }
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="component-detail.css">
+    <style>.badge { border-left: none; }</style>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body data-component-id="badges">
+    <nav class="top-navigation">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="../../index.html" class="logo-link">
+                    <img src="../../images/sf-logo.png" alt="Salesforce Logo" class="salesforce-logo">
+                </a>
+            </div>
+            <ul class="nav-list">
+                <li><a href="../architecture.html" class="nav-link">Architecture</a></li>
+                <li><a href="../schema-guide.html" class="nav-link">Schema Guide</a></li>
+                <li><a href="../interactive-states.html" class="nav-link">Interactive States</a></li>
+                <li class="nav-dropdown">
+                    <span class="nav-link nav-dropdown-toggle active" aria-haspopup="true" aria-expanded="false">Pilot Components</span>
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="../component-explorer.html">View all</a></li>
+                        <li><a href="accordions.html">Accordions</a></li>
+                        <li><a href="avatar.html">Avatar</a></li>
+                        <li><a href="badges.html" class="active">Badges</a></li>
+                        <li><a href="buttons.html">Buttons</a></li>
+                        <li><a href="popovers.html">Popovers</a></li>
+                        <li><a href="text-inputs.html">Text Inputs</a></li>
+                        <li><a href="toggle-switch.html">Toggle Switch</a></li>
+                        <li><a href="toast.html">Toast</a></li>
+                    </ul>
+                </li>
+                <li class="nav-dropdown">
+                    <span class="nav-link nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Resources</span>
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="../glossary.html">Glossary</a></li>
+                        <li><a href="../axis-index.html">Axis Index</a></li>
+                        <li><a href="../faq.html">FAQs</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="detail-header">
+        <div class="container">
+            <nav class="breadcrumb">
+                <a href="../../index.html">SLDS Taxonomy</a>
+                <span>/</span>
+                <a href="../component-explorer.html">Pilot Components</a>
+                <span>/</span>
+                <span id="breadcrumb-current">Badges</span>
+            </nav>
+            <div class="component-hero">
+                <div class="component-title">
+                    <h1 id="hero-title">Badges</h1>
+                    <span class="badge badge-status-ready-for-review">Ready for Review</span>
+                </div>
+                <p class="component-description" id="hero-description">A label that holds a small amount of information, such as the number of unread notifications or a status. Badges can be text-only or include an icon before or after the text. They do not support navigation or nested elements; use Pills for labels that contain links.</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="detail-main">
+        <!-- Taxonomy Axes (metadata-driven: Core, Design, Context) -->
+        <section class="section">
+            <div class="container">
+                <h2>Taxonomy Axes</h2>
+                <div class="taxonomy-grid">
+                    <div class="taxonomy-section taxonomy-section-core">
+                        <h3 class="taxonomy-axis-header"><i data-lucide="earth" aria-hidden="true"></i> Core</h3>
+                        <div class="taxonomy-items">
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Universal:</span>
+                                <span class="taxonomy-value" id="taxonomy-universal">standard</span>
+                            </div>
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Functional Group:</span>
+                                <span class="taxonomy-value" id="taxonomy-functional-group">Notifications</span>
+                            </div>
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Structure:</span>
+                                <span class="taxonomy-value" id="taxonomy-structure">atomic</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="taxonomy-section taxonomy-section-design">
+                        <h3 class="taxonomy-axis-header"><i data-lucide="pencil-ruler" aria-hidden="true"></i> Design</h3>
+                        <div class="taxonomy-items">
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Variants:</span>
+                                <span class="taxonomy-value" id="taxonomy-variants">—</span>
+                            </div>
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Styles:</span>
+                                <span class="taxonomy-value" id="taxonomy-styles">—</span>
+                            </div>
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Sizes:</span>
+                                <span class="taxonomy-value" id="taxonomy-sizes">—</span>
+                            </div>
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Content:</span>
+                                <span class="taxonomy-value" id="taxonomy-content">—</span>
+                            </div>
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">States:</span>
+                                <span class="taxonomy-value"><a href="#interactive-states">Jump to Interactive States</a></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="taxonomy-section taxonomy-section-context">
+                        <h3 class="taxonomy-axis-header"><i data-lucide="monitor-cloud" aria-hidden="true"></i> Context</h3>
+                        <div class="taxonomy-items">
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Themes:</span>
+                                <span class="taxonomy-value" id="taxonomy-themes">—</span>
+                            </div>
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Modes:</span>
+                                <span class="taxonomy-value" id="taxonomy-modes">—</span>
+                            </div>
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Implementations:</span>
+                                <span class="taxonomy-value" id="taxonomy-implementations">—</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Component Anatomy -->
+        <section class="section bg-light">
+            <div class="container">
+                <h2>Component Anatomy</h2>
+                <p class="section-intro">Badge is an <strong>atomic component</strong> — a standalone label that displays a small amount of information (e.g., count or status) with optional leading or trailing icon.</p>
+
+                <div class="anatomy-wrapper">
+                    <div class="anatomy-card">
+                        <div class="anatomy-structure-header">
+                            <span class="anatomy-structure-badge">ATOMIC</span>
+                            <span class="anatomy-structure-desc">Standalone label; no nested interactive elements</span>
+                        </div>
+                        <div class="anatomy-parts">
+                            <div class="anatomy-part-card">
+                                <div class="anatomy-part-label-row">
+                                    <span class="anatomy-part-label">Label (text)</span>
+                                    <span class="anatomy-part-optional">REQUIRED</span>
+                                </div>
+                                <p class="anatomy-part-desc">Primary content: use the string "Badge Label" for text-only badges, or a number for numeric badges. Required for every badge.</p>
+                            </div>
+                            <div class="anatomy-part-card">
+                                <div class="anatomy-part-label-row">
+                                    <span class="anatomy-part-label">Icon</span>
+                                    <span class="anatomy-part-optional">OPTIONAL</span>
+                                </div>
+                                <p class="anatomy-part-desc">Optional SLDS icon before or after the label (<code>icon-position="start"</code> or <code>end</code>).</p>
+                            </div>
+                            <div class="anatomy-part-card">
+                                <div class="anatomy-part-label-row">
+                                    <span class="anatomy-part-label">Color (style)</span>
+                                    <span class="anatomy-part-optional">OPTIONAL</span>
+                                </div>
+                                <p class="anatomy-part-desc">Semantic style: Default, Dark/Inverse, Light, Success, Warning, Error.</p>
+                            </div>
+                        </div>
+                        <div class="anatomy-note-box">
+                            <p><strong>Atomic Components</strong> are self-contained. Badge implements the <a href="https://v1.lightningdesignsystem.com/components/badges/" target="_blank" rel="noopener noreferrer">SLDS Badges blueprint</a> and is available as <code>lightning-badge</code> in Lightning Web Components. Badges do not support links; use <code>lightning-pill</code> for labels that can contain links.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Interactive States -->
+        <section id="interactive-states" class="section">
+            <div class="container">
+                <h2>Interactive States</h2>
+                <p class="section-intro">Badges are display-only labels. They use the <strong>viewOnly</strong> state; they are not interactive (no hover, focus, or click). For navigable labels, use Pills.</p>
+
+                <div class="states-grid">
+                    <div class="states-category">
+                        <h3>Core States</h3>
+                        <p class="states-description">Foundational interactive behaviors that every interactive component must support.</p>
+                        <div class="states-list">
+                            <span class="state-item no-states">No states defined</span>
+                        </div>
+                    </div>
+
+                    <div class="states-category">
+                        <h3>Functional States</h3>
+                        <p class="states-description">Contextual states that reflect the role or status during an interaction.</p>
+                        <div class="states-list">
+                            <span class="state-item base-badge badge-persistent badge-with-icon" data-persistence="persistent"><i data-lucide="lock" class="enum-value-icon" aria-hidden="true"></i>viewOnly</span>
+                        </div>
+                    </div>
+
+                    <div class="states-category">
+                        <h3>System-Driven States</h3>
+                        <p class="states-description">States triggered by the application or system without direct user interaction.</p>
+                        <div class="states-list">
+                            <span class="state-item no-states">No states defined</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Variants Details -->
+        <section class="section bg-light">
+            <div class="container">
+                <h2>Variants & Options</h2>
+                <div class="variants-grid">
+                    <div class="variant-category variant-category-full">
+                        <h3>Functional Variants</h3>
+                        <div class="variant-definitions">
+                            <div class="variant-definition-card">
+                                <label class="variant-item">
+                                    <input type="radio" name="variant" value="text-only" checked>
+                                    <span>Badge label</span>
+                                </label>
+                                <p class="variant-definition-p">
+                                    A badge with a text label.
+                                </p>
+                            </div>
+                            <div class="variant-definition-card">
+                                <label class="variant-item">
+                                    <input type="radio" name="variant" value="numeric">
+                                    <span>numeric</span>
+                                </label>
+                                <p class="variant-definition-p">
+                                    A number badge (e.g., unread count). Displays a numeric value.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="variant-category variant-category-full">
+                        <h3>Configuration Variants</h3>
+                        <div class="style-variants-grid">
+                            <div class="style-variant-column">
+                                <h4>Style</h4>
+                                <div class="variant-list" data-category="style">
+                                    <label class="variant-item">
+                                        <input type="radio" name="style" value="default" checked>
+                                        <span>Default</span>
+                                    </label>
+                                    <label class="variant-item">
+                                        <input type="radio" name="style" value="dark-inverse">
+                                        <span>Dark/Inverse</span>
+                                    </label>
+                                    <label class="variant-item">
+                                        <input type="radio" name="style" value="light">
+                                        <span>Light</span>
+                                    </label>
+                                    <label class="variant-item">
+                                        <input type="radio" name="style" value="success">
+                                        <span>Success</span>
+                                    </label>
+                                    <label class="variant-item">
+                                        <input type="radio" name="style" value="warning">
+                                        <span>Warning</span>
+                                    </label>
+                                    <label class="variant-item">
+                                        <input type="radio" name="style" value="error">
+                                        <span>Error</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="style-variant-column">
+                                <h4>Content</h4>
+                                <div class="variant-list" data-category="content">
+                                    <label class="variant-item" id="badge-content-text-only-wrap">
+                                        <input type="radio" name="content" value="textOnly" id="badge-content-textOnly" checked>
+                                        <span>text only</span>
+                                    </label>
+                                    <label class="variant-item">
+                                        <input type="radio" name="content" value="iconLeading">
+                                        <span>icon leading</span>
+                                    </label>
+                                    <label class="variant-item">
+                                        <input type="radio" name="content" value="iconTrailing">
+                                        <span>icon trailing</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="style-variant-column">
+                                <h4>Size</h4>
+                                <div class="variant-list" data-category="size">
+                                    <label class="variant-item">
+                                        <input type="radio" name="size" value="standard" checked>
+                                        <span>Standard</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-generator-actions">
+                    <button id="generate-code-btn" class="btn-generate-code">Generate Example</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Preview Section (bg-light when visible to keep banding) -->
+        <section class="section bg-light hidden" id="code-block-section">
+            <div class="container">
+                <h2>Example Preview</h2>
+                <div class="preview-container" id="component-preview">
+                    <!-- Component preview will be generated here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Context Mapping -->
+        <section class="section">
+            <div class="container">
+                <h2>Cross-Context Mapping</h2>
+                <p class="section-intro">How this component maps across design and development contexts</p>
+
+                <div class="context-grid">
+                    <div class="context-card">
+                        <h4><span class="env-icon" aria-hidden="true"><i data-lucide="palette"></i></span> Figma</h4>
+                        <p class="env-name">Badge Component</p>
+                        <a href="https://www.figma.com/community/file/1399892502513202095" class="env-link" target="_blank" rel="noopener noreferrer">View in Figma</a>
+                    </div>
+                    <div class="context-card">
+                        <h4><span class="env-icon" aria-hidden="true"><i data-lucide="book-open"></i></span> SLDS Docs</h4>
+                        <p class="env-name">badges</p>
+                        <a href="https://v1.lightningdesignsystem.com/components/badges/" class="env-link" target="_blank" rel="noopener noreferrer">View Documentation</a>
+                    </div>
+                    <div class="context-card">
+                        <h4><span class="env-icon" aria-hidden="true"><i data-lucide="book"></i></span> Storybook</h4>
+                        <p class="env-name">Badge</p>
+                        <a href="https://storybook.internal/?path=/story/badge" class="env-link" target="_blank" rel="noopener noreferrer">View in Storybook</a>
+                    </div>
+                    <div class="context-card">
+                        <h4><span class="env-icon" aria-hidden="true"><i data-lucide="github"></i></span> GitHub</h4>
+                        <p class="env-name">ui/components/badge</p>
+                        <a href="https://github.com/salesforce/design-system/tree/master/ui/components/badge" class="env-link" target="_blank" rel="noopener noreferrer">View Source Code</a>
+                    </div>
+                    <div class="context-card">
+                        <h4><span class="env-icon" aria-hidden="true"><i data-lucide="zap"></i></span> Lightning</h4>
+                        <p class="env-name">lightning-badge</p>
+                        <a href="https://developer.salesforce.com/docs/platform/lightning-component-reference/guide/lightning-badge.html" class="env-link" target="_blank" rel="noopener noreferrer">View Component Library</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- JSON Schema -->
+        <section class="section bg-light">
+            <div class="container">
+                <h2>Component JSON</h2>
+                <p class="section-intro">Structured metadata for the 3-Axis taxonomy (Core, Design, Context)</p>
+
+                <!-- Metadata Schema Tables (by Axis) -->
+                <div class="schema-table-container">
+                    <h3 class="schema-section-title">Component</h3>
+                    <div class="schema-table-wrapper">
+                        <table class="schema-table">
+                            <thead>
+                                <tr>
+                                    <th>Property</th>
+                                    <th>Type</th>
+                                    <th>Required</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="prop">component</td>
+                                    <td class="type"><code>object</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Component identity and metadata</td>
+                                </tr>
+                                <tr class="alt">
+                                    <td class="prop">component.id</td>
+                                    <td class="type"><code>string</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Stable, machine-readable identifier (e.g., "badges")</td>
+                                </tr>
+                                <tr>
+                                    <td class="prop">component.name</td>
+                                    <td class="type"><code>string</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Human-readable component name</td>
+                                </tr>
+                                <tr class="alt">
+                                    <td class="prop">component.description</td>
+                                    <td class="type"><code>string</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Conceptual description of the component</td>
+                                </tr>
+                                <tr>
+                                    <td class="prop">component.version</td>
+                                    <td class="type"><code>string</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Metadata schema version (e.g., "1.0")</td>
+                                </tr>
+                                <tr class="alt">
+                                    <td class="prop">component.related</td>
+                                    <td class="type"><code>array&lt;string&gt;</code></td>
+                                    <td class="req"><span class="optional">○</span></td>
+                                    <td>Optional related component names (e.g., ["Pills", "Counter", "Label"])</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3 class="schema-section-title">Core</h3>
+                    <div class="schema-table-wrapper">
+                        <table class="schema-table">
+                            <thead>
+                                <tr>
+                                    <th>Property</th>
+                                    <th>Type</th>
+                                    <th>Required</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="prop">taxonomy.core.universal</td>
+                                    <td class="type"><code>string</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>"standard" or "system-specific". Badges: "standard"</td>
+                                </tr>
+                                <tr class="alt">
+                                    <td class="prop">taxonomy.core.functionalGroup</td>
+                                    <td class="type"><code>string</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Functional grouping. Badges: "notifications"</td>
+                                </tr>
+                                <tr>
+                                    <td class="prop">taxonomy.core.structure</td>
+                                    <td class="type"><code>string</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>"atomic", "compound", or "recipe". Badges: "atomic"</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3 class="schema-section-title">Design</h3>
+                    <div class="schema-table-wrapper">
+                        <table class="schema-table">
+                            <thead>
+                                <tr>
+                                    <th>Property</th>
+                                    <th>Type</th>
+                                    <th>Required</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="prop">taxonomy.design.variants</td>
+                                    <td class="type"><code>array&lt;string&gt;</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Visual or structural variants. Badges: ["text-only", "numeric"]</td>
+                                </tr>
+                                <tr class="alt">
+                                    <td class="prop">taxonomy.design.styles</td>
+                                    <td class="type"><code>array&lt;string&gt;</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Semantic styles. Badges: default, dark/inverse, light, success, warning, error</td>
+                                </tr>
+                                <tr>
+                                    <td class="prop">taxonomy.design.sizes</td>
+                                    <td class="type"><code>array&lt;string&gt;</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Supported sizes. Badges: ["standard"]</td>
+                                </tr>
+                                <tr class="alt">
+                                    <td class="prop">taxonomy.design.content</td>
+                                    <td class="type"><code>object</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Content options: label (required), icon (optional, positions ["leading", "trailing"]). Badges: label required; icon optional.</td>
+                                </tr>
+                                <tr>
+                                    <td class="prop">taxonomy.design.states</td>
+                                    <td class="type"><code>object</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Object with <code>core</code>, <code>functional</code>, <code>systemDriven</code> arrays of state names. Badges: functional ["viewOnly"]. See <a href="#interactive-states">Interactive States</a>.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3 class="schema-section-title">Context</h3>
+                    <div class="schema-table-wrapper">
+                        <table class="schema-table">
+                            <thead>
+                                <tr>
+                                    <th>Property</th>
+                                    <th>Type</th>
+                                    <th>Required</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="prop">taxonomy.context.themes</td>
+                                    <td class="type"><code>array&lt;string&gt;</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Design themes. Badges: ["cosmos", "lightning-blue"]</td>
+                                </tr>
+                                <tr class="alt">
+                                    <td class="prop">taxonomy.context.modes</td>
+                                    <td class="type"><code>array&lt;string&gt;</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Context or density modes. Badges: ["light", "dark"]</td>
+                                </tr>
+                                <tr>
+                                    <td class="prop">taxonomy.context.implementations</td>
+                                    <td class="type"><code>object</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>blueprints (ga), lbc (ga), platformApi (supported), figma (ga). Badges: blueprints ga true; lbc ga true; platformApi.supported false; figma ga true</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="json-container">
+                    <pre><code class="json-code">// Loading component JSON...</code></pre>
+                </div>
+
+                <div class="json-actions">
+                    <button onclick="copyToClipboard()" class="btn-copy">Copy JSON</button>
+                    <a href="../../components/badges.json" class="btn-download" target="_blank">Download File</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>UX Foundations | SLDS | Built with Frustration and 💙.</p>
+            <div class="footer-nav">
+                <a href="../../index.html">← Back to Overview</a>
+                <a href="../component-explorer.html">View All Pilot Components</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="component-detail.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+
+            // When numeric variant is selected, disable "text only" content option and switch to icon if needed
+            var variantRadios = document.querySelectorAll('input[name="variant"]');
+            var contentTextOnly = document.getElementById('badge-content-textOnly');
+            var contentTextOnlyWrap = document.getElementById('badge-content-text-only-wrap');
+            function updateContentForVariant() {
+                var isNumeric = document.querySelector('input[name="variant"]:checked')?.value === 'numeric';
+                if (contentTextOnly && contentTextOnlyWrap) {
+                    contentTextOnly.disabled = isNumeric;
+                    contentTextOnlyWrap.style.opacity = isNumeric ? '0.5' : '';
+                    contentTextOnlyWrap.style.pointerEvents = isNumeric ? 'none' : '';
+                    if (isNumeric && contentTextOnly.checked) {
+                        var iconLeading = document.querySelector('input[name="content"][value="iconLeading"]');
+                        if (iconLeading) iconLeading.checked = true;
+                    }
+                }
+            }
+            if (variantRadios.length) {
+                variantRadios.forEach(function(r) { r.addEventListener('change', updateContentForVariant); });
+                updateContentForVariant();
+            }
+        });
+    </script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</body>
+
+</html>

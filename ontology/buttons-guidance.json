@@ -1,0 +1,182 @@
+{
+  "componentRef": "buttons",
+  "rules": [
+    {
+      "condition": {
+        "content": "left-to-right"
+      },
+      "constraint": {
+        "size": ["med 32px (default)", "lrg 44px (mobile)", "xlrg 48px"]
+      },
+      "context": "visual balance and language direction",
+      "guidance": "Text + icon buttons (left-to-right, icon first) are available in medium, large (mobile), and extra-large sizes for optimal visual balance. LTR (left-to-right) refers to languages read from left to right (e.g., English, Spanish), where the icon appears first before the text."
+    },
+    {
+      "condition": {
+        "content": "right-to-left"
+      },
+      "constraint": {
+        "size": ["med 32px (default)", "lrg 44px (mobile)", "xlrg 48px"]
+      },
+      "context": "visual balance and language direction",
+      "guidance": "Text + icon buttons (right-to-left, icon last) are available in medium, large (mobile), and extra-large sizes for optimal visual balance. RTL (right-to-left) refers to languages read from right to left (e.g., Arabic, Hebrew), where the icon appears last after the text."
+    },
+    {
+      "condition": {
+        "content": "text-only"
+      },
+      "constraint": {
+        "size": ["med 32px (default)", "lrg 44px (mobile)", "xlrg 48px"]
+      },
+      "context": "readability",
+      "guidance": "Text-only buttons are available in medium, large (mobile), and extra-large sizes for optimal readability."
+    },
+    {
+      "condition": {
+        "content": "icon-only"
+      },
+      "constraint": {
+        "label": "none"
+      },
+      "context": "content clarity",
+      "guidance": "Icon-only buttons should not include text labels. The icon must be self-explanatory or have an accessible label."
+    },
+    {
+      "condition": {
+        "variant": "tertiary (plain)"
+      },
+      "constraint": {
+        "style": ["brand"]
+      },
+      "context": "visual hierarchy",
+      "guidance": "Tertiary (plain) variant only supports brand style. Plain buttons have no border or background."
+    },
+    {
+      "condition": {
+        "variant": "primary (filled)"
+      },
+      "constraint": {
+        "style": ["brand", "destructive", "success"]
+      },
+      "context": "visual prominence",
+      "guidance": "Primary (filled) variant supports brand, destructive, and success styles for primary actions across different contexts. Neutral and inverse styles are not available for primary buttons."
+    },
+    {
+      "condition": {
+        "size": "xxsm 16px"
+      },
+      "constraint": {
+        "content": ["icon-only"]
+      },
+      "context": "readability",
+      "guidance": "Extra-extra-small size (16px) is only suitable for icon-only buttons due to space constraints."
+    },
+    {
+      "condition": {
+        "size": "xsm 20px"
+      },
+      "constraint": {
+        "content": ["icon-only"]
+      },
+      "context": "readability",
+      "guidance": "Extra-small size (20px) only supports icon-only content due to space constraints."
+    },
+    {
+      "condition": {
+        "variant": "secondary (outlined)"
+      },
+      "constraint": {
+        "style": ["brand", "neutral", "destructive", "inverse"]
+      },
+      "context": "visual distinction",
+      "guidance": "Secondary (outlined) variant supports brand, neutral, destructive, and inverse styles to maintain clear visual distinction from primary actions. Success style is not available for secondary buttons."
+    },
+    {
+      "condition": {
+        "style": "inverse"
+      },
+      "constraint": {
+        "variant": ["secondary (outlined)"]
+      },
+      "context": "variant restriction",
+      "guidance": "Inverse style is only available for secondary (outlined) variant."
+    }
+  ],
+  "accessibility": {
+    "ariaRole": "button",
+    "ariaLabelRequired": {
+      "condition": {
+        "content": "icon-only"
+      },
+      "required": true,
+      "guidance": "Icon-only buttons must include an accessible label via aria-label or aria-labelledby for screen reader users."
+    },
+    "keyboardNavigation": {
+      "required": true,
+      "guidance": "All buttons must be keyboard accessible and respond to Enter and Space key presses."
+    },
+    "focusIndicators": {
+      "required": true,
+      "guidance": "Buttons must have visible focus indicators that meet WCAG 2.1 AA contrast requirements."
+    }
+  },
+  "usageContexts": [
+    {
+      "context": "primary-action",
+      "recommended": {
+        "variant": "primary (filled)",
+        "style": "brand"
+      },
+      "guidance": "Use primary (filled) variant with brand style for the main action on a page or within a section."
+    },
+    {
+      "context": "secondary-action-neutral",
+      "recommended": {
+        "variant": "secondary (outlined)",
+        "style": "neutral"
+      },
+      "guidance": "Neutral buttons support secondary actions by providing a low-emphasis alternative that keeps primary tasks visually clear."
+    },
+    {
+      "context": "secondary-action-brand",
+      "recommended": {
+        "variant": "secondary (outlined)",
+        "style": "brand"
+      },
+      "guidance": "Brand outline buttons provide a softer, secondary way to highlight important actions without competing with the primary button."
+    },
+    {
+      "context": "destructive-action",
+      "recommended": {
+        "variant": "primary (filled)",
+        "style": "destructive"
+      },
+      "guidance": "Use primary (filled) variant with destructive style for actions that permanently delete or remove data."
+    },
+    {
+      "context": "success-action",
+      "recommended": {
+        "variant": "primary (filled)",
+        "style": "success"
+      },
+      "guidance": "Use primary (filled) variant with success style for actions that complete a positive workflow."
+    },
+    {
+      "context": "tertiary-action",
+      "recommended": {
+        "variant": "tertiary (plain)",
+        "style": "brand"
+      },
+      "guidance": "Use tertiary (plain) variant with brand style for less prominent actions, cancel actions, or when space is limited. Plain buttons have no border or background."
+    },
+    {
+      "context": "mobile-primary",
+      "recommended": {
+        "size": "lrg 44px (mobile)",
+        "variant": "primary (filled)"
+      },
+      "guidance": "On mobile devices, use large size (44px) for primary action buttons to meet touch target size requirements (minimum 44x44px)."
+    }
+  ]
+}
+

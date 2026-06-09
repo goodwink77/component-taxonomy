@@ -1,0 +1,11 @@
+{
+    "name": "Card",
+    "structure": "recipe-component",
+    "intent": ["generic", "contextual", "workflow"],
+    "supportsPatterns": [
+      "Record Summary",
+      "Recommendation Display",
+      "Checkout"
+    ]
+  }
+  

@@ -1,0 +1,95 @@
+{
+  "component": {
+    "id": "accordions",
+    "name": "Accordions",
+    "description": "A container component consisting of a wrapper (Accordion) and child sections (Accordion Section). The wrapper orchestrates 2+ vertically stacked collapsible sections. Accordion Section is bundled with Accordion\u2014not available standalone.",
+    "version": "1.0",
+    "related": [
+      "Tabs",
+      "Tree",
+      "Expanable Section",
+      "Summary Detail"
+    ]
+  },
+  "taxonomy": {
+    "core": {
+      "universal": "standard",
+      "functionalGroup": "containers",
+      "structure": "compound"
+    },
+    "design": {
+      "variants": [
+        "single-expand",
+        "multi-expand"
+      ],
+      "styles": [
+        "standard"
+      ],
+      "sizes": [
+        "medium"
+      ],
+      "content": {
+        "label": {
+          "required": true
+        },
+        "icon": {
+          "supported": true,
+          "positions": [
+            "leading"
+          ]
+        },
+        "extensions": {
+          "overflowMenu": {
+            "supported": true,
+            "optional": true
+          },
+          "nested": {
+            "supported": true,
+            "optional": true
+          }
+        }
+      },
+      "states": {
+        "core": [
+          "enabled",
+          "hover",
+          "focus",
+          "focusVisible",
+          "focusWithin",
+          "disabled"
+        ],
+        "functional": [
+          "expandedCollapsed"
+        ],
+        "systemDriven": [
+          "loading",
+          "hidden"
+        ]
+      }
+    },
+    "context": {
+      "themes": [
+        "cosmos",
+        "lightning-blue"
+      ],
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "implementations": {
+        "blueprints": {
+          "ga": true
+        },
+        "lbc": {
+          "ga": true
+        },
+        "platformApi": {
+          "supported": false
+        },
+        "figma": {
+          "ga": true
+        }
+      }
+    }
+  }
+}

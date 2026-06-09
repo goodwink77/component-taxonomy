@@ -1,0 +1,27 @@
+{
+  "component": {
+    "id": "",
+    "name": "",
+    "description": "",
+    "version": ""
+  },
+  "taxonomy": {
+    "core": {
+      "universal": "",
+      "functionalGroup": "",
+      "structure": ""
+    },
+    "design": {
+      "variants": [],
+      "styles": [],
+      "sizes": [],
+      "content": {},
+      "states": []
+    },
+    "context": {
+      "themes": [],
+      "modes": [],
+      "implementations": {}
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "index": {
+    "version": "1.0.0",
+    "lastUpdated": "2024-01-01",
+    "description": "Cross-context mapping for SLDS component taxonomy"
+  },
+  "environments": {
+    "figma": {
+      "name": "Figma Design Library",
+      "type": "design",
+      "baseUrl": "https://figma.com/",
+      "components": {}
+    },
+    "slds": {
+      "name": "Salesforce Lightning Design System",
+      "type": "documentation",
+      "baseUrl": "https://www.lightningdesignsystem.com/",
+      "components": {}
+    },
+    "storybook": {
+      "name": "Component Storybook",
+      "type": "development",
+      "baseUrl": "https://storybook.internal/",
+      "components": {}
+    },
+    "github": {
+      "name": "GitHub Repository",
+      "type": "code",
+      "baseUrl": "https://github.com/salesforce/",
+      "components": {}
+    },
+    "lightning": {
+      "name": "Lightning Base Components",
+      "type": "framework",
+      "baseUrl": "https://developer.salesforce.com/docs/component-library/",
+      "components": {}
+    }
+  },
+  "components": {
+    "button": {
+      "figma": "https://figma.com/design/button-component",
+      "slds": "https://www.lightningdesignsystem.com/components/buttons/",
+      "storybook": "https://storybook.internal/?path=/story/button",
+      "github": "https://github.com/salesforce/design-system/tree/master/ui/components/buttons",
+      "lightning": "https://developer.salesforce.com/docs/component-library/bundle/lightning-button"
+    },
+    "input-field": {
+      "figma": "https://figma.com/design/input-field-component",
+      "slds": "https://www.lightningdesignsystem.com/components/input/",
+      "storybook": "https://storybook.internal/?path=/story/input",
+      "github": "https://github.com/salesforce/design-system/tree/master/ui/components/forms",
+      "lightning": "https://developer.salesforce.com/docs/component-library/bundle/lightning-input"
+    }
+  }
+}

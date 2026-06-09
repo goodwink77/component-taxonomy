@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Inputs - SLDS Taxonomy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand': {
+                            50: '#f0f4ff',
+                            100: '#e1e9ff',
+                            500: '#667eea',
+                            600: '#5a67d8',
+                            700: '#4c51bf'
+                        },
+                        'success': {
+                            500: '#38a169',
+                            600: '#319795'
+                        },
+                        'warning': {
+                            500: '#f6ad55'
+                        },
+                        'error': {
+                            500: '#e53e3e'
+                        }
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="component-detail.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body data-component-id="text-inputs">
+    <nav class="top-navigation">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="../../index.html" class="logo-link">
+                    <img src="../../images/sf-logo.png" alt="Salesforce Logo" class="salesforce-logo">
+                </a>
+            </div>
+            <ul class="nav-list">
+                <li><a href="../architecture.html" class="nav-link">Architecture</a></li>
+                <li><a href="../schema-guide.html" class="nav-link">Schema Guide</a></li>
+                <li><a href="../interactive-states.html" class="nav-link">Interactive States</a></li>
+                <li class="nav-dropdown">
+                    <span class="nav-link nav-dropdown-toggle active" aria-haspopup="true" aria-expanded="false">Pilot Components</span>
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="../component-explorer.html">View all</a></li>
+                        <li><a href="accordions.html">Accordions</a></li>
+                        <li><a href="avatar.html">Avatar</a></li>
+                        <li><a href="badges.html">Badges</a></li>
+                        <li><a href="buttons.html">Buttons</a></li>
+                        <li><a href="popovers.html">Popovers</a></li>
+                        <li><a href="text-inputs.html" class="active">Text Inputs</a></li>
+                        <li><a href="toggle-switch.html">Toggle Switch</a></li>
+                        <li><a href="toast.html">Toast</a></li>
+                    </ul>
+                </li>
+                <li class="nav-dropdown">
+                    <span class="nav-link nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Resources</span>
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="../glossary.html">Glossary</a></li>
+                        <li><a href="../axis-index.html">Axis Index</a></li>
+                        <li><a href="../faq.html">FAQs</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="detail-header">
+        <div class="container">
+            <nav class="breadcrumb">
+                <a href="../../index.html">SLDS Taxonomy</a>
+                <span>/</span>
+                <a href="../component-explorer.html">Pilot Components</a>
+                <span>/</span>
+                <span id="breadcrumb-current">Text Inputs</span>
+            </nav>
+            <div class="component-hero">
+                <div class="component-title">
+                    <h1 id="hero-title">Text Inputs</h1>
+                </div>
+                <p class="component-description" id="hero-description">A compound form component consisting of a Field Label and an Input Field.</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="detail-main">
+        <!-- Taxonomy Axes (metadata-driven: Core, Design, Context) -->
+        <section class="section">
+            <div class="container">
+                <h2>Taxonomy Axes</h2>
+                <div class="taxonomy-grid">
+                    <div class="taxonomy-section taxonomy-section-core">
+                        <h3 class="taxonomy-axis-header"><i data-lucide="earth" aria-hidden="true"></i> Core</h3>
+                        <div class="taxonomy-items">
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Universal:</span>
+                                <span class="taxonomy-value" id="taxonomy-universal">standard</span>
+                            </div>
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Functional Group:</span>
+                                <span class="taxonomy-value" id="taxonomy-functional-group">input</span>
+                            </div>
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Structure:</span>
+                                <span class="taxonomy-value" id="taxonomy-structure">compound</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="taxonomy-section taxonomy-section-design">
+                        <h3 class="taxonomy-axis-header"><i data-lucide="pencil-ruler" aria-hidden="true"></i> Design</h3>
+                        <div class="taxonomy-items">
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Variants:</span>
+                                <span class="taxonomy-value" id="taxonomy-variants">—</span>
+                            </div>
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Styles:</span>
+                                <span class="taxonomy-value" id="taxonomy-styles">—</span>
+                            </div>
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Sizes:</span>
+                                <span class="taxonomy-value" id="taxonomy-sizes">—</span>
+                            </div>
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Content:</span>
+                                <span class="taxonomy-value" id="taxonomy-content">—</span>
+                            </div>
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">States:</span>
+                                <span class="taxonomy-value"><a href="#interactive-states">Jump to Interactive States</a></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="taxonomy-section taxonomy-section-context">
+                        <h3 class="taxonomy-axis-header"><i data-lucide="monitor-cloud" aria-hidden="true"></i> Context</h3>
+                        <div class="taxonomy-items">
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Themes:</span>
+                                <span class="taxonomy-value" id="taxonomy-themes">—</span>
+                            </div>
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Modes:</span>
+                                <span class="taxonomy-value" id="taxonomy-modes">—</span>
+                            </div>
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Implementations:</span>
+                                <span class="taxonomy-value" id="taxonomy-implementations">—</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Component Anatomy -->
+        <section class="section bg-light">
+            <div class="container">
+                <h2>Component Anatomy</h2>
+                <p class="section-intro">Text Input is a <strong>compound component</strong> with two element levels: shared field-level elements and component-specific control-level elements</p>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem;">
+                    
+                    <!-- Field-Level Elements -->
+                    <div style="background: white; border-radius: 12px; padding: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+                        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 2px solid #667eea;">
+                            <span class="badge" style="background: #667eea; color: white; padding: 0.25rem 0.75rem; font-size: 0.75rem; font-weight: 600; border: none;">FIELD-LEVEL</span>
+                            <span style="font-size: 0.8125rem; color: #64748b;">Shared, non-standalone elements</span>
+                        </div>
+                        
+                        <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                            <!-- Label -->
+                            <div style="padding: 0.875rem; background: #f8f9fa; border-radius: 8px;">
+                                <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
+                                    <span style="font-weight: 600; color: #1e293b;">Label</span>
+                                    <span class="badge" style="font-size: 0.75rem; background: #dbeafe; color: #1d4ed8; padding: 0.25rem 0.5rem; border: none;">SHARED</span>
+                                </div>
+                                <p style="margin: 0; font-size: 0.75rem; color: #64748b;">Position: above, inline, hidden</p>
+                                <div style="margin-top: 0.5rem; padding-left: 1rem;">
+                                    <span style="font-size: 0.75rem; color: #64748b;">↳ <strong>Help Icon</strong> (triggers Tooltip)</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Control -->
+                            <div style="padding: 0.875rem; background: #e9ecef; border-radius: 8px;">
+                                <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
+                                    <span style="font-weight: 600; color: #1e293b;">Field Input</span>
+                                    <span class="badge" style="font-size: 0.75rem; background: #fecaca; color: #b91c1c; padding: 0.25rem 0.5rem; border: none;">REQUIRED</span>
+                                </div>
+                                <p style="margin: 0; font-size: 0.75rem; color: #64748b;">The primary input element</p>
+                            </div>
+                            
+                            <!-- Supporting Text -->
+                            <div style="padding: 0.875rem; background: #f8f9fa; border-radius: 8px;">
+                                <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
+                                    <span style="font-weight: 600; color: #1e293b;">Supporting Text</span>
+                                    <span class="badge" style="font-size: 0.75rem; background: #dbeafe; color: #1d4ed8; padding: 0.25rem 0.5rem; border: none;">SHARED</span>
+                                </div>
+                                <p style="margin: 0; font-size: 0.75rem; color: #64748b;">Variants: help, error, character-count</p>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid #e2e8f0;">
+                            <p style="font-size: 0.75rem; color: #64748b; margin: 0 0 0.5rem 0;"><strong>Shared with:</strong></p>
+                            <div style="display: flex; flex-wrap: wrap; gap: 0.375rem;">
+                                <span class="badge" style="background: #e2e8f0; color: #475569; padding: 0.25rem 0.5rem; font-size: 0.75rem; border: none;">Dropdown</span>
+                                <span class="badge" style="background: #e2e8f0; color: #475569; padding: 0.25rem 0.5rem; font-size: 0.75rem; border: none;">Textarea</span>
+                                <span class="badge" style="background: #e2e8f0; color: #475569; padding: 0.25rem 0.5rem; font-size: 0.75rem; border: none;">Checkbox</span>
+                                <span class="badge" style="background: #e2e8f0; color: #475569; padding: 0.25rem 0.5rem; font-size: 0.75rem; border: none;">Radio</span>
+                                <span class="badge" style="background: #e2e8f0; color: #475569; padding: 0.25rem 0.5rem; font-size: 0.75rem; border: none;">Combobox</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Control-Level Elements -->
+                    <div style="background: white; border-radius: 12px; padding: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+                        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 2px solid #f59e0b;">
+                            <span class="badge" style="background: #f59e0b; color: white; padding: 0.25rem 0.75rem; font-size: 0.75rem; font-weight: 600; border: none;">CONTROL-LEVEL</span>
+                            <span style="font-size: 0.8125rem; color: #64748b;">Component-specific elements</span>
+                        </div>
+                        
+                        <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                            <!-- Placeholder -->
+                            <div style="padding: 0.875rem; background: #f8f9fa; border-radius: 8px;">
+                                <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
+                                    <span style="font-weight: 600; color: #1e293b;">Placeholder</span>
+                                    <span class="badge" style="font-size: 0.75rem; background: #fef3c7; color: #92400e; padding: 0.25rem 0.5rem; border: none;">OPTIONAL</span>
+                                </div>
+                                <p style="margin: 0; font-size: 0.75rem; color: #64748b;">Hint text inside empty input</p>
+                            </div>
+                            
+                            <!-- Leading Icon -->
+                            <div style="padding: 0.875rem; background: #e9ecef; border-radius: 8px;">
+                                <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
+                                    <span style="font-weight: 600; color: #1e293b;">Leading Icon</span>
+                                    <span class="badge" style="font-size: 0.75rem; background: #e2e8f0; color: #374151; padding: 0.25rem 0.5rem; border: none;">NON-INTERACTIVE</span>
+                                </div>
+                                <p style="margin: 0; font-size: 0.75rem; color: #64748b;">Decorative icon at start</p>
+                            </div>
+                            
+                            <!-- Trailing Icon -->
+                            <div style="padding: 0.875rem; background: #f8f9fa; border-radius: 8px;">
+                                <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
+                                    <span style="font-weight: 600; color: #1e293b;">Trailing Icon</span>
+                                    <span class="badge" style="font-size: 0.75rem; background: #fef3c7; color: #b45309; padding: 0.25rem 0.5rem; border: none;">INTERACTIVE</span>
+                                </div>
+                                <p style="margin: 0; font-size: 0.75rem; color: #64748b;">Actions: clear, visibility-toggle</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Interactive States -->
+        <section id="interactive-states" class="section bg-light">
+            <div class="container">
+                <h2>Interactive States</h2>
+                <p class="section-intro">Based on the authoritative <code>interactive_states.json</code> schema. <span class="persistence-legend"><span class="persistence-badge persistent"><i data-lucide="lock" aria-hidden="true"></i> persistent</span> = maintains state &nbsp; <span class="persistence-badge ephemeral"><i data-lucide="timer" aria-hidden="true"></i> ephemeral</span> = temporary</span></p>
+
+                <div class="states-grid">
+                    <div class="states-category">
+                        <h3>Core States</h3>
+                        <p class="states-description">Foundational interactive behaviors that every interactive component must support.</p>
+                        <div class="states-list">
+                            <span class="state-item base-badge badge-persistent badge-with-icon" data-persistence="persistent"><i data-lucide="lock" class="enum-value-icon" aria-hidden="true"></i>enabled</span>
+                            <span class="state-item base-badge badge-ephemeral badge-with-icon" data-persistence="ephemeral"><i data-lucide="timer" class="enum-value-icon" aria-hidden="true"></i>hover</span>
+                            <span class="state-item base-badge badge-ephemeral badge-with-icon" data-persistence="ephemeral"><i data-lucide="timer" class="enum-value-icon" aria-hidden="true"></i>focus</span>
+                            <span class="state-item base-badge badge-ephemeral badge-with-icon" data-persistence="ephemeral"><i data-lucide="timer" class="enum-value-icon" aria-hidden="true"></i>focusVisible</span>
+                            <span class="state-item base-badge badge-ephemeral badge-with-icon" data-persistence="ephemeral"><i data-lucide="timer" class="enum-value-icon" aria-hidden="true"></i>focusWithin</span>
+                            <span class="state-item base-badge badge-persistent badge-with-icon" data-persistence="persistent"><i data-lucide="lock" class="enum-value-icon" aria-hidden="true"></i>disabled</span>
+                        </div>
+                    </div>
+
+                    <div class="states-category">
+                        <h3>Functional States</h3>
+                        <p class="states-description">Contextual states that reflect the role or status during an interaction.</p>
+                        <div class="states-list">
+                            <span class="state-item base-badge badge-persistent badge-with-icon" data-persistence="persistent"><i data-lucide="lock" class="enum-value-icon" aria-hidden="true"></i>readOnly</span>
+                            <span class="state-item base-badge badge-persistent badge-with-icon" data-persistence="persistent"><i data-lucide="lock" class="enum-value-icon" aria-hidden="true"></i>unsavedDirty</span>
+                        </div>
+                    </div>
+
+                    <div class="states-category">
+                        <h3>System-Driven States</h3>
+                        <p class="states-description">States triggered by the application or system without direct user interaction.</p>
+                        <div class="states-list">
+                            <span class="state-item base-badge badge-ephemeral badge-with-icon" data-persistence="ephemeral"><i data-lucide="timer" class="enum-value-icon" aria-hidden="true"></i>loading</span>
+                            <span class="state-item base-badge badge-ephemeral badge-with-icon" data-persistence="ephemeral"><i data-lucide="timer" class="enum-value-icon" aria-hidden="true"></i>hidden</span>
+                            <span class="state-item base-badge badge-persistent badge-with-icon" data-persistence="persistent"><i data-lucide="lock" class="enum-value-icon" aria-hidden="true"></i>required</span>
+                            <span class="state-item base-badge badge-persistent badge-with-icon" data-persistence="persistent"><i data-lucide="lock" class="enum-value-icon" aria-hidden="true"></i>errorFailure</span>
+                            <span class="state-item base-badge badge-persistent badge-with-icon" data-persistence="persistent"><i data-lucide="lock" class="enum-value-icon" aria-hidden="true"></i>success</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Variants Details -->
+        <section class="section">
+            <div class="container">
+                <h2>Variants & Options</h2>
+                <div class="variants-grid">
+                    <!-- Functional Variants Card - Full Width -->
+                    <div class="variant-category" style="grid-column: 1 / -1;">
+                        <h3>Functional Variants</h3>
+                        <div class="variant-definitions" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 1.5rem;">
+                            <div class="variant-definition-card" style="background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%); border-radius: 12px; padding: 1.25rem;">
+                                <label class="variant-item" style="margin-bottom: 0.75rem; display: flex; align-items: center;">
+                                    <input type="radio" name="variant" value="single" checked>
+                                    <span style="font-weight: 600; font-size: 1rem;">Single</span>
+                                </label>
+                                <p style="margin: 0; font-size: 0.875rem; color: #475569; line-height: 1.6;">
+                                    A standalone text input field for collecting individual data points. Supports various HTML input types (text, email, password, number, search, tel, url) through the inputType property.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Configuration Variants Card - Full Width -->
+                    <div class="variant-category" style="grid-column: 1 / -1;">
+                        <h3>Configuration Variants</h3>
+                        <div class="style-variants-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;">
+                            <div class="style-variant-column">
+                                <h4 style="font-size: 1rem; font-weight: 600; color: #1e293b; margin-bottom: 0.75rem;">Styles</h4>
+                                <p class="variant-description"
+                                    style="font-size: 0.875rem; color: #64748b; margin-bottom: 0.75rem; line-height: 1.5;">
+                                    Visual treatment applied to the input field.
+                                </p>
+                                <div class="variant-list" data-category="style">
+                                    <label class="variant-item">
+                                        <input type="radio" name="style" value="standard" checked>
+                                        <span>Standard</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="style-variant-column">
+                                <h4 style="font-size: 1rem; font-weight: 600; color: #1e293b; margin-bottom: 0.75rem;">Input Type</h4>
+                                <p class="variant-description"
+                                    style="font-size: 0.875rem; color: #64748b; margin-bottom: 0.75rem; line-height: 1.5;">
+                                    HTML input type that determines keyboard behavior and validation.
+                                </p>
+                                <div class="variant-list" data-category="inputType">
+                                    <label class="variant-item">
+                                        <input type="radio" name="inputType" value="text" checked>
+                                        <span>Text</span>
+                                    </label>
+                                    <label class="variant-item">
+                                        <input type="radio" name="inputType" value="email">
+                                        <span>Email</span>
+                                    </label>
+                                    <label class="variant-item">
+                                        <input type="radio" name="inputType" value="password">
+                                        <span>Password</span>
+                                    </label>
+                                    <label class="variant-item">
+                                        <input type="radio" name="inputType" value="number">
+                                        <span>Number</span>
+                                    </label>
+                                    <label class="variant-item">
+                                        <input type="radio" name="inputType" value="search">
+                                        <span>Search</span>
+                                    </label>
+                                    <label class="variant-item">
+                                        <input type="radio" name="inputType" value="tel">
+                                        <span>Tel</span>
+                                    </label>
+                                    <label class="variant-item">
+                                        <input type="radio" name="inputType" value="url">
+                                        <span>Url</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="style-variant-column">
+                                <h4 style="font-size: 1rem; font-weight: 600; color: #1e293b; margin-bottom: 0.75rem;">Sizes</h4>
+                                <p class="variant-description"
+                                    style="font-size: 0.875rem; color: #64748b; margin-bottom: 0.75rem; line-height: 1.5;">
+                                    Input field dimensions for different contexts.
+                                </p>
+                                <div class="variant-list" data-category="size">
+                                    <label class="variant-item">
+                                        <input type="radio" name="size" value="medium" checked>
+                                        <span>Medium</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Compound Component Controls Card - Full Width -->
+                    <div class="variant-category" style="grid-column: 1 / -1; margin-top: 1rem;">
+                        <h3>Compound Component Controls</h3>
+                        <p class="variant-description" style="font-size: 0.875rem; color: #64748b; margin-bottom: 1rem; line-height: 1.5;">
+                            Configure the field-level elements that make up the Text Input: Field Label, Button Icon (help), and Support Text.
+                        </p>
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;">
+                            <!-- Field Label Position -->
+                            <div style="background: #f8f9fa; border-radius: 10px; padding: 1.25rem;">
+                                <h4 style="margin: 0 0 0.75rem 0; font-size: 0.9375rem; font-weight: 600; color: #1e293b; display: flex; align-items: center; gap: 0.5rem;">
+                                    <span class="badge" style="font-size: 0.75rem; background: #e2e8f0; color: #475569; padding: 0.25rem 0.5rem; border-color: #cbd5e1;">FIELD-LEVEL</span>
+                                    Field Label
+                                </h4>
+                                <p style="font-size: 0.8125rem; color: #64748b; margin: 0 0 0.75rem 0;">Position of the label relative to the input field.</p>
+                                <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                                    <label class="toggle-label" style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; cursor: pointer;">
+                                        <input type="radio" name="label-position" id="toggle-label-above" value="label-above" checked style="accent-color: #667eea;">
+                                        <span>label-above</span>
+                                    </label>
+                                    <label class="toggle-label" style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; cursor: pointer;">
+                                        <input type="radio" name="label-position" id="toggle-label-inline" value="label-inline" style="accent-color: #667eea;">
+                                        <span>label-inline</span>
+                                    </label>
+                                    <label class="toggle-label" style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; cursor: pointer;">
+                                        <input type="radio" name="label-position" id="toggle-label-hidden" value="label-hidden" style="accent-color: #667eea;">
+                                        <span>label-hidden</span>
+                                    </label>
+                                </div>
+                                <div style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid #c7d2fe;">
+                                    <label class="toggle-label" style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; cursor: pointer;">
+                                        <input type="checkbox" id="toggle-required" class="toggle-checkbox" style="accent-color: #ba0517;">
+                                        <span style="color: #ba0517; font-weight: 500;">* required</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Button Icon (Help) -->
+                            <div style="background: #f8f9fa; border-radius: 10px; padding: 1.25rem;">
+                                <h4 style="margin: 0 0 0.75rem 0; font-size: 0.9375rem; font-weight: 600; color: #1e293b; display: flex; align-items: center; gap: 0.5rem;">
+                                    <span class="badge" style="font-size: 0.75rem; background: #e2e8f0; color: #475569; padding: 0.25rem 0.5rem; border-color: #cbd5e1;">INTERACTIVE</span>
+                                    Button Icon
+                                </h4>
+                                <p style="font-size: 0.8125rem; color: #64748b; margin: 0 0 0.75rem 0;">Optional help icon that triggers a tooltip on hover.</p>
+                                <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                                    <label class="toggle-label" style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; cursor: pointer;">
+                                        <input type="checkbox" id="toggle-help" class="toggle-checkbox" style="accent-color: #eab308;">
+                                        <span>help → tooltip</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Support Text -->
+                            <div style="background: #f8f9fa; border-radius: 10px; padding: 1.25rem;">
+                                <h4 style="margin: 0 0 0.75rem 0; font-size: 0.9375rem; font-weight: 600; color: #1e293b; display: flex; align-items: center; gap: 0.5rem;">
+                                    <span class="badge" style="font-size: 0.75rem; background: #e2e8f0; color: #475569; padding: 0.25rem 0.5rem; border-color: #cbd5e1;">FIELD-LEVEL</span>
+                                    Support Text
+                                </h4>
+                                <p style="font-size: 0.8125rem; color: #64748b; margin: 0 0 0.75rem 0;">Optional text below the input for help or validation. Leading icon is optional but required on error or warning.</p>
+                                <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                                    <label class="toggle-label" style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; cursor: pointer;">
+                                        <input type="checkbox" id="toggle-support-text" class="toggle-checkbox" style="accent-color: #667eea;">
+                                        <span>Support text</span>
+                                    </label>
+                                    <label class="toggle-label" style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; cursor: pointer;">
+                                        <input type="checkbox" id="toggle-support-text-icon" class="toggle-checkbox" style="accent-color: #667eea;">
+                                        <span>Support text + Icon</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="code-generator-actions">
+                    <div class="toggle-group">
+                        <label class="toggle-label">
+                            <input type="checkbox" id="toggle-disabled" class="toggle-checkbox">
+                            <span>Disabled</span>
+                        </label>
+                    </div>
+                    <button id="generate-code-btn" class="btn-generate-code">Generate Example</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Preview Section -->
+        <section class="section bg-light" id="code-block-section" style="display: none;">
+            <div class="container">
+                <h2>Example Preview</h2>
+                <div class="preview-container" id="component-preview">
+                    <!-- Component preview will be generated here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Context Mapping -->
+        <section class="section bg-light">
+            <div class="container">
+                <h2>Cross-Context Mapping</h2>
+                <p class="section-intro">How this component maps across design and development contexts</p>
+
+                <div class="context-grid">
+                    <div class="context-card">
+                        <h4><span class="env-icon" aria-hidden="true"><i data-lucide="palette"></i></span> Figma</h4>
+                        <p class="env-name">Input Component</p>
+                        <a href="https://www.figma.com/community/file/1399892502513202095" class="env-link" target="_blank" rel="noopener noreferrer">View in Figma</a>
+                    </div>
+                    <div class="context-card">
+                        <h4><span class="env-icon" aria-hidden="true"><i data-lucide="book-open"></i></span> SLDS Docs</h4>
+                        <p class="env-name">input</p>
+                        <a href="https://www.lightningdesignsystem.com/components/input/" class="env-link" target="_blank" rel="noopener noreferrer">View Documentation</a>
+                    </div>
+                    <div class="context-card">
+                        <h4><span class="env-icon" aria-hidden="true"><i data-lucide="book"></i></span> Storybook</h4>
+                        <p class="env-name">Input</p>
+                        <a href="https://storybook.internal/?path=/story/input" class="env-link" target="_blank" rel="noopener noreferrer">View in Storybook</a>
+                    </div>
+                    <div class="context-card">
+                        <h4><span class="env-icon" aria-hidden="true"><i data-lucide="github"></i></span> GitHub</h4>
+                        <p class="env-name">ui/components/input</p>
+                        <a href="https://github.com/salesforce/design-system/tree/master/ui/components/input" class="env-link" target="_blank" rel="noopener noreferrer">View Source Code</a>
+                    </div>
+                    <div class="context-card">
+                        <h4><span class="env-icon" aria-hidden="true"><i data-lucide="zap"></i></span> Lightning</h4>
+                        <p class="env-name">lightning-input</p>
+                        <a href="https://developer.salesforce.com/docs/component-library/bundle/lightning-input" class="env-link" target="_blank" rel="noopener noreferrer">View Component Library</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- JSON Schema -->
+        <section class="section bg-light">
+            <div class="container">
+                <h2>Component JSON</h2>
+                <p class="section-intro">Structured metadata for the 3-Axis taxonomy (Core, Design, Context)</p>
+
+                <!-- Metadata Schema Tables (by Axis) -->
+                <div class="schema-table-container">
+                    <h3 class="schema-section-title">Component</h3>
+                    <div class="schema-table-wrapper">
+                        <table class="schema-table">
+                            <thead>
+                                <tr>
+                                    <th>Property</th>
+                                    <th>Type</th>
+                                    <th>Required</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="prop">component</td>
+                                    <td class="type"><code>object</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Component identity and metadata</td>
+                                </tr>
+                                <tr class="alt">
+                                    <td class="prop">component.id</td>
+                                    <td class="type"><code>string</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Stable, machine-readable identifier (e.g., "text-inputs")</td>
+                                </tr>
+                                <tr>
+                                    <td class="prop">component.name</td>
+                                    <td class="type"><code>string</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Human-readable component name</td>
+                                </tr>
+                                <tr class="alt">
+                                    <td class="prop">component.description</td>
+                                    <td class="type"><code>string</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Conceptual description of the component</td>
+                                </tr>
+                                <tr>
+                                    <td class="prop">component.version</td>
+                                    <td class="type"><code>string</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Metadata schema version (e.g., "1.0")</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3 class="schema-section-title">Core</h3>
+                    <div class="schema-table-wrapper">
+                        <table class="schema-table">
+                            <thead>
+                                <tr>
+                                    <th>Property</th>
+                                    <th>Type</th>
+                                    <th>Required</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="prop">taxonomy.core.universal</td>
+                                    <td class="type"><code>string</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>"standard" or "system-specific". Text Inputs: "standard"</td>
+                                </tr>
+                                <tr class="alt">
+                                    <td class="prop">taxonomy.core.functionalGroup</td>
+                                    <td class="type"><code>string</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Functional grouping. Text Inputs: "input"</td>
+                                </tr>
+                                <tr>
+                                    <td class="prop">taxonomy.core.structure</td>
+                                    <td class="type"><code>string</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>"atomic", "compound", or "recipe". Text Inputs: "compound"</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3 class="schema-section-title">Design</h3>
+                    <div class="schema-table-wrapper">
+                        <table class="schema-table">
+                            <thead>
+                                <tr>
+                                    <th>Property</th>
+                                    <th>Type</th>
+                                    <th>Required</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="prop">taxonomy.design.variants</td>
+                                    <td class="type"><code>array&lt;string&gt;</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Visual or structural variants. Text Inputs: ["single"]</td>
+                                </tr>
+                                <tr class="alt">
+                                    <td class="prop">taxonomy.design.styles</td>
+                                    <td class="type"><code>array&lt;string&gt;</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Stylistic treatments. Text Inputs: ["standard"]</td>
+                                </tr>
+                                <tr>
+                                    <td class="prop">taxonomy.design.sizes</td>
+                                    <td class="type"><code>array&lt;string&gt;</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Supported sizes. Text Inputs: ["medium"]</td>
+                                </tr>
+                                <tr class="alt">
+                                    <td class="prop">taxonomy.design.content</td>
+                                    <td class="type"><code>object</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Content options: label, icon (leading/trailing), supportText (leadingIcon optional, required on error or warning), inputType (text, email, password, number, search, tel, url), spinner (trailing, left of clear when loading). See anatomy.</td>
+                                </tr>
+                                <tr>
+                                    <td class="prop">taxonomy.design.states</td>
+                                    <td class="type"><code>object</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Object with <code>core</code>, <code>functional</code>, <code>systemDriven</code> arrays of state names. See <a href="#interactive-states">Interactive States</a>.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3 class="schema-section-title">Context</h3>
+                    <div class="schema-table-wrapper">
+                        <table class="schema-table">
+                            <thead>
+                                <tr>
+                                    <th>Property</th>
+                                    <th>Type</th>
+                                    <th>Required</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="prop">taxonomy.context.themes</td>
+                                    <td class="type"><code>array&lt;string&gt;</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Design themes. Text Inputs: ["cosmos", "lightning-blue"]</td>
+                                </tr>
+                                <tr class="alt">
+                                    <td class="prop">taxonomy.context.modes</td>
+                                    <td class="type"><code>array&lt;string&gt;</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Context or density modes. Text Inputs: ["light", "dark"]</td>
+                                </tr>
+                                <tr>
+                                    <td class="prop">taxonomy.context.implementations</td>
+                                    <td class="type"><code>object</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>blueprints (ga), lbc (ga), platformApi (supported). Text Inputs: blueprints ga true; lbc ga true; platformApi.supported false</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="json-container">
+                    <pre><code class="json-code">// Loading component JSON...</code></pre>
+                </div>
+
+                <div class="json-actions">
+                    <button onclick="copyToClipboard()" class="btn-copy">Copy JSON</button>
+                    <a href="../../components/text-inputs.json" class="btn-download" target="_blank">Download File</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>UX Foundations | SLDS | Built with Frustration and 💙.</p>
+            <div class="footer-nav">
+                <a href="../../index.html">← Back to Overview</a>
+                <a href="../component-explorer.html">View All Pilot Components</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="component-detail.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>document.addEventListener('DOMContentLoaded', function(){ if (typeof lucide !== 'undefined') lucide.createIcons(); });</script>
+</body>
+
+</html>

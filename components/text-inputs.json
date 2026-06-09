@@ -1,0 +1,107 @@
+{
+  "component": {
+    "id": "text-inputs",
+    "name": "Text Inputs",
+    "description": "A recipe form component consisting of a Field Label and an Input Field.",
+    "version": "1.0"
+  },
+  "taxonomy": {
+    "core": {
+      "universal": "standard",
+      "functionalGroup": "input",
+      "structure": "compound"
+    },
+    "design": {
+      "variants": [
+        "single"
+      ],
+      "styles": [
+        "standard"
+      ],
+      "sizes": [
+        "medium"
+      ],
+      "content": {
+        "label": {
+          "required": false
+        },
+        "icon": {
+          "supported": true,
+          "positions": [
+            "leading",
+            "trailing"
+          ]
+        },
+        "supportText": {
+          "supported": true
+        },
+        "extensions": {
+          "supportTextLeadingIcon": {
+            "optional": true,
+            "requiredOnErrorOrWarning": true
+          },
+          "inputType": {
+            "supported": true,
+            "types": [
+              "text",
+              "email",
+              "password",
+              "number",
+              "search",
+              "tel",
+              "url"
+            ]
+          },
+          "spinner": {
+            "supported": true,
+            "position": "trailing",
+            "description": "Loading indicator shown just left of the clear button when in loading state"
+          }
+        }
+      },
+      "states": {
+        "core": [
+          "enabled",
+          "hover",
+          "focus",
+          "focusVisible",
+          "disabled"
+        ],
+        "functional": [
+          "readOnly",
+          "viewOnly",
+          "unsavedDirty"
+        ],
+        "systemDriven": [
+          "loading",
+          "required",
+          "errorFailure"
+        ]
+      }
+    },
+    "context": {
+      "themes": [
+        "cosmos",
+        "lightning-blue"
+      ],
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "implementations": {
+        "blueprints": {
+          "ga": true
+        },
+        "lbc": {
+          "ga": true
+        },
+        "platformApi": {
+          "supported": false
+        },
+        "figma": {
+          "ga": true
+        }
+      }
+    }
+  }
+}

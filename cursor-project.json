@@ -1,0 +1,61 @@
+{
+  "name": "SLDS Taxonomy",
+  "description": "A comprehensive, AI-ready design system taxonomy for Salesforce Lightning Design System (SLDS). This project defines a unified component taxonomy with structured metadata, validation systems, and interactive web documentation to enable AI-driven automation and design-to-code workflows.",
+  "version": "1.0.0",
+  "type": "design-system",
+  "tags": [
+    "design-system",
+    "taxonomy",
+    "slds",
+    "salesforce",
+    "ai-ready",
+    "component-library",
+    "metadata",
+    "web-app"
+  ],
+  "languages": [
+    "html",
+    "css",
+    "javascript",
+    "python",
+    "json"
+  ],
+  "frameworks": [
+    "vanilla-js",
+    "tailwindcss"
+  ],
+  "structure": {
+    "components/": "JSON metadata files for each component in the taxonomy",
+    "schema/": "JSON Schema files for validation",
+    "mappings/": "Cross-context mapping configurations",
+    "scripts/": "Python automation scripts for validation and generation",
+    "docs/": "Project documentation and guides",
+    "pages/": "Main application pages",
+    "pages/components/": "Individual component detail pages",
+    "images/": "Static assets for the web application"
+  },
+  "entry_points": {
+    "main": "index.html",
+    "validation": "scripts/validate-components.py",
+    "generation": "scripts/generate-component-pages.py"
+  },
+  "goals": [
+    "Enable AI-driven design system automation",
+    "Provide structured component metadata",
+    "Create interactive taxonomy exploration",
+    "Maintain consistency across design contexts",
+    "Support RAG (Retrieval-Augmented Generation) workflows"
+  ],
+  "pilot_components": [
+    "Buttons",
+    "Toast",
+    "Avatars", 
+    "Progress Indicators",
+    "Checkboxes",
+    "Comboboxes",
+    "Menus",
+    "Pills",
+    "Text Inputs",
+    "Badges"
+  ]
+}

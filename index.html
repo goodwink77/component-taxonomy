@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Component Taxonomy Architecture | SLDS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand': {
+                            50: '#f0f4ff',
+                            100: '#e1e9ff',
+                            500: '#667eea',
+                            600: '#5a67d8',
+                            700: '#4c51bf'
+                        },
+                        'success': {
+                            500: '#38a169',
+                            600: '#319795'
+                        },
+                        'warning': {
+                            500: '#f6ad55'
+                        },
+                        'error': {
+                            500: '#e53e3e'
+                        }
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="page-index">
+    <nav class="top-navigation">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="index.html" class="logo-link">
+                    <img src="images/sf-logo.png" alt="Salesforce Logo" class="salesforce-logo">
+                </a>
+            </div>
+            <ul class="nav-list">
+                <li><a href="pages/architecture.html" class="nav-link">Architecture</a></li>
+                <li><a href="pages/schema-guide.html" class="nav-link">Schema Guide</a></li>
+                <li><a href="pages/interactive-states.html" class="nav-link">Interactive States</a></li>
+                <li class="nav-dropdown">
+                    <span class="nav-link nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Pilot Components</span>
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="pages/component-explorer.html">View all</a></li>
+                        <li><a href="pages/components/accordions.html">Accordions</a></li>
+                        <li><a href="pages/components/buttons.html">Buttons</a></li>
+                        <li><a href="pages/components/popovers.html">Popovers</a></li>
+                        <li><a href="pages/components/text-inputs.html">Text Inputs</a></li>
+                        <li><a href="pages/components/toast.html">Toast</a></li>
+                    </ul>
+                </li>
+                <li class="nav-dropdown">
+                    <span class="nav-link nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Resources</span>
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="pages/glossary.html">Glossary</a></li>
+                        <li><a href="pages/axis-index.html">Axis Index</a></li>
+                        <li><a href="pages/faq.html">FAQs</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container">
+            <img src="images/agentforce-hero.png" alt="Agentforce" class="hero-image">
+            <h1>Component Taxonomy</h1>
+            <p class="hero-subtitle">A structured, multi-axis model for governing and scaliing design system components</p>
+            <p class="hero-description">
+                Component Taxonomy uses a 3-Axis model to define UI components as shared concepts, not framework-specific implementations—creating a scalable, consistent foundation for building across platforms, products, and the future.
+            </p>
+        </div>
+    </header>
+
+    <main>
+        <!-- Compare & Contrast: Biological vs Dimensional Taxonomy -->
+        <section id="taxonomy-comparison" class="section comparison-section">
+            <div class="container">
+                <h2>Biological vs Dimensional (3-Axis) Taxonomy</h2>
+                <p class="section-intro">Understanding how the Component Taxonomy differs from the familiar biological model helps clarify why a multi-axis approach is used for design systems.</p>
+                <div class="comparison-table-wrapper">
+                    <table class="comparison-table" role="table" aria-label="Comparison of biological taxonomy and dimensional 3-axis taxonomy">
+                        <thead>
+                            <tr>
+                                <th scope="col">Aspect</th>
+                                <th scope="col">Biological Taxonomy</th>
+                                <th scope="col">Dimensional Taxonomy (3-Axis)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Structure</th>
+                                <td>Single hierarchical tree (Kingdom → Phylum → Class → Order → Family → Genus → Species)</td>
+                                <td>Three independent axes: Core, Design, and Context—each with its own lenses</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Organization</th>
+                                <td>Strict parent-child hierarchy; every item has one fixed place in the tree</td>
+                                <td>Multi-dimensional; a component is described by attributes across axes, not a single path</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Flexibility</th>
+                                <td>Low—changing one level can force reclassification of many entities</td>
+                                <td>High—axes and lenses are independent; change in one axis doesn’t ripple through others</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Primary use</th>
+                                <td>Classifying living organisms by evolutionary relationship and shared traits</td>
+                                <td>Classifying UI components by purpose, design, and context for design systems and tooling</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Identity</th>
+                                <td>An organism belongs to one species in one lineage</td>
+                                <td>A component is defined by a combination of Core + Design + Context attributes (e.g., theme, mode, platform)</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Adaptation</th>
+                                <td>Evolution is slow; taxonomy reflects stable, inherited characteristics</td>
+                                <td>Components adapt quickly to new themes, modes, platforms, or implementations without redefining the core concept</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Overview Section -->
+        <section id="overview" class="section">
+            <div class="container">
+                <div class="three-axis-header overview-content">
+                    <h2>The 3-Axis Model Taxonomy</h2>
+                    <p class="section-intro">The 3-Axis Model explains components by breaking them into three independent axes: Core, Design, and Context.</p>
+                    <p class="section-intro">Each axis is made up of a set of lenses. Lenses are focused views that describe one specific aspect of a component. Instead of forcing everything into a single definition, lenses let us explain components clearly, consistently, and at the right level of detail.</p>
+                    <ul class="overview-axis-list">
+                        <li><strong>Core</strong> lenses describe what a component is: its purpose, structure, behavior, and states.</li>
+                        <li><strong>Design</strong> lenses describe how a component looks: theme, mode, density, and visual styling.</li>
+                        <li><strong>Context</strong> lenses describe where and how a component is used: platform, surface, and environment.</li>
+                    </ul>
+                    <p class="section-intro">Because axes and lenses are independent, changes in one area don’t ripple through the entire system. A component can adapt to new themes, modes, or platforms—Lightning, Blueprints, React, APIs—without redefining its meaning or duplicating guidance.</p>
+                    <p class="section-intro">The result is a scalable, governed source of truth built on a clear taxonomy, with component parity across implementations defined and enforced through metadata.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation Cards (Figma nav-card) -->
+        <section class="section nav-cards-section">
+            <div class="container">
+                <div class="navigation-cards navigation-cards--home">
+                    <a href="pages/architecture.html#core-axis" class="nav-card nav-card--figma">
+                        <div class="nav-card__content">
+                            <h3 class="nav-card__title">Core</h3>
+                            <p class="nav-card__subtitle">Defines the component’s fundamental identity—its purpose, essential parts, and boundaries—independent of styling, behavior, or implementation.</p>
+                            <br>
+                            <p class="nav-card__subtitle">Lenes: <strong>3</strong></p>
+                        </div>
+                        <div class="nav-card__footer">
+                            <span class="nav-card__link">Learn more</span>
+                            <div class="nav-card__icon" aria-hidden="true">
+                                <i data-lucide="earth"></i>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="pages/architecture.html#design-axis" class="nav-card nav-card--figma">
+                        <div class="nav-card__content">
+                            <h3 class="nav-card__title">Design</h3>
+                            <p class="nav-card__subtitle">Describes interaction, states, accessibility requirements, and visual rules that shape how the component looks, responds, and feels to users.</p>
+                            <br>
+                            <p class="nav-card__subtitle">Lenes: <strong>5</strong></p>
+                        </div>
+                        <div class="nav-card__footer">
+                            <span class="nav-card__link">Learn more</span>
+                            <div class="nav-card__icon" aria-hidden="true">
+                                <i data-lucide="pencil-ruler"></i>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="pages/architecture.html#context-axis" class="nav-card nav-card--figma">
+                        <div class="nav-card__content">
+                            <h3 class="nav-card__title">Context</h3>
+                            <p class="nav-card__subtitle">Where and how a component is realized, without redefining the component itself.</p>
+                            <br>
+                            <p class="nav-card__subtitle">Lenes: <strong>3</strong></p>
+                        </div>
+                        <div class="nav-card__footer">
+                            <span class="nav-card__link">Learn more</span>
+                            <div class="nav-card__icon" aria-hidden="true">
+                                <i data-lucide="monitor-cloud"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            </section>
+
+        <!-- Why This Exists + stats (below the arch) -->
+        <section id="why-this-exists" class="section">
+            <div class="container">
+                <h2>Taxonomy Stats</h2>
+                <p class="section-intro">A traditional single-axis model is no longer sufficient. This taxonomy provides a shared language and metadata foundation that supports documentation, governance, tooling, and automation.</p>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">5</div>
+                        <div class="stat-label">Pilot Components</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">53</div>
+                        <div class="stat-label">Interactive States</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">3</div>
+                        <div class="stat-label">Taxonomy Axes</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">4</div>
+                        <div class="stat-label">Functional Groups</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>UX Foundations | SLDS | Built with Frustration and 💙.</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

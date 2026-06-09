@@ -1,0 +1,299 @@
+{
+  "core": {
+    "about": "Core states are foundational interactive behaviors that every interactive component must support, regardless of complexity, context, or use case. They aren't optional and establish the baseline for usability, accessibility, and consistency across the Salesforce ecosystem.",
+    "enabled": {
+      "description": "The default interactive state: ready for user input or action.",
+      "appliesTo": "All interactive UI elements.",
+      "examples": [
+        "Button",
+        "Input",
+        "Checkbox"
+      ],
+      "persistence": "persistent"
+    },
+    "hover": {
+      "description": "The mouse pointer is resting over the component.",
+      "appliesTo": "Pointer-based components.",
+      "examples": [
+        "Button",
+        "Menu Item",
+        "Link"
+      ],
+      "persistence": "ephemeral"
+    },
+    "focus": {
+      "description": "The component is currently receiving keyboard or screen reader input.",
+      "appliesTo": "Inputs, links, and other focusable elements.",
+      "examples": [
+        "Input",
+        "Button",
+        "Textarea"
+      ],
+      "persistence": "ephemeral"
+    },
+    "focusVisible": {
+      "description": "A keyboard- or assistive-tech-specific version of focus that only displays when triggered by non-mouse input.",
+      "appliesTo": "Inputs, links, and other focusable elements.",
+      "examples": [
+        "Input",
+        "Button",
+        "Textarea"
+      ],
+      "persistence": "ephemeral"
+    },
+    "focusWithin": {
+      "description": "Applies to a parent element when any of its child elements has focus. Useful for styling containers or groups.",
+      "appliesTo": "Components with hidden content or interactive containers.",
+      "examples": [
+        "Accordion",
+        "Combobox",
+        "Dropdown"
+      ],
+      "persistence": "ephemeral"
+    },
+    "pressed": {
+      "description": "The component is actively being triggered via mouse or keyboard input.",
+      "appliesTo": "Buttons, toggles, and other actionable components.",
+      "examples": [
+        "Button",
+        "Split Menu",
+        "Icon Button"
+      ],
+      "persistence": "ephemeral"
+    },
+    "active": {
+      "description": "The component is currently in an engaged or selected state.",
+      "appliesTo": "Tabs, toggles, and selected items.",
+      "examples": [
+        "Tab",
+        "Toggle",
+        "Pill",
+        "List Item"
+      ],
+      "persistence": "persistent"
+    },
+    "disabled": {
+      "description": "Not interactive. Visually and programmatically inactive.",
+      "whenToUse": "Use disabled states to block all interactivity when an action is temporarily or conditionally unavailable. Disabled elements do not need to meet accessibility contrast requirements.",
+      "appliesTo": "All interactive UI elements.",
+      "examples": [
+        "Button",
+        "Input",
+        "Checkbox"
+      ],
+      "persistence": "persistent"
+    }
+  },
+  "functional": {
+    "about": "Functional states are contextual and component-specific. They reflect the role or status of a component during an interaction. These states are often tied to user intent and go beyond basic interactivity.",
+    "selected": {
+      "description": "Indicates the component is chosen or highlighted within a group or set.",
+      "appliesTo": "Tabs, options, lists, and checkboxes.",
+      "examples": [
+        "Radio Button",
+        "Tab",
+        "List Option"
+      ],
+      "persistence": "persistent"
+    },
+    "toggled": {
+      "description": "Indicates the component is in an on/off or selected state.",
+      "appliesTo": "Switches, checkboxes, and toggle buttons.",
+      "examples": [
+        "Toggle",
+        "Checkbox",
+        "Icon Button"
+      ],
+      "persistence": "persistent"
+    },
+    "expandedCollapsed": {
+      "description": "Indicates whether a component is showing or hiding additional content.",
+      "appliesTo": "Components with expandable containers, lists, or menus.",
+      "examples": [
+        "Accordion",
+        "Dropdown",
+        "Tree Item",
+        "Docked Component"
+      ],
+      "persistence": "persistent"
+    },
+    "readOnly": {
+      "description": "Displays data without allowing edits, but may be switched into an enabled state.",
+      "whenToUse": "Use when data is normally editable but should temporarily be view-only.",
+      "appliesTo": "Inputs, tables.",
+      "examples": [
+        "Read-Only Input",
+        "Data Cell"
+      ],
+      "persistence": "persistent"
+    },
+    "viewOnly": {
+      "description": "Non-editable and not interactive. For display purposes only.",
+      "whenToUse": "Use when the entire experience is locked down, such as in review steps, restricted roles, or demo views.",
+      "appliesTo": "Complex forms and display-only states.",
+      "examples": [
+        "Form Summary",
+        "Disabled Card"
+      ],
+      "persistence": "persistent"
+    },
+    "unsavedDirty": {
+      "description": "Indicates that the user has made changes that haven't been committed or saved.",
+      "appliesTo": "Editable forms and inputs.",
+      "examples": [
+        "Textarea",
+        "Editable Field"
+      ],
+      "persistence": "persistent"
+    },
+    "paused": {
+      "description": "The component has temporarily halted its process.",
+      "appliesTo": "Media or data-processing components.",
+      "examples": [
+        "Progress Bar with pause/resume"
+      ],
+      "persistence": "persistent"
+    }
+  },
+  "systemDriven": {
+    "about": "System-driven states are triggered by the application or underlying system, often without direct user interaction. They reflect system status or feedback, such as loading, success, or error conditions.",
+    "loading": {
+      "description": "Indicates a determinate or indeterminate operation is in progress.",
+      "appliesTo": "Asynchronous actions or data loads.",
+      "examples": [
+        "Button",
+        "Data Table",
+        "Spinner"
+      ],
+      "persistence": "ephemeral"
+    },
+    "visible": {
+      "description": "The component is currently displayed due to an external trigger or system condition.",
+      "appliesTo": "System-triggered components.",
+      "examples": [
+        "Toast",
+        "Modal",
+        "Banner",
+        "Tooltip"
+      ],
+      "persistence": "ephemeral"
+    },
+    "hidden": {
+      "description": "The component exists in the DOM but is not visible or accessible due to dismissal, timeout, or condition.",
+      "appliesTo": "System-triggered components.",
+      "examples": [
+        "Dismissed Toast",
+        "Closed Modal",
+        "Collapsed Combobox List"
+      ],
+      "persistence": "ephemeral"
+    },
+    "autoDismiss": {
+      "description": "The component appears briefly and then dismisses automatically, without user input.",
+      "appliesTo": "Notification and alert components.",
+      "examples": [
+        "Toast"
+      ],
+      "persistence": "ephemeral"
+    },
+    "triggered": {
+      "description": "The component initiates or reflects a change in another component's state, such as toggling visibility or interactivity.",
+      "appliesTo": "Event-driven components.",
+      "examples": [
+        "Tooltip (hover-triggered)",
+        "Popover"
+      ],
+      "persistence": "ephemeral"
+    },
+    "persistent": {
+      "description": "Remains visible until the user explicitly dismisses or resolves it. May reappear after a delay if the underlying condition persists.",
+      "appliesTo": "Persistent notifications or overlays.",
+      "examples": [
+        "Error Toast (dismissible, returns after 5s)",
+        "Tooltip",
+        "Popover"
+      ],
+      "persistence": "persistent"
+    },
+    "completed": {
+      "description": "Indicates that a process has finished.",
+      "appliesTo": "Progress indicators or async feedback components.",
+      "examples": [
+        "Progress Bar",
+        "Upload Indicator",
+        "Progress Ring"
+      ],
+      "persistence": "persistent"
+    },
+    "inProgress": {
+      "description": "Indicates ongoing progress through a process or flow.",
+      "appliesTo": "Step-based components or async flows.",
+      "examples": [
+        "File Upload",
+        "Path",
+        "Activity Timeline"
+      ],
+      "persistence": "persistent"
+    },
+    "info": {
+      "description": "Displays general or neutral information.",
+      "appliesTo": "Feedback and notification components.",
+      "examples": [
+        "Alert Banner",
+        "Toast",
+        "Alert",
+        "Prompt"
+      ],
+      "persistence": "persistent"
+    },
+    "errorFailure": {
+      "description": "Indicates that a process has failed or cannot proceed.",
+      "appliesTo": "Form submissions and API-based components.",
+      "examples": [
+        "File Upload (disconnected from server)",
+        "Progress Bar",
+        "Form Submission"
+      ],
+      "persistence": "persistent"
+    },
+    "success": {
+      "description": "Confirms that an action was completed successfully.",
+      "appliesTo": "Form submissions and validation feedback.",
+      "examples": [
+        "Success Toast (persistent)",
+        "Alert",
+        "Prompt"
+      ],
+      "persistence": "persistent"
+    },
+    "warning": {
+      "description": "Provides cautionary messages about possible issues.",
+      "appliesTo": "Feedback components or limit-based flows.",
+      "examples": [
+        "Warning Toast (persistent)",
+        "Alert",
+        "Prompt"
+      ],
+      "persistence": "persistent"
+    },
+    "empty": {
+      "description": "Displays messaging when no data or content is available.",
+      "appliesTo": "New workflows or empty states.",
+      "examples": [
+        "Empty State Illustration",
+        "Placeholder Text"
+      ],
+      "persistence": "persistent"
+    },
+    "required": {
+      "description": "Indicates that input is needed before the user can proceed.",
+      "appliesTo": "Form and input components.",
+      "examples": [
+        "Text Input",
+        "Dropdown",
+        "Checkbox Group"
+      ],
+      "persistence": "persistent"
+    }
+  }
+}

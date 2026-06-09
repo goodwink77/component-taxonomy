@@ -1,0 +1,43 @@
+{
+  "component": {
+    "id": "buttons",
+    "name": "Buttons",
+    "description": "An interactive element that triggers an action or event when activated.",
+    "version": "1.0",
+    "related": ["Button Icons", "Button Groups", "Split Buttons"]
+  },
+  "taxonomy": {
+    "core": {
+      "universal": "standard",
+      "functionalGroup": "actions & menus",
+      "structure": "atomic"
+    },
+    "design": {
+      "variants": ["primary (filled)", "secondary (outlined)", "tertiary (plain)"],
+      "styles": ["brand", "neutral", "destructive", "success", "inverse"],
+      "sizes": ["x-small", "small", "medium", "large"],
+      "content": {
+        "label": { "required": false },
+        "icon": {
+          "supported": true,
+          "positions": ["leading", "trailing", "only"]
+        },
+      },
+      "states": {
+        "core": ["enabled", "hover", "focus", "focusVisible", "pressed", "active", "disabled"],
+        "functional": [],
+        "systemDriven": ["loading"]
+      }
+    },
+    "context": {
+      "themes": ["cosmos", "lightning-blue"],
+      "modes": ["light", "dark"],
+      "implementations": {
+        "blueprints": { "ga": true },
+        "lbc": { "ga": true },
+        "figma": { "ga": true },
+        "platformApi": { "supported": false }
+      }
+    }
+  }
+}

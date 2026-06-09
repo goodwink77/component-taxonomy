@@ -1,0 +1,130 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SLDS Component Guidance Schema",
+  "description": "Schema for component guidance and ontology rules",
+  "type": "object",
+  "required": ["componentRef", "rules"],
+  "properties": {
+    "componentRef": {
+      "type": "string",
+      "description": "Reference to the component this guidance applies to"
+    },
+    "rules": {
+      "type": "array",
+      "description": "Rules that define constraints and guidance for component usage",
+      "items": {
+        "type": "object",
+        "required": ["condition", "constraint", "context", "guidance"],
+        "properties": {
+          "condition": {
+            "type": "object",
+            "description": "Condition that triggers this rule (e.g., variant, style, size, content)",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "constraint": {
+            "type": "object",
+            "description": "Constraint applied when condition is met",
+            "additionalProperties": {
+              "oneOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "context": {
+            "type": "string",
+            "description": "Context or reason for this rule"
+          },
+          "guidance": {
+            "type": "string",
+            "description": "Human-readable guidance text explaining the rule"
+          }
+        }
+      }
+    },
+    "accessibility": {
+      "type": "object",
+      "description": "Accessibility requirements and guidelines",
+      "properties": {
+        "ariaRole": {
+          "type": "string",
+          "description": "ARIA role for the component"
+        },
+        "ariaLabelRequired": {
+          "type": "object",
+          "properties": {
+            "condition": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "guidance": {
+              "type": "string"
+            }
+          }
+        },
+        "keyboardNavigation": {
+          "type": "object",
+          "properties": {
+            "required": {
+              "type": "boolean"
+            },
+            "guidance": {
+              "type": "string"
+            }
+          }
+        },
+        "focusIndicators": {
+          "type": "object",
+          "properties": {
+            "required": {
+              "type": "boolean"
+            },
+            "guidance": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "usageContexts": {
+      "type": "array",
+      "description": "Recommended usage contexts and configurations",
+      "items": {
+        "type": "object",
+        "required": ["context", "recommended", "guidance"],
+        "properties": {
+          "context": {
+            "type": "string",
+            "description": "Usage context identifier"
+          },
+          "recommended": {
+            "type": "object",
+            "description": "Recommended configuration for this context",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "guidance": {
+            "type": "string",
+            "description": "Guidance text for this usage context"
+          }
+        }
+      }
+    }
+  }
+}
+

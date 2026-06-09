@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buttons - SLDS Taxonomy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand': {
+                            50: '#f0f4ff',
+                            100: '#e1e9ff',
+                            500: '#667eea',
+                            600: '#5a67d8',
+                            700: '#4c51bf'
+                        },
+                        'success': {
+                            500: '#38a169',
+                            600: '#319795'
+                        },
+                        'warning': {
+                            500: '#f6ad55'
+                        },
+                        'error': {
+                            500: '#e53e3e'
+                        }
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="component-detail.css">
+    <style>.badge { border-left: none; }</style>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body data-component-id="buttons">
+    <nav class="top-navigation">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="../../index.html" class="logo-link">
+                    <img src="../../images/sf-logo.png" alt="Salesforce Logo" class="salesforce-logo">
+                </a>
+            </div>
+            <ul class="nav-list">
+                <li><a href="../architecture.html" class="nav-link">Architecture</a></li>
+                <li><a href="../schema-guide.html" class="nav-link">Schema Guide</a></li>
+                <li><a href="../interactive-states.html" class="nav-link">Interactive States</a></li>
+                <li class="nav-dropdown">
+                    <span class="nav-link nav-dropdown-toggle active" aria-haspopup="true" aria-expanded="false">Pilot Components</span>
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="../component-explorer.html">View all</a></li>
+                        <li><a href="accordions.html">Accordions</a></li>
+                        <li><a href="avatar.html">Avatar</a></li>
+                        <li><a href="badges.html">Badges</a></li>
+                        <li><a href="buttons.html" class="active">Buttons</a></li>
+                        <li><a href="popovers.html">Popovers</a></li>
+                        <li><a href="text-inputs.html">Text Inputs</a></li>
+                        <li><a href="toggle-switch.html">Toggle Switch</a></li>
+                        <li><a href="toast.html">Toast</a></li>
+                    </ul>
+                </li>
+                <li class="nav-dropdown">
+                    <span class="nav-link nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Resources</span>
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="../glossary.html">Glossary</a></li>
+                        <li><a href="../axis-index.html">Axis Index</a></li>
+                        <li><a href="../faq.html">FAQs</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="detail-header">
+        <div class="container">
+            <nav class="breadcrumb">
+                <a href="../../index.html">SLDS Taxonomy</a>
+                <span>/</span>
+                <a href="../component-explorer.html">Pilot Components</a>
+                <span>/</span>
+                <span id="breadcrumb-current">Buttons</span>
+            </nav>
+            <div class="component-hero">
+                <div class="component-title">
+                    <h1 id="hero-title">Buttons</h1>
+                    <span class="badge badge-status-ready-for-review">Ready for Review</span>
+                </div>
+                <p class="component-description" id="hero-description">Buttons communicate actions that users can take. They are used to initialize an action, either in the background or foreground of an experience.</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="detail-main">
+        <!-- Taxonomy Axes (metadata-driven: Core, Design, Context) -->
+        <section class="section">
+            <div class="container">
+                <h2>Taxonomy Axes</h2>
+                <div class="taxonomy-grid">
+                    <div class="taxonomy-section taxonomy-section-core">
+                        <h3 class="taxonomy-axis-header"><i data-lucide="earth" aria-hidden="true"></i> Core</h3>
+                        <div class="taxonomy-items">
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Universal:</span>
+                                <span class="taxonomy-value" id="taxonomy-universal">standard</span>
+                            </div>
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Functional Group:</span>
+                                <span class="taxonomy-value" id="taxonomy-functional-group">Actions & menus</span>
+                            </div>
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Structure:</span>
+                                <span class="taxonomy-value" id="taxonomy-structure">atomic</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="taxonomy-section taxonomy-section-design">
+                        <h3 class="taxonomy-axis-header"><i data-lucide="pencil-ruler" aria-hidden="true"></i> Design</h3>
+                        <div class="taxonomy-items">
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Variants:</span>
+                                <span class="taxonomy-value" id="taxonomy-variants">—</span>
+                            </div>
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Styles:</span>
+                                <span class="taxonomy-value" id="taxonomy-styles">—</span>
+                            </div>
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Sizes:</span>
+                                <span class="taxonomy-value" id="taxonomy-sizes">—</span>
+                            </div>
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Content:</span>
+                                <span class="taxonomy-value" id="taxonomy-content">—</span>
+                            </div>
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">States:</span>
+                                <span class="taxonomy-value"><a href="#interactive-states">Jump to Interactive States</a></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="taxonomy-section taxonomy-section-context">
+                        <h3 class="taxonomy-axis-header"><i data-lucide="monitor-cloud" aria-hidden="true"></i> Context</h3>
+                        <div class="taxonomy-items">
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Themes:</span>
+                                <span class="taxonomy-value" id="taxonomy-themes">—</span>
+                            </div>
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Modes:</span>
+                                <span class="taxonomy-value" id="taxonomy-modes">—</span>
+                            </div>
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Implementations:</span>
+                                <span class="taxonomy-value" id="taxonomy-implementations">—</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Component Anatomy -->
+        <section class="section bg-light">
+            <div class="container">
+                <h2>Component Anatomy</h2>
+                <p class="section-intro">Button is an <strong>atomic component</strong> — a standalone, self-contained element with simple internal structure</p>
+
+                <div class="anatomy-wrapper">
+                    <div class="anatomy-card">
+                        <div class="anatomy-structure-header">
+                            <span class="anatomy-structure-badge">ATOMIC</span>
+                            <span class="anatomy-structure-desc">Standalone, self-contained component</span>
+                        </div>
+                        <div class="anatomy-parts">
+                            <div class="anatomy-part-card">
+                                <div class="anatomy-part-label-row">
+                                    <span class="anatomy-part-label">Label</span>
+                                    <span class="anatomy-part-optional">OPTIONAL</span>
+                                </div>
+                                <p class="anatomy-part-desc">Text content of the button — not required for icon-only buttons</p>
+                            </div>
+                            <div class="anatomy-part-card">
+                                <div class="anatomy-part-label-row">
+                                    <span class="anatomy-part-label">Icon</span>
+                                    <span class="anatomy-part-optional">OPTIONAL</span>
+                                </div>
+                                <p class="anatomy-part-desc">Position: leading, trailing, or icon-only</p>
+                            </div>
+                        </div>
+                        <div class="anatomy-note-box">
+                            <p><strong>Atomic Components</strong> are self-contained and don't share elements with other components. They form the building blocks used within recipe components.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Interactive States -->
+        <section id="interactive-states" class="section">
+            <div class="container">
+                <h2>Interactive States</h2>
+                <p class="section-intro">Based on the authoritative <code>interactive_states.json</code> schema. <span class="persistence-legend"><span class="persistence-badge persistent"><i data-lucide="lock" aria-hidden="true"></i> persistent</span> = maintains state &nbsp; <span class="persistence-badge ephemeral"><i data-lucide="timer" aria-hidden="true"></i> ephemeral</span> = temporary</span></p>
+
+                <div class="states-grid">
+                    <div class="states-category">
+                        <h3>Core States</h3>
+                        <p class="states-description">Foundational interactive behaviors that every interactive component must support.</p>
+                        <div class="states-list">
+                            <span class="state-item base-badge badge-persistent badge-with-icon" data-persistence="persistent"><i data-lucide="lock" class="enum-value-icon" aria-hidden="true"></i>enabled</span>
+                            <span class="state-item base-badge badge-ephemeral badge-with-icon" data-persistence="ephemeral"><i data-lucide="timer" class="enum-value-icon" aria-hidden="true"></i>hover</span>
+                            <span class="state-item base-badge badge-ephemeral badge-with-icon" data-persistence="ephemeral"><i data-lucide="timer" class="enum-value-icon" aria-hidden="true"></i>focus</span>
+                            <span class="state-item base-badge badge-ephemeral badge-with-icon" data-persistence="ephemeral"><i data-lucide="timer" class="enum-value-icon" aria-hidden="true"></i>focusVisible</span>
+                            <span class="state-item base-badge badge-ephemeral badge-with-icon" data-persistence="ephemeral"><i data-lucide="timer" class="enum-value-icon" aria-hidden="true"></i>pressed</span>
+                            <span class="state-item base-badge badge-persistent badge-with-icon" data-persistence="persistent"><i data-lucide="lock" class="enum-value-icon" aria-hidden="true"></i>active</span>
+                            <span class="state-item base-badge badge-persistent badge-with-icon" data-persistence="persistent"><i data-lucide="lock" class="enum-value-icon" aria-hidden="true"></i>disabled</span>
+                        </div>
+                    </div>
+
+                    <div class="states-category">
+                        <h3>Functional States</h3>
+                        <p class="states-description">Contextual states that reflect the role or status during an interaction.</p>
+                        <div class="states-list">
+                            <span class="state-item no-states">No states defined</span>
+                        </div>
+                    </div>
+
+                    <div class="states-category">
+                        <h3>System-Driven States</h3>
+                        <p class="states-description">States triggered by the application or system without direct user interaction.</p>
+                        <div class="states-list">
+                            <span class="state-item base-badge badge-ephemeral badge-with-icon" data-persistence="ephemeral"><i data-lucide="timer" class="enum-value-icon" aria-hidden="true"></i>loading</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Variants Details -->
+        <section class="section bg-light">
+            <div class="container">
+                <h2>Variants & Options</h2>
+                <div class="variants-grid">
+                    <div class="variant-category variant-category-full">
+                        <h3>Functional Variants</h3>
+                        <div class="variant-definitions">
+                            <div class="variant-definition-card">
+                                <label class="variant-item">
+                                    <input type="radio" name="variant" value="primary (filled)" checked>
+                                    <span>Primary (Filled)</span>
+                                </label>
+                                <p class="variant-definition-p">
+                                    A high-emphasis button with a solid fill used to represent the main action on a page, form, or component. Use a Primary Button when the action is critical to task completion and should stand out from surrounding UI elements.
+                                </p>
+                            </div>
+                            <div class="variant-definition-card">
+                                <label class="variant-item">
+                                    <input type="radio" name="variant" value="secondary (outlined)">
+                                    <span>Secondary (Outlined)</span>
+                                </label>
+                                <p class="variant-definition-p">
+                                    A medium-emphasis button with no fill and a visible border. Secondary Buttons support actions related to—but less important than—the primary action. Use them for standard, non-destructive actions that require visibility without drawing primary attention.
+                                </p>
+                            </div>
+                            <div class="variant-definition-card">
+                                <label class="variant-item">
+                                    <input type="radio" name="variant" value="tertiary (plain)">
+                                    <span>Tertiary (Plain)</span>
+                                </label>
+                                <p class="variant-definition-p">
+                                    A low-emphasis button with no fill and no border. Plain Buttons provide lightweight, optional actions and can contain text, an icon, or both. Use them when the action is non-critical and should not compete with Primary or Secondary buttons.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="variant-category variant-category-full">
+                        <h3>Configuration Variants</h3>
+                        <div class="style-variants-grid">
+                            <div class="style-variant-column">
+                                <h4>Styles</h4>
+                                <div class="variant-list" data-category="style">
+                                    <label class="variant-item">
+                                        <input type="radio" name="style" value="brand" checked>
+                                        <span>Brand</span>
+                                    </label>
+                                    <label class="variant-item">
+                                        <input type="radio" name="style" value="neutral">
+                                        <span>Neutral</span>
+                                    </label>
+                                    <label class="variant-item">
+                                        <input type="radio" name="style" value="destructive">
+                                        <span>Destructive</span>
+                                    </label>
+                                    <label class="variant-item">
+                                        <input type="radio" name="style" value="success">
+                                        <span>Success</span>
+                                    </label>
+                                    <label class="variant-item">
+                                        <input type="radio" name="style" value="inverse">
+                                        <span>Inverse</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="style-variant-column">
+                                <h4>Content</h4>
+                                <div class="variant-list" data-category="content">
+                                    <label class="variant-item">
+                                        <input type="radio" name="content" value="text-only" checked>
+                                        <span>Text only</span>
+                                    </label>
+                                    <label class="variant-item">
+                                        <input type="radio" name="content" value="icon-only">
+                                        <span>Icon only</span>
+                                    </label>
+                                    <label class="variant-item">
+                                        <input type="radio" name="content" value="left-to-right">
+                                        <span>Leading (icon first)</span>
+                                    </label>
+                                    <label class="variant-item">
+                                        <input type="radio" name="content" value="right-to-left">
+                                        <span>Trailing (icon last)</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="style-variant-column">
+                                <h4>Sizes</h4>
+                                <div class="variant-list" data-category="size">
+                                    <label class="variant-item">
+                                        <input type="radio" name="size" value="x-small">
+                                        <span>X-Small</span>
+                                    </label>
+                                    <label class="variant-item">
+                                        <input type="radio" name="size" value="small">
+                                        <span>Small</span>
+                                    </label>
+                                    <label class="variant-item">
+                                        <input type="radio" name="size" value="medium" checked>
+                                        <span>Medium</span>
+                                    </label>
+                                    <label class="variant-item">
+                                        <input type="radio" name="size" value="large">
+                                        <span>Large</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="code-generator-actions">
+                    <div class="toggle-group">
+                        <label class="toggle-label">
+                            <input type="checkbox" id="toggle-disabled" class="toggle-checkbox">
+                            <span>Disabled</span>
+                        </label>
+                    </div>
+                    <button id="generate-code-btn" class="btn-generate-code">Generate Example</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Preview Section (bg-light when visible to keep banding) -->
+        <section class="section bg-light hidden" id="code-block-section">
+            <div class="container">
+                <h2>Example Preview</h2>
+                <div class="preview-container" id="component-preview">
+                    <!-- Component preview will be generated here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Context Mapping -->
+        <section class="section">
+            <div class="container">
+                <h2>Cross-Context Mapping</h2>
+                <p class="section-intro">How this component maps across design and development contexts</p>
+
+                <div class="context-grid">
+                    <div class="context-card">
+                        <h4><span class="env-icon" aria-hidden="true"><i data-lucide="palette"></i></span> Figma</h4>
+                        <p class="env-name">Buttons Component</p>
+                        <a href="https://www.figma.com/community/file/1399892502513202095" class="env-link" target="_blank" rel="noopener noreferrer">View in Figma</a>
+                    </div>
+                    <div class="context-card">
+                        <h4><span class="env-icon" aria-hidden="true"><i data-lucide="book-open"></i></span> SLDS Docs</h4>
+                        <p class="env-name">buttons</p>
+                        <a href="https://www.lightningdesignsystem.com/components/buttons/" class="env-link" target="_blank" rel="noopener noreferrer">View Documentation</a>
+                    </div>
+                    <div class="context-card">
+                        <h4><span class="env-icon" aria-hidden="true"><i data-lucide="book"></i></span> Storybook</h4>
+                        <p class="env-name">Buttons</p>
+                        <a href="https://storybook.internal/?path=/story/buttons" class="env-link" target="_blank" rel="noopener noreferrer">View in Storybook</a>
+                    </div>
+                    <div class="context-card">
+                        <h4><span class="env-icon" aria-hidden="true"><i data-lucide="github"></i></span> GitHub</h4>
+                        <p class="env-name">ui/components/buttons</p>
+                        <a href="https://github.com/salesforce/design-system/tree/master/ui/components/buttons" class="env-link" target="_blank" rel="noopener noreferrer">View Source Code</a>
+                    </div>
+                    <div class="context-card">
+                        <h4><span class="env-icon" aria-hidden="true"><i data-lucide="zap"></i></span> Lightning</h4>
+                        <p class="env-name">lightning-buttons</p>
+                        <a href="https://developer.salesforce.com/docs/component-library/bundle/lightning-buttons" class="env-link" target="_blank" rel="noopener noreferrer">View Component Library</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- JSON Schema -->
+        <section class="section bg-light">
+            <div class="container">
+                <h2>Component JSON</h2>
+                <p class="section-intro">Structured metadata for the 3-Axis taxonomy (Core, Design, Context)</p>
+
+                <!-- Metadata Schema Tables (by Axis) -->
+                <div class="schema-table-container">
+                    <h3 class="schema-section-title">Component</h3>
+                    <div class="schema-table-wrapper">
+                        <table class="schema-table">
+                            <thead>
+                                <tr>
+                                    <th>Property</th>
+                                    <th>Type</th>
+                                    <th>Required</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="prop">component</td>
+                                    <td class="type"><code>object</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Component identity and metadata</td>
+                                </tr>
+                                <tr class="alt">
+                                    <td class="prop">component.id</td>
+                                    <td class="type"><code>string</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Stable, machine-readable identifier (e.g., "buttons")</td>
+                                </tr>
+                                <tr>
+                                    <td class="prop">component.name</td>
+                                    <td class="type"><code>string</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Human-readable component name</td>
+                                </tr>
+                                <tr class="alt">
+                                    <td class="prop">component.description</td>
+                                    <td class="type"><code>string</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Conceptual description of the component</td>
+                                </tr>
+                                <tr>
+                                    <td class="prop">component.version</td>
+                                    <td class="type"><code>string</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Metadata schema version (e.g., "1.0")</td>
+                                </tr>
+                                <tr class="alt">
+                                    <td class="prop">component.related</td>
+                                    <td class="type"><code>array&lt;string&gt;</code></td>
+                                    <td class="req"><span class="optional">○</span></td>
+                                    <td>Optional related component names (e.g., ["Button Icons", "Button Groups", "Split Buttons"])</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3 class="schema-section-title">Core</h3>
+                    <div class="schema-table-wrapper">
+                        <table class="schema-table">
+                            <thead>
+                                <tr>
+                                    <th>Property</th>
+                                    <th>Type</th>
+                                    <th>Required</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="prop">taxonomy.core.universal</td>
+                                    <td class="type"><code>string</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>"standard" or "system-specific". Buttons: "standard"</td>
+                                </tr>
+                                <tr class="alt">
+                                    <td class="prop">taxonomy.core.functionalGroup</td>
+                                    <td class="type"><code>string</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Functional grouping. Buttons: "Actions & menus"</td>
+                                </tr>
+                                <tr>
+                                    <td class="prop">taxonomy.core.structure</td>
+                                    <td class="type"><code>string</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>"atomic", "compound", or "recipe". Buttons: "atomic"</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3 class="schema-section-title">Design</h3>
+                    <div class="schema-table-wrapper">
+                        <table class="schema-table">
+                            <thead>
+                                <tr>
+                                    <th>Property</th>
+                                    <th>Type</th>
+                                    <th>Required</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="prop">taxonomy.design.variants</td>
+                                    <td class="type"><code>array&lt;string&gt;</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Visual or structural variants. Buttons: ["primary (filled)", "secondary (outlined)", "tertiary (plain)"]</td>
+                                </tr>
+                                <tr class="alt">
+                                    <td class="prop">taxonomy.design.styles</td>
+                                    <td class="type"><code>array&lt;string&gt;</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Stylistic treatments. Buttons: ["brand", "neutral", "destructive", "success", "inverse"]</td>
+                                </tr>
+                                <tr>
+                                    <td class="prop">taxonomy.design.sizes</td>
+                                    <td class="type"><code>array&lt;string&gt;</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Supported sizes. Buttons: ["x-small", "small", "medium", "large"]</td>
+                                </tr>
+                                <tr class="alt">
+                                    <td class="prop">taxonomy.design.content</td>
+                                    <td class="type"><code>object</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Content options: label (required/optional), icon (positions). Buttons: label optional; icon positions ["leading", "trailing", "only"].</td>
+                                </tr>
+                                <tr>
+                                    <td class="prop">taxonomy.design.states</td>
+                                    <td class="type"><code>object</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Object with <code>core</code>, <code>functional</code>, <code>systemDriven</code> arrays of state names. See <a href="#interactive-states">Interactive States</a>.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3 class="schema-section-title">Context</h3>
+                    <div class="schema-table-wrapper">
+                        <table class="schema-table">
+                            <thead>
+                                <tr>
+                                    <th>Property</th>
+                                    <th>Type</th>
+                                    <th>Required</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="prop">taxonomy.context.themes</td>
+                                    <td class="type"><code>array&lt;string&gt;</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Design themes. Buttons: ["cosmos", "lightning-blue"]</td>
+                                </tr>
+                                <tr class="alt">
+                                    <td class="prop">taxonomy.context.modes</td>
+                                    <td class="type"><code>array&lt;string&gt;</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Context or density modes. Buttons: ["light", "dark"]</td>
+                                </tr>
+                                <tr>
+                                    <td class="prop">taxonomy.context.implementations</td>
+                                    <td class="type"><code>object</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>blueprints (ga), lbc (ga), platformApi (supported). Buttons: blueprints ga true; lbc ga true; platformApi.supported false</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="json-container">
+                    <pre><code class="json-code">// Loading component JSON...</code></pre>
+                </div>
+
+                <div class="json-actions">
+                    <button onclick="copyToClipboard()" class="btn-copy">Copy JSON</button>
+                    <a href="../../components/buttons.json" class="btn-download" target="_blank">Download File</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>UX Foundations | SLDS | Built with Frustration and 💙.</p>
+            <div class="footer-nav">
+                <a href="../../index.html">← Back to Overview</a>
+                <a href="../component-explorer.html">View All Pilot Components</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="component-detail.js"></script>
+    <script>
+        // Load and populate taxonomy overview from JSON
+        async function populateTaxonomyOverview() {
+            try {
+                const response = await fetch('../../components/buttons.json');
+                const data = await response.json();
+                const taxonomy = data.taxonomy;
+
+                // Update sizes list in taxonomy overview
+                if (document.getElementById('sizes-list')) {
+                    document.getElementById('sizes-list').textContent = taxonomy.size.join('\n');
+                }
+
+                // Update styles list in taxonomy overview
+                if (document.getElementById('styles-list')) {
+                    document.getElementById('styles-list').textContent = taxonomy.style.join('\n');
+                }
+
+                // Update agentic value in taxonomy overview
+                if (document.getElementById('agentic-value')) {
+                    const agenticValue = Array.isArray(taxonomy.agentic)
+                        ? taxonomy.agentic.join(', ')
+                        : taxonomy.agentic;
+                    document.getElementById('agentic-value').textContent = agenticValue;
+                }
+
+            } catch (error) {
+                console.error('Error loading button data:', error);
+            }
+        }
+
+        // Run on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            populateTaxonomyOverview();
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        });
+    </script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</body>
+
+</html>

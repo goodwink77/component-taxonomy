@@ -1,0 +1,134 @@
+{
+  "componentRef": "checkboxes",
+  "rules": [
+    {
+      "condition": {
+        "variant": "group"
+      },
+      "constraint": {
+        "content": ["left-to-right (checkbox first)", "right-to-left (label first)"]
+      },
+      "context": "group labeling",
+      "guidance": "Group variant checkboxes use left-to-right (checkbox first) or right-to-left (label first) for individual checkbox labels. The required indicator (toggle) and tooltip (content option) appear on the group label, not on individual checkboxes."
+    },
+    {
+      "condition": {
+        "variant": "single"
+      },
+      "constraint": {
+        "content": ["left-to-right (checkbox first)", "right-to-left (label first)", "tooltip"]
+      },
+      "context": "single checkbox labeling",
+      "guidance": "Single variant checkboxes support all content options: left-to-right (checkbox first) for LTR languages, right-to-left (label first) for RTL languages, and tooltip for additional information."
+    },
+    {
+      "condition": {
+        "content": "left-to-right (checkbox first)"
+      },
+      "constraint": {
+        "variant": ["single", "group"]
+      },
+      "context": "language direction",
+      "guidance": "Left-to-right (checkbox first) is the default for left-to-right (LTR) languages (e.g., English, Spanish). The checkbox appears first, followed by the label to the right."
+    },
+    {
+      "condition": {
+        "content": "right-to-left (label first)"
+      },
+      "constraint": {
+        "variant": ["single", "group"]
+      },
+      "context": "language direction",
+      "guidance": "Right-to-left (label first) is used for right-to-left (RTL) languages (e.g., Arabic, Hebrew). The label appears first, followed by the checkbox to the right."
+    },
+    {
+      "condition": {
+        "content": "tooltip"
+      },
+      "constraint": {
+        "variant": ["single", "group"]
+      },
+      "context": "additional information",
+      "guidance": "Tooltip content option displays additional information via an icon. For group variants, the tooltip appears on the group label. For single variants, it appears on the checkbox label."
+    }
+  ],
+  "accessibility": {
+    "ariaRole": "checkbox",
+    "ariaLabelRequired": {
+      "condition": {
+        "content": "label-hidden"
+      },
+      "required": true,
+      "guidance": "Checkboxes with hidden labels must include an accessible label via aria-label or aria-labelledby for screen reader users."
+    },
+    "keyboardNavigation": {
+      "required": true,
+      "guidance": "All checkboxes must be keyboard accessible and respond to Space key presses for selection."
+    },
+    "focusIndicators": {
+      "required": true,
+      "guidance": "Checkboxes must have visible focus indicators that meet WCAG 2.1 AA contrast requirements."
+    },
+    "groupLabeling": {
+      "required": true,
+      "condition": {
+        "variant": "group"
+      },
+      "guidance": "Checkbox groups must have a group label (fieldset/legend or aria-labelledby) to provide context for screen reader users."
+    },
+    "requiredIndication": {
+      "required": true,
+      "guidance": "Required checkboxes (when required toggle is enabled) must include aria-required='true' and visually indicate the required state with an asterisk or other indicator. For group variants, the required indicator appears on the group label."
+    }
+  },
+  "usageContexts": [
+    {
+      "context": "single-selection-optional",
+      "recommended": {
+        "variant": "single",
+        "content": "left-to-right (checkbox first)"
+      },
+      "guidance": "Use single variant with left-to-right (checkbox first) for optional single checkbox selections, such as 'Remember me' or 'Subscribe to newsletter'."
+    },
+    {
+      "context": "single-selection-required",
+      "recommended": {
+        "variant": "single",
+        "content": "left-to-right (checkbox first)"
+      },
+      "guidance": "Use single variant with left-to-right (checkbox first) and enable the required toggle for mandatory single checkbox selections, such as terms and conditions acceptance."
+    },
+    {
+      "context": "multiple-selection-group",
+      "recommended": {
+        "variant": "group",
+        "content": "left-to-right (checkbox first)"
+      },
+      "guidance": "Use group variant for multiple related options where users can select one or more items, such as preferences, categories, or filter options."
+    },
+    {
+      "context": "rtl-language-support",
+      "recommended": {
+        "content": "right-to-left (label first)"
+      },
+      "guidance": "Use right-to-left (label first) content option for right-to-left languages (Arabic, Hebrew) to ensure proper label positioning relative to the checkbox."
+    },
+    {
+      "context": "form-required-field",
+      "recommended": {
+        "variant": "single",
+        "content": "left-to-right (checkbox first)"
+      },
+      "guidance": "Use single variant with left-to-right (checkbox first) and enable the required toggle for mandatory form fields that must be checked before submission."
+    },
+    {
+      "context": "optional-preferences",
+      "recommended": {
+        "variant": "group",
+        "content": "left-to-right (checkbox first)"
+      },
+      "guidance": "Use group variant for optional preference selections where users can choose multiple options, such as notification preferences or feature toggles."
+    }
+  ]
+}
+

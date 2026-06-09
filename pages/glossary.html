@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glossary - SLDS Taxonomy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand': {
+                            50: '#f0f4ff',
+                            100: '#e1e9ff',
+                            500: '#667eea',
+                            600: '#5a67d8',
+                            700: '#4c51bf'
+                        },
+                        'success': {
+                            500: '#38a169',
+                            600: '#319795'
+                        },
+                        'warning': {
+                            500: '#f6ad55'
+                        },
+                        'error': {
+                            500: '#e53e3e'
+                        }
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="../styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Terms are static — no hover/interactive styling */
+        .glossary-term {
+            background: var(--slds-c-background-primary);
+            border: none;
+            border-radius: var(--slds-border-radius-medium);
+            box-shadow: var(--slds-card-shadow);
+            padding: var(--slds-spacing-large);
+            margin-bottom: var(--slds-spacing-medium);
+        }
+        .term-name {
+            font-weight: var(--slds-font-weight-bold);
+            color: var(--slds-c-text-primary);
+            font-size: 1.125rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .term-name .badge {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: none;
+        }
+        .term-definition {
+            color: var(--slds-c-text-secondary);
+            line-height: 1.7;
+            margin-bottom: 0.75rem;
+        }
+        .term-examples {
+            background: var(--slds-c-background-secondary);
+            border-radius: var(--slds-border-radius-small);
+            padding: 0.75rem 1rem;
+            font-size: 0.875rem;
+        }
+        .term-examples strong {
+            color: var(--slds-c-text-primary);
+        }
+        .term-examples span {
+            color: var(--slds-c-text-tertiary);
+        }
+        .glossary-section {
+            margin-bottom: var(--section-spacing);
+        }
+        .glossary-section-title {
+            font-size: 1.5rem;
+            font-weight: var(--slds-font-weight-bold);
+            color: var(--slds-c-text-primary);
+            margin-bottom: 0.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--slds-c-border-secondary);
+        }
+        .glossary-section-desc {
+            color: var(--slds-c-text-secondary);
+            font-size: 0.9375rem;
+            margin-bottom: var(--slds-spacing-large);
+        }
+        .glossary-subsection {
+            margin-top: var(--slds-spacing-x-large);
+        }
+        .glossary-subsection-title {
+            font-size: 1.125rem;
+            font-weight: var(--slds-font-weight-bold);
+            color: var(--slds-c-text-primary);
+            margin-bottom: var(--slds-spacing-medium);
+        }
+        .quick-nav {
+            background: var(--slds-c-background-primary);
+            border: 1px solid var(--slds-c-border-secondary);
+            border-radius: var(--slds-border-radius-medium);
+            padding: var(--slds-spacing-large);
+            position: sticky;
+            top: 100px;
+        }
+        .quick-nav h3 {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--slds-c-text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+        }
+        .quick-nav a {
+            display: block;
+            padding: 0.5rem 0;
+            color: var(--slds-c-text-secondary);
+            text-decoration: none;
+            font-size: 0.875rem;
+            border-bottom: 1px solid var(--slds-c-border-tertiary);
+            transition: color 0.2s ease;
+        }
+        .quick-nav a:hover {
+            color: var(--slds-c-brand-primary);
+        }
+        .quick-nav a:last-child {
+            border-bottom: none;
+        }
+    </style>
+</head>
+<body>
+    <nav class="top-navigation">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="../index.html" class="logo-link">
+                    <img src="../images/sf-logo.png" alt="Salesforce Logo" class="salesforce-logo">
+                </a>
+            </div>
+            <ul class="nav-list">
+                <li><a href="architecture.html" class="nav-link">Architecture</a></li>
+                <li><a href="schema-guide.html" class="nav-link">Schema Guide</a></li>
+                <li><a href="interactive-states.html" class="nav-link">Interactive States</a></li>
+                <li class="nav-dropdown">
+                    <span class="nav-link nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Pilot Components</span>
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="component-explorer.html">View all</a></li>
+                        <li><a href="components/accordions.html">Accordions</a></li>
+                        <li><a href="components/avatar.html">Avatar</a></li>
+                        <li><a href="components/badges.html">Badges</a></li>
+                        <li><a href="components/buttons.html">Buttons</a></li>
+                        <li><a href="components/popovers.html">Popovers</a></li>
+                        <li><a href="components/text-inputs.html">Text Inputs</a></li>
+                        <li><a href="components/toggle-switch.html">Toggle Switch</a></li>
+                        <li><a href="components/toast.html">Toast</a></li>
+                    </ul>
+                </li>
+                <li class="nav-dropdown">
+                    <span class="nav-link nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Resources</span>
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="glossary.html" class="active">Glossary</a></li>
+                        <li><a href="axis-index.html">Axis Index</a></li>
+                        <li><a href="faq.html">FAQs</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container">
+            <nav class="breadcrumb">
+                <a href="../index.html">Component Taxonomy Architecture</a>
+                <span>/</span>
+                <span>Glossary</span>
+            </nav>
+            <h1>Glossary</h1>
+            <p class="hero-subtitle">Terminology for the 3-Axis Component Taxonomy</p>
+            <p class="hero-description">
+                High-level concepts: Dimensional Taxonomy (3-Axis Model)—Axis, Lens, Component types—and Interactive States (Core, Functional, System-Driven).
+            </p>
+        </div>
+    </header>
+
+    <main>
+        <section class="section">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: 1fr 280px; gap: 3rem; align-items: start;">
+                
+                <!-- Main Content -->
+                <div>
+                    <!-- Dimensional Taxonomy (3-Axis Model) -->
+                    <section class="glossary-section" id="dimensional-taxonomy">
+                        <h2 class="glossary-section-title">Dimensional Taxonomy (3-Axis Model)</h2>
+                        <p class="glossary-section-desc">The three axes and structural concepts used to classify and describe components.</p>
+
+                        <div class="glossary-subsection">
+                            <h3 class="glossary-subsection-title" id="axis">Axis</h3>
+                            <div class="glossary-term" id="axis-term">
+                                <div class="term-name">
+                                    Axis
+                                    <span class="badge base-badge">Taxonomy</span>
+                                </div>
+                                <p class="term-definition">
+                                    One of the three dimensions that classify components: <strong>Core</strong> (what the component is structurally), <strong>Design</strong> (how it can be configured), and <strong>Context</strong> (where and how it is realized). Each axis is explored through one or more lenses.
+                                </p>
+                                <div class="term-examples">
+                                    <strong>Axes:</strong> <span>Core Axis, Design Axis, Context Axis</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glossary-subsection">
+                            <h3 class="glossary-subsection-title" id="lens">Lens</h3>
+                            <div class="glossary-term" id="lens-term">
+                                <div class="term-name">
+                                    Lens
+                                    <span class="badge base-badge">Taxonomy</span>
+                                </div>
+                                <p class="term-definition">
+                                    A sub-dimension or filter within an axis. Lenses provide specific ways to view or categorize components along that axis—for example, the Core axis uses lenses such as Universality, Functional Group, and Structure; the Design axis uses Variants, Styles, Sizes, Content, and States.
+                                </p>
+                                <div class="term-examples">
+                                    <strong>Core lenses:</strong> <span>Universality, Functional Group, Structure</span><br>
+                                    <strong>Design lenses:</strong> <span>Variants, Styles, Sizes, Content, States</span><br>
+                                    <strong>Context lenses:</strong> <span>Theme, Mode, Implementation</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glossary-subsection">
+                            <h3 class="glossary-subsection-title" id="component-types">Component types</h3>
+                            <p class="glossary-section-desc" style="margin-top: -1rem;">Atomic, Compound, and Recipe—how components are structurally organized.</p>
+
+                            <div class="glossary-term" id="atomic">
+                                <div class="term-name">
+                                    Atomic
+                                    <span class="badge badge-category">Component type</span>
+                                </div>
+                                <p class="term-definition">
+                                    A standalone, self-contained component that does not share internal elements with other components. Atomic components are the simplest building blocks in the system and can be used independently or as part of recipe components.
+                                </p>
+                                <div class="term-examples">
+                                    <strong>Examples:</strong> <span>Button, Badge, Icon, Avatar, Spinner</span>
+                                </div>
+                            </div>
+
+                            <div class="glossary-term" id="compound">
+                                <div class="term-name">
+                                    Compound
+                                    <span class="badge badge-category">Component type</span>
+                                </div>
+                                <p class="term-definition">
+                                    A component that defines a parent-child relationship where a wrapper component orchestrates one or more bundled child components. The children are always shipped together with the parent and cannot function independently. The parent manages coordination, state, and accessibility across all children.
+                                </p>
+                                <div class="term-examples">
+                                    <strong>Examples:</strong> <span>Accordion (+ Accordion Section), Tabs (+ Tab), Tree (+ Tree Item)</span>
+                                </div>
+                            </div>
+
+                            <div class="glossary-term" id="recipe">
+                                <div class="term-name">
+                                    Recipe
+                                    <span class="badge badge-category">Component type</span>
+                                </div>
+                                <p class="term-definition">
+                                    Recipe components are composed of multiple reusable elements, some of which are shared across other components. They define how structural and functional elements combine to form a cohesive UI pattern. The recipe describes the specific combination, roles, and relationships of shared and component-specific elements.
+                                </p>
+                                <div class="term-examples">
+                                    <strong>Examples:</strong> <span>Modals, Popovers, Global Navigation, Empty State, Activity Timeline</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Interactive States -->
+                    <section class="glossary-section" id="interactive-states">
+                        <h2 class="glossary-section-title">Interactive States</h2>
+                        <p class="glossary-section-desc">The three categories of component states: Core, Functional, and System-Driven.</p>
+
+                        <div class="glossary-term" id="core-states">
+                            <div class="term-name">
+                                Core
+                                <span class="badge base-badge">State</span>
+                            </div>
+                            <p class="term-definition">
+                                Foundational interactive behaviors that every interactive component must support. These states are directly tied to user input and device capabilities, providing essential feedback for all interactions.
+                            </p>
+                            <div class="term-examples">
+                                <strong>States:</strong> <span>enabled, hover, focus, focusVisible, focusWithin, pressed, active, disabled</span>
+                            </div>
+                        </div>
+
+                        <div class="glossary-term" id="functional-states">
+                            <div class="term-name">
+                                Functional
+                                <span class="badge base-badge">State</span>
+                            </div>
+                            <p class="term-definition">
+                                Contextual and component-specific states that reflect the component's current operational status. These states persist and communicate meaningful information about the component's data or selection.
+                            </p>
+                            <div class="term-examples">
+                                <strong>States:</strong> <span>selected, toggled, expandedCollapsed, readOnly, viewOnly, unsavedDirty, paused</span>
+                            </div>
+                        </div>
+
+                        <div class="glossary-term" id="system-driven-states">
+                            <div class="term-name">
+                                System-Driven
+                                <span class="badge base-badge">State</span>
+                            </div>
+                            <p class="term-definition">
+                                States triggered by the application or system rather than direct user input. These states communicate process status, validation results, and system-level information to users.
+                            </p>
+                            <div class="term-examples">
+                                <strong>States:</strong> <span>loading, visible, hidden, autoDismiss, triggered, persistent, completed, inProgress, info, errorFailure, success, warning, empty, required</span>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Quick Navigation -->
+                <div class="quick-nav">
+                    <h3>Quick Navigation</h3>
+                    <a href="#dimensional-taxonomy">Dimensional Taxonomy (3-Axis Model)</a>
+                    <a href="#axis">— Axis</a>
+                    <a href="#lens">— Lens</a>
+                    <a href="#component-types">— Component types</a>
+                    <a href="#atomic">— Atomic</a>
+                    <a href="#compound">— Compound</a>
+                    <a href="#recipe">— Recipe</a>
+                    <a href="#interactive-states">Interactive States</a>
+                    <a href="#core-states">— Core</a>
+                    <a href="#functional-states">— Functional</a>
+                    <a href="#system-driven-states">— System-Driven</a>
+                </div>
+            </div>
+        </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>UX Foundations | SLDS | Built with Frustration and 💙.</p>
+            <div class="footer-nav">
+                <a href="../index.html">← Back to Overview</a>
+                <a href="component-explorer.html">View All Pilot Components</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

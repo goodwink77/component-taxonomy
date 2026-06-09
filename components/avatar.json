@@ -1,0 +1,83 @@
+{
+  "component": {
+    "id": "avatar",
+    "name": "Avatar",
+    "description": "A visual representation of an object, such as a user or account. Avatars display an image, initials, or a fallback icon when the image is unavailable.",
+    "version": "1.0",
+    "related": [
+      "Avatar Group",
+      "Icon"
+    ]
+  },
+  "taxonomy": {
+    "core": {
+      "universal": "standard",
+      "functionalGroup": "images (visual)",
+      "structure": "atomic"
+    },
+    "design": {
+      "variants": [
+        "single",
+        "group"
+      ],
+      "styles": [
+        "square",
+        "round"
+      ],
+      "sizes": [
+        "x-small",
+        "small",
+        "medium",
+        "large"
+      ],
+      "content": {
+        "imageAvatar": {
+          "supported": true
+        },
+        "initialsAvatar": {
+          "supported": true
+        },
+        "iconAvatar": {
+          "supported": true
+        }
+      },
+      "states": {
+        "core": [
+          "enabled",
+          "hover",
+          "focus",
+          "focusVisible",
+          "pressed",
+          "active",
+          "disabled"
+        ],
+        "functional": [],
+        "systemDriven": []
+      }
+    },
+    "context": {
+      "themes": [
+        "cosmos",
+        "lightning-blue"
+      ],
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "implementations": {
+        "blueprints": {
+          "ga": true
+        },
+        "lbc": {
+          "ga": true
+        },
+        "platformApi": {
+          "supported": false
+        },
+        "figma": {
+          "ga": true
+        }
+      }
+    }
+  }
+}

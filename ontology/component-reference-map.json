@@ -1,0 +1,9 @@
+{
+  "components": {
+    "buttons": {
+      "metadata": "../components/buttons.json",
+      "ontology": "./buttons-guidance.json"
+    }
+  }
+}
+

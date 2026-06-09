@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accordions - SLDS Taxonomy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand': {
+                            50: '#f0f4ff',
+                            100: '#e1e9ff',
+                            500: '#667eea',
+                            600: '#5a67d8',
+                            700: '#4c51bf'
+                        },
+                        'success': {
+                            500: '#38a169',
+                            600: '#319795'
+                        },
+                        'warning': {
+                            500: '#f6ad55'
+                        },
+                        'error': {
+                            500: '#e53e3e'
+                        }
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="component-detail.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body data-component-id="accordions">
+    <nav class="top-navigation">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="../../index.html" class="logo-link">
+                    <img src="../../images/sf-logo.png" alt="Salesforce Logo" class="salesforce-logo">
+                </a>
+            </div>
+            <ul class="nav-list">
+                <li><a href="../architecture.html" class="nav-link">Architecture</a></li>
+                <li><a href="../schema-guide.html" class="nav-link">Schema Guide</a></li>
+                <li><a href="../interactive-states.html" class="nav-link">Interactive States</a></li>
+                <li class="nav-dropdown">
+                    <span class="nav-link nav-dropdown-toggle active" aria-haspopup="true" aria-expanded="false">Pilot Components</span>
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="../component-explorer.html">View all</a></li>
+                        <li><a href="accordions.html" class="active">Accordions</a></li>
+                        <li><a href="avatar.html">Avatar</a></li>
+                        <li><a href="badges.html">Badges</a></li>
+                        <li><a href="buttons.html">Buttons</a></li>
+                        <li><a href="popovers.html">Popovers</a></li>
+                        <li><a href="text-inputs.html">Text Inputs</a></li>
+                        <li><a href="toggle-switch.html">Toggle Switch</a></li>
+                        <li><a href="toast.html">Toast</a></li>
+                    </ul>
+                </li>
+                <li class="nav-dropdown">
+                    <span class="nav-link nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Resources</span>
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="../glossary.html">Glossary</a></li>
+                        <li><a href="../axis-index.html">Axis Index</a></li>
+                        <li><a href="../faq.html">FAQs</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="detail-header">
+        <div class="container">
+            <nav class="breadcrumb">
+                <a href="../../index.html">Component Taxonomy Architecture</a>
+                <span>/</span>
+                <a href="../component-explorer.html">Pilot Components</a>
+                <span>/</span>
+                <span id="breadcrumb-current">Accordions</span>
+            </nav>
+            <div class="component-hero">
+                <div class="component-title">
+                    <h1 id="hero-title">Accordions</h1>
+                    <span class="badge badge-status-ready-for-review">Ready for Review</span>
+                </div>
+                <p class="component-description" id="hero-description">An Accordion is a container component that groups two or more vertically stacked collapsible sections (Accordion Sections). Each section has a header that users can click to expand or collapse its content.</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="detail-main">
+        <!-- Taxonomy Axes -->
+        <section class="section">
+            <div class="container">
+                <h2>Taxonomy Axes</h2>
+                <div class="taxonomy-grid">
+                    <div class="taxonomy-section taxonomy-section-core">
+                        <h3 class="taxonomy-axis-header"><i data-lucide="earth" aria-hidden="true"></i> Core</h3>
+                        <div class="taxonomy-items">
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Universal:</span>
+                                <span class="taxonomy-value" id="taxonomy-universal">standard</span>
+                            </div>
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Functional Group:</span>
+                                <span class="taxonomy-value" id="taxonomy-functional-group">containers</span>
+                            </div>
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Structure:</span>
+                                <span class="taxonomy-value" id="taxonomy-structure">compound</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="taxonomy-section taxonomy-section-design">
+                        <h3 class="taxonomy-axis-header"><i data-lucide="pencil-ruler" aria-hidden="true"></i> Design</h3>
+                        <div class="taxonomy-items">
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Variants:</span>
+                                <span class="taxonomy-value" id="taxonomy-variants"><ul class="taxonomy-value-list"><li>single-expand</li><li>multi-expand</li></ul></span>
+                            </div>
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Styles:</span>
+                                <span class="taxonomy-value" id="taxonomy-styles">standard</span>
+                            </div>
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Sizes:</span>
+                                <span class="taxonomy-value" id="taxonomy-sizes">medium</span>
+                            </div>
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Content:</span>
+                                <span class="taxonomy-value" id="taxonomy-content">—</span>
+                            </div>
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">States:</span>
+                                <span class="taxonomy-value"><a href="#interactive-states">Jump to Interactive States</a></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="taxonomy-section taxonomy-section-context">
+                        <h3 class="taxonomy-axis-header"><i data-lucide="monitor-cloud" aria-hidden="true"></i> Context</h3>
+                        <div class="taxonomy-items">
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Themes:</span>
+                                <span class="taxonomy-value" id="taxonomy-themes"><ul class="taxonomy-value-list"><li>Cosmos</li><li>Lightning Blue</li></ul></span>
+                            </div>
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Modes:</span>
+                                <span class="taxonomy-value" id="taxonomy-modes"><ul class="taxonomy-value-list"><li>light</li><li>dark</li></ul></span>
+                            </div>
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Implementations:</span>
+                                <span class="taxonomy-value" id="taxonomy-implementations">—</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Composition Details -->
+        <section class="section bg-light">
+            <div class="container">
+                <h2>Component Anatomy</h2>
+                <p class="section-intro">Accordion is a <strong>compound component</strong> — a parent-child relationship where the wrapper orchestrates bundled children</p>
+                
+                <!-- Parent-Child Diagram -->
+                <div style="background: white; border-radius: 12px; padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.1); margin-bottom: 2rem;">
+                    <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem; padding-bottom: 0.75rem; border-bottom: 2px solid #8b5cf6;">
+                        <span style="background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); color: white; padding: 0.25rem 0.75rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600;">COMPOUND</span>
+                        <span style="font-size: 0.8125rem; color: #64748b;">Parent-child composition with bundled children</span>
+                    </div>
+                    <div style="display: flex; flex-direction: column; align-items: center; gap: 1rem;">
+                        <!-- Parent Component -->
+                        <div style="background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); color: white; padding: 1rem 2rem; border-radius: 8px; font-weight: 600; font-size: 1.1rem; min-width: 280px; text-align: center;">
+                            <div style="font-size: 0.75rem; opacity: 0.8; margin-bottom: 0.25rem;">WRAPPER COMPONENT</div>
+                            Accordion
+                        </div>
+                        
+                        <!-- Arrow -->
+                        <div style="color: #94a3b8; font-size: 1.5rem;">↓ contains 2+</div>
+                        
+                        <!-- Child Components Container -->
+                        <div style="border: 2px dashed #cbd5e1; border-radius: 12px; padding: 1.5rem; display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center;">
+                            <div style="background: #f5f3ff; border: 2px solid #8b5cf6; padding: 0.75rem 1.5rem; border-radius: 6px; font-weight: 500; color: #334155;">
+                                <div style="font-size: 0.7rem; color: #7c3aed; margin-bottom: 0.25rem;">CHILD COMPONENT</div>
+                                Accordion Section
+                            </div>
+                            <div style="background: #f5f3ff; border: 2px solid #8b5cf6; padding: 0.75rem 1.5rem; border-radius: 6px; font-weight: 500; color: #334155;">
+                                <div style="font-size: 0.7rem; color: #7c3aed; margin-bottom: 0.25rem;">CHILD COMPONENT</div>
+                                Accordion Section
+                            </div>
+                            <div style="background: #f8fafc; border: 2px dashed #94a3b8; padding: 0.75rem 1.5rem; border-radius: 6px; font-weight: 500; color: #94a3b8;">
+                                <div style="font-size: 0.7rem; margin-bottom: 0.25rem;">OPTIONAL</div>
+                                + More Sections...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                    <div style="background: white; border-radius: 12px; padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.1); ">
+                        <h3 style="margin-top: 0; color: #8b5cf6; font-size: 1.25rem;">Accordion (Wrapper)</h3>
+                        <p style="color: #475569; line-height: 1.6; margin-bottom: 1rem;">The parent container that orchestrates the behavior of its child sections.</p>
+                        <ul style="color: #64748b; line-height: 1.8; padding-left: 1.5rem; margin: 0;">
+                            <li>Manages expand/collapse coordination</li>
+                            <li>Enforces single-expand or multi-expand behavior</li>
+                            <li>Provides keyboard navigation (Arrow keys)</li>
+                            <li>Handles ARIA attributes for the group</li>
+                        </ul>
+                    </div>
+                    
+                    <div style="background: white; border-radius: 12px; padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.1); ">
+                        <h3 style="margin-top: 0; color: #8b5cf6; font-size: 1.25rem;">Accordion Section (Child)</h3>
+                        <p style="color: #475569; line-height: 1.6; margin-bottom: 1rem;">Individual collapsible section containing a header (trigger) and content panel.</p>
+                        <ul style="color: #64748b; line-height: 1.8; padding-left: 1.5rem; margin: 0;">
+                            <li>Header with expand/collapse trigger</li>
+                            <li>Collapsible content region</li>
+                            <li>Communicates state to parent</li>
+                            <li>Bundled with Accordion, not standalone</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div style="background: #fffbeb; border-radius: 8px; padding: 1.5rem; margin-top: 2rem; border: 1px solid #fcd34d;">
+                    <p style="margin: 0; color: #92400e; line-height: 1.6;">
+                        <strong>⚠️ Important:</strong> Accordion Section is <strong>always bundled</strong> with the Accordion wrapper—they ship together as a compound component. 
+                        A standalone collapsible section (without an Accordion parent) should use the <strong>Disclosure pattern</strong>, which is a separate component.
+                    </p>
+                </div>
+
+                <div style="background: #f8fafc; border-radius: 8px; padding: 1.5rem; margin-top: 1rem; border: 1px solid #e2e8f0;">
+                    <p style="margin: 0; color: #475569; line-height: 1.6;">
+                        <strong>Industry Alignment:</strong> This compound component pattern follows Salesforce Lightning (<code>lightning-accordion</code> + <code>lightning-accordion-section</code>), 
+                        React Aria, Radix UI, and other modern design systems that use parent-child component composition.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Interactive States -->
+        <section id="interactive-states" class="section">
+            <div class="container">
+                <h2>Interactive States</h2>
+                <p class="section-intro">Based on the authoritative <code>interactive_states.json</code> schema. <span class="persistence-legend"><span class="persistence-badge persistent"><i data-lucide="lock" aria-hidden="true"></i> persistent</span> = maintains state &nbsp; <span class="persistence-badge ephemeral"><i data-lucide="timer" aria-hidden="true"></i> ephemeral</span> = temporary</span></p>
+
+                <div class="states-grid">
+                    <div class="states-category">
+                        <h3>Core States</h3>
+                        <p class="states-description">Foundational interactive behaviors that every interactive component must support.</p>
+                        <div class="states-list">
+                            <span class="state-item base-badge badge-persistent badge-with-icon" data-persistence="persistent"><i data-lucide="lock" class="enum-value-icon" aria-hidden="true"></i>enabled</span>
+                            <span class="state-item base-badge badge-ephemeral badge-with-icon" data-persistence="ephemeral"><i data-lucide="timer" class="enum-value-icon" aria-hidden="true"></i>hover</span>
+                            <span class="state-item base-badge badge-ephemeral badge-with-icon" data-persistence="ephemeral"><i data-lucide="timer" class="enum-value-icon" aria-hidden="true"></i>focus</span>
+                            <span class="state-item base-badge badge-ephemeral badge-with-icon" data-persistence="ephemeral"><i data-lucide="timer" class="enum-value-icon" aria-hidden="true"></i>focusVisible</span>
+                            <span class="state-item base-badge badge-ephemeral badge-with-icon" data-persistence="ephemeral"><i data-lucide="timer" class="enum-value-icon" aria-hidden="true"></i>focusWithin</span>
+                            <span class="state-item base-badge badge-persistent badge-with-icon" data-persistence="persistent"><i data-lucide="lock" class="enum-value-icon" aria-hidden="true"></i>disabled</span>
+                        </div>
+                    </div>
+
+                    <div class="states-category">
+                        <h3>Functional States</h3>
+                        <p class="states-description">Contextual states that reflect the role or status during an interaction.</p>
+                        <div class="states-list">
+                            <span class="state-item base-badge badge-persistent badge-with-icon" data-persistence="persistent"><i data-lucide="lock" class="enum-value-icon" aria-hidden="true"></i>expandedCollapsed</span>
+                            <span class="state-item base-badge badge-persistent badge-with-icon" data-persistence="persistent"><i data-lucide="lock" class="enum-value-icon" aria-hidden="true"></i>selected</span>
+                        </div>
+                    </div>
+
+                    <div class="states-category">
+                        <h3>System-Driven States</h3>
+                        <p class="states-description">States triggered by the application or system without direct user interaction.</p>
+                        <div class="states-list">
+                            <span class="state-item base-badge badge-ephemeral badge-with-icon" data-persistence="ephemeral"><i data-lucide="timer" class="enum-value-icon" aria-hidden="true"></i>loading</span>
+                            <span class="state-item base-badge badge-ephemeral badge-with-icon" data-persistence="ephemeral"><i data-lucide="timer" class="enum-value-icon" aria-hidden="true"></i>hidden</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Variants Details -->
+        <section class="section bg-light">
+            <div class="container">
+                <h2>Variants & Options</h2>
+                <div class="variants-grid">
+                    <!-- Functional Variants Card - Full Width -->
+                    <div class="variant-category" style="grid-column: 1 / -1;">
+                        <h3>Functional Variants</h3>
+                        <div class="variant-definitions" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 1.5rem;">
+                            <div class="variant-definition-card" style="background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%); border-radius: 12px; padding: 1.25rem; ">
+                                <label class="variant-item" style="margin-bottom: 0.75rem; display: flex; align-items: center;">
+                                    <input type="radio" name="variant" value="single-expand" checked>
+                                    <span style="font-weight: 600; font-size: 1rem;">Single-Expand</span>
+                                </label>
+                                <p style="margin: 0; font-size: 0.875rem; color: #475569; line-height: 1.6;">
+                                    Only one section can be expanded at a time. When a user opens a new section, the previously open section automatically closes. This is the classic accordion behavior that helps users focus on one piece of content.
+                                </p>
+                            </div>
+                            <div class="variant-definition-card" style="background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%); border-radius: 12px; padding: 1.25rem; ">
+                                <label class="variant-item" style="margin-bottom: 0.75rem; display: flex; align-items: center;">
+                                    <input type="radio" name="variant" value="multi-expand">
+                                    <span style="font-weight: 600; font-size: 1rem;">Multi-Expand</span>
+                                </label>
+                                <p style="margin: 0; font-size: 0.875rem; color: #475569; line-height: 1.6;">
+                                    Multiple sections can be expanded simultaneously. Users have full control over which sections are open, allowing them to compare content across sections or view multiple pieces of information at once.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Configuration Variants Card - Full Width -->
+                    <div class="variant-category" style="grid-column: 1 / -1;">
+                        <h3>Configuration Variants</h3>
+                        <div class="style-variants-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;">
+                            <div class="style-variant-column">
+                                <h4 style="font-size: 1rem; font-weight: 600; color: #1e293b; margin-bottom: 0.75rem;">Styles</h4>
+                                <div class="variant-list" data-category="style">
+                                    <label class="variant-item">
+                                        <input type="radio" name="style" value="standard" checked>
+                                        <span>Standard</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="style-variant-column">
+                                <h4 style="font-size: 1rem; font-weight: 600; color: #1e293b; margin-bottom: 0.75rem;">Content</h4>
+                                <div class="variant-list" data-category="content">
+                                    <label class="variant-item" style="display: flex; align-items: center; gap: 0.5rem;">
+                                        <input type="checkbox" id="toggle-icon" class="toggle-checkbox">
+                                        <span>Icon (leading)</span>
+                                    </label>
+                                    <label class="variant-item" style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem;">
+                                        <input type="checkbox" id="toggle-overflow-menu" class="toggle-checkbox">
+                                        <span>Overflow Menu (optional)</span>
+                                    </label>
+                                    <label class="variant-item" style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem;">
+                                        <input type="checkbox" id="toggle-nested" class="toggle-checkbox">
+                                        <span>Nested (optional)</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="style-variant-column">
+                                <h4 style="font-size: 1rem; font-weight: 600; color: #1e293b; margin-bottom: 0.75rem;">Sizes</h4>
+                                <div class="variant-list" data-category="size">
+                                    <label class="variant-item">
+                                        <input type="radio" name="size" value="medium" checked>
+                                        <span>Medium</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="code-generator-actions">
+                    <div class="toggle-group">
+                        <label class="toggle-label">
+                            <input type="checkbox" id="toggle-disabled" class="toggle-checkbox">
+                            <span>Disabled</span>
+                        </label>
+                    </div>
+                    <button id="generate-code-btn" class="btn-generate-code">Generate Example</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Preview Section -->
+        <section class="section bg-light" id="code-block-section" style="display: none;">
+            <div class="container">
+                <h2>Example Preview</h2>
+                <div class="preview-container" id="component-preview">
+                    <!-- Component preview will be generated here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Context Mapping -->
+        <section class="section">
+            <div class="container">
+                <h2>Cross-Context Mapping</h2>
+                <p class="section-intro">How this component maps across design and development contexts</p>
+
+                <div class="context-grid">
+                    <div class="context-card">
+                        <h4><span class="env-icon" aria-hidden="true"><i data-lucide="palette"></i></span> Figma</h4>
+                        <p class="env-name">Accordion Component</p>
+                        <a href="https://www.figma.com/community/file/1399892502513202095" class="env-link" target="_blank" rel="noopener noreferrer">View in Figma</a>
+                    </div>
+                    <div class="context-card">
+                        <h4><span class="env-icon" aria-hidden="true"><i data-lucide="book-open"></i></span> SLDS Docs</h4>
+                        <p class="env-name">accordions</p>
+                        <a href="https://www.lightningdesignsystem.com/components/accordion/" class="env-link" target="_blank" rel="noopener noreferrer">View Documentation</a>
+                    </div>
+                    <div class="context-card">
+                        <h4><span class="env-icon" aria-hidden="true"><i data-lucide="book"></i></span> Storybook</h4>
+                        <p class="env-name">Accordion</p>
+                        <a href="https://storybook.internal/?path=/story/accordion" class="env-link" target="_blank" rel="noopener noreferrer">View in Storybook</a>
+                    </div>
+                    <div class="context-card">
+                        <h4><span class="env-icon" aria-hidden="true"><i data-lucide="github"></i></span> GitHub</h4>
+                        <p class="env-name">ui/components/accordion</p>
+                        <a href="https://github.com/salesforce/design-system/tree/master/ui/components/accordion" class="env-link" target="_blank" rel="noopener noreferrer">View Source Code</a>
+                    </div>
+                    <div class="context-card">
+                        <h4><span class="env-icon" aria-hidden="true"><i data-lucide="zap"></i></span> Lightning</h4>
+                        <p class="env-name">lightning-accordion</p>
+                        <a href="https://developer.salesforce.com/docs/component-library/bundle/lightning-accordion" class="env-link" target="_blank" rel="noopener noreferrer">View Component Library</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- JSON Schema -->
+        <section class="section bg-light">
+            <div class="container">
+                <h2>Component JSON</h2>
+                <p class="section-intro">Structured metadata for the 3-Axis taxonomy (Core, Design, Context)</p>
+
+                <!-- Metadata Schema Tables (by Axis) -->
+                <div class="schema-table-container">
+                    <h3 class="schema-section-title">Component (Root)</h3>
+                    <div class="schema-table-wrapper">
+                        <table class="schema-table">
+                            <thead>
+                                <tr>
+                                    <th>Property</th>
+                                    <th>Type</th>
+                                    <th>Required</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="prop">component</td>
+                                    <td class="type"><code>object</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Component identity and metadata</td>
+                                </tr>
+                                <tr class="alt">
+                                    <td class="prop">component.id</td>
+                                    <td class="type"><code>string</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Stable, machine-readable identifier (e.g., "accordions")</td>
+                                </tr>
+                                <tr>
+                                    <td class="prop">component.name</td>
+                                    <td class="type"><code>string</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Human-readable component name</td>
+                                </tr>
+                                <tr class="alt">
+                                    <td class="prop">component.description</td>
+                                    <td class="type"><code>string</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Conceptual description of the component</td>
+                                </tr>
+                                <tr>
+                                    <td class="prop">component.version</td>
+                                    <td class="type"><code>string</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Metadata schema version (e.g., "1.0")</td>
+                                </tr>
+                                <tr class="alt">
+                                    <td class="prop">component.related</td>
+                                    <td class="type"><code>array&lt;string&gt;</code></td>
+                                    <td class="req"><span class="optional">○</span></td>
+                                    <td>Optional related component names or ids (e.g., ["Tabs", "Tree"])</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3 class="schema-section-title">Core</h3>
+                    <div class="schema-table-wrapper">
+                        <table class="schema-table">
+                            <thead>
+                                <tr>
+                                    <th>Property</th>
+                                    <th>Type</th>
+                                    <th>Required</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="prop">taxonomy.core.universal</td>
+                                    <td class="type"><code>string</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>"standard" or "system-specific". Accordion: "standard"</td>
+                                </tr>
+                                <tr class="alt">
+                                    <td class="prop">taxonomy.core.functionalGroup</td>
+                                    <td class="type"><code>string</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Functional grouping. Accordion: "containers"</td>
+                                </tr>
+                                <tr>
+                                    <td class="prop">taxonomy.core.structure</td>
+                                    <td class="type"><code>string</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>"atomic", "compound", or "recipe". Accordion: "compound"</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3 class="schema-section-title">Design</h3>
+                    <div class="schema-table-wrapper">
+                        <table class="schema-table">
+                            <thead>
+                                <tr>
+                                    <th>Property</th>
+                                    <th>Type</th>
+                                    <th>Required</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="prop">taxonomy.design.variants</td>
+                                    <td class="type"><code>array&lt;string&gt;</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Visual or structural variants. Accordion: ["single-expand", "multi-expand"]</td>
+                                </tr>
+                                <tr class="alt">
+                                    <td class="prop">taxonomy.design.styles</td>
+                                    <td class="type"><code>array&lt;string&gt;</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Stylistic treatments. Accordion: ["standard"]</td>
+                                </tr>
+                                <tr>
+                                    <td class="prop">taxonomy.design.sizes</td>
+                                    <td class="type"><code>array&lt;string&gt;</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Supported sizes (x-small, small, medium, large). Accordion: ["medium"]</td>
+                                </tr>
+                                <tr class="alt">
+                                    <td class="prop">taxonomy.design.content</td>
+                                    <td class="type"><code>object</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Content options: label (required/optional), icon (positions), overflowMenu, nested. Accordion: label required; icon positions ["leading"]; overflowMenu optional; nested optional.</td>
+                                </tr>
+                                <tr>
+                                    <td class="prop">taxonomy.design.states</td>
+                                    <td class="type"><code>object</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Object with <code>core</code>, <code>functional</code>, <code>systemDriven</code> arrays of state names. See <a href="#interactive-states">Interactive States</a>.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3 class="schema-section-title">Context</h3>
+                    <div class="schema-table-wrapper">
+                        <table class="schema-table">
+                            <thead>
+                                <tr>
+                                    <th>Property</th>
+                                    <th>Type</th>
+                                    <th>Required</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="prop">taxonomy.context.themes</td>
+                                    <td class="type"><code>array&lt;string&gt;</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Design themes. Accordion: ["cosmos", "lightning-blue"]</td>
+                                </tr>
+                                <tr class="alt">
+                                    <td class="prop">taxonomy.context.modes</td>
+                                    <td class="type"><code>array&lt;string&gt;</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Context or density modes. Accordion: ["light", "dark"]</td>
+                                </tr>
+                                <tr>
+                                    <td class="prop">taxonomy.context.implementations</td>
+                                    <td class="type"><code>object</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>blueprints (ga only), lbc (ga, int), platformApi (supported). Accordion: blueprints ga true; lbc ga/int true; platformApi.supported false</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="json-container">
+                    <pre><code class="json-code">// Loading component JSON...</code></pre>
+                </div>
+
+                <div class="json-actions">
+                    <button onclick="copyToClipboard()" class="btn-copy">Copy JSON</button>
+                    <a href="../../components/accordions.json" class="btn-download" target="_blank">Download File</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>UX Foundations | SLDS | Built with Frustration and 💙.</p>
+            <div class="footer-nav">
+                <a href="../../index.html">← Back to Overview</a>
+                <a href="../component-explorer.html">View All Pilot Components</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="component-detail.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>document.addEventListener('DOMContentLoaded', function(){ if (typeof lucide !== 'undefined') lucide.createIcons(); });</script>
+</body>
+
+</html>
+

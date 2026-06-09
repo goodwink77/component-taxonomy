@@ -1,0 +1,41 @@
+{
+  "component": {
+    "id": "toggle-switch",
+    "name": "Toggle Switch",
+    "description": "A binary control that lets users choose between two values (on/off). Unlike a checkbox, a toggle is self-contained and is designed for a single form field; when switched, the change typically saves immediately. Implements the SLDS Checkbox Toggle blueprint; in LWC available as lightning-input type=\"toggle\".",
+    "version": "1.0",
+    "related": ["Checkbox", "Checkbox Button Group", "Radio Group"]
+  },
+  "taxonomy": {
+    "core": {
+      "universal": "standard",
+      "functionalGroup": "input",
+      "structure": "atomic"
+    },
+    "design": {
+      "variants": ["standard", "label-hidden"],
+      "styles": ["standard"],
+      "sizes": ["medium"],
+      "content": {
+        "label": { "required": true },
+        "messageToggleActive": { "optional": true, "defaultLabel": "Enabled" },
+        "messageToggleInactive": { "optional": true, "defaultLabel": "Disabled" }
+      },
+      "states": {
+        "core": ["enabled", "hover", "focus", "focusVisible", "pressed", "disabled"],
+        "functional": ["checked", "unchecked"],
+        "systemDriven": []
+      }
+    },
+    "context": {
+      "themes": ["cosmos", "lightning-blue"],
+      "modes": ["light", "dark"],
+      "implementations": {
+        "blueprints": { "ga": true },
+        "lbc": { "ga": true },
+        "platformApi": { "supported": false },
+        "figma": { "ga": true }
+      }
+    }
+  }
+}

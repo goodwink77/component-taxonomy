@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Architecture - Component Taxonomy | SLDS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand': { 50: '#f0f4ff', 100: '#e1e9ff', 500: '#667eea', 600: '#5a67d8', 700: '#4c51bf' },
+                        'success': { 500: '#38a169', 600: '#319795' },
+                        'warning': { 500: '#f6ad55' },
+                        'error': { 500: '#e53e3e' }
+                    },
+                    fontFamily: { 'inter': ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="../styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="top-navigation">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="../index.html" class="logo-link">
+                    <img src="../images/sf-logo.png" alt="Salesforce Logo" class="salesforce-logo">
+                </a>
+            </div>
+            <ul class="nav-list">
+                <li><a href="architecture.html" class="nav-link active">Architecture</a></li>
+                <li><a href="schema-guide.html" class="nav-link">Schema Guide</a></li>
+                <li><a href="interactive-states.html" class="nav-link">Interactive States</a></li>
+                <li class="nav-dropdown">
+                    <span class="nav-link nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Pilot Components</span>
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="component-explorer.html">View all</a></li>
+                        <li><a href="components/accordions.html">Accordions</a></li>
+                        <li><a href="components/avatar.html">Avatar</a></li>
+                        <li><a href="components/badges.html">Badges</a></li>
+                        <li><a href="components/buttons.html">Buttons</a></li>
+                        <li><a href="components/popovers.html">Popovers</a></li>
+                        <li><a href="components/text-inputs.html">Text Inputs</a></li>
+                        <li><a href="components/toggle-switch.html">Toggle Switch</a></li>
+                        <li><a href="components/toast.html">Toast</a></li>
+                    </ul>
+                </li>
+                <li class="nav-dropdown">
+                    <span class="nav-link nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Resources</span>
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="glossary.html">Glossary</a></li>
+                        <li><a href="axis-index.html">Axis Index</a></li>
+                        <li><a href="faq.html">FAQs</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container">
+            <nav class="breadcrumb">
+                <a href="../index.html">Component Taxonomy Architecture</a>
+                <span>/</span>
+                <span>Architecture</span>
+            </nav>
+            <h1>Architecture</h1>
+            <p class="hero-subtitle">The 3-Axis Component Taxonomy Model</p>
+            <p class="hero-description">
+                Components are described using three orthogonal axes, each with a small, explicit set of lenses. Together, these axes form a complete, scalable classification system.
+            </p>
+        </div>
+    </header>
+
+    <main>
+        <!-- Core Axis -->
+        <section id="core-axis" class="section bg-light">
+            <div class="container">
+                <h2>Core Axis</h2>
+                <h3 class="core-axis-subtitle">Structural Classification</h3>
+                <p class="section-intro">The Core Axis defines what kind of component this is, based purely on structure and composition—not intent or usage.</p>
+                <div class="axis-grid">
+                    <article class="axis-lens-card">
+                        <div class="axis-lens-icon"><i data-lucide="globe"></i></div>
+                        <h3 class="axis-lens-title">Universality Lens</h3>
+                        <p class="axis-lens-definition">Whether the component is common across systems or unique to our platform.</p>
+                        <h4 class="axis-pill-group-title">Examples:</h4>
+                        <div class="axis-lens-pills">
+                            <span class="axis-pill">standard</span>
+                            <span class="axis-pill">system-specific</span>
+                        </div>
+                    </article>
+                    <article class="axis-lens-card">
+                        <div class="axis-lens-icon"><i data-lucide="layers"></i></div>
+                        <h3 class="axis-lens-title">Functional Group Lens</h3>
+                        <p class="axis-lens-definition">Based on established Lightning Base Component groupings. Provides familiarity and alignment with existing mental models.</p>
+                        <h4 class="axis-pill-group-title">Examples:</h4>
+                        <div class="axis-lens-pills">
+                            <span class="axis-pill">actions & menus</span>
+                            <span class="axis-pill">containers</span>
+                            <span class="axis-pill">images (Visuals)</span>
+                            <span class="axis-pill">input</span>
+                            <span class="axis-pill">forms</span>
+                            <span class="axis-pill">navigation</span>
+                            <span class="axis-pill">notifications</span>
+                            <span class="axis-pill">progress</span>
+                            <span class="axis-pill">tables & trees</span>
+                        </div>
+                    </article>
+                    <article class="axis-lens-card">
+                        <div class="axis-lens-icon"><i data-lucide="box"></i></div>
+                        <h3 class="axis-lens-title">Structural Lens</h3>
+                        <p class="axis-lens-definition">How the component is composed—self-contained, composed of required subcomponents, or a composition of independent components.</p>
+                        <h4 class="axis-pill-group-title">Examples:</h4>
+                        <div class="axis-lens-pills">
+                            <span class="axis-pill">atomic</span>
+                            <span class="axis-pill">compound</span>
+                            <span class="axis-pill">recipe</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Design Axis -->
+        <section id="design-axis" class="section">
+            <div class="container">
+                <h2>Design Axis</h2>
+                <h3 class="axis-subtitle">Component Configuration</h3>
+                <p class="section-intro">The Design Axis captures how a component can vary, without changing its core identity. Content and States are explicitly separated to avoid conflating what a component contains with how it behaves.</p>
+                <div class="axis-grid">
+                    <article class="axis-lens-card">
+                        <div class="axis-lens-icon"><i data-lucide="palette"></i></div>
+                        <h3 class="axis-lens-title">Variants</h3>
+                        <p class="axis-lens-definition">Functional or semantic variations of the component.</p>
+                        <h4 class="axis-pill-group-title">Examples:</h4>
+                        <div class="axis-lens-pills">
+                            <span class="axis-pill">primary</span>
+                            <span class="axis-pill">secondary</span>
+                            <span class="axis-pill">destructive</span>
+                        </div>
+                    </article>
+                    <article class="axis-lens-card">
+                        <div class="axis-lens-icon"><i data-lucide="brush"></i></div>
+                        <h3 class="axis-lens-title">Styles</h3>
+                        <p class="axis-lens-definition">Visual treatments that do not change meaning.</p>
+                        <h4 class="axis-pill-group-title">Examples:</h4>
+                        <div class="axis-lens-pills">
+                            <span class="axis-pill">brand</span>
+                            <span class="axis-pill">neutral</span>
+                            <span class="axis-pill">success</span>
+                        </div>
+                    </article>
+                    <article class="axis-lens-card">
+                        <div class="axis-lens-icon"><i data-lucide="maximize-2"></i></div>
+                        <h3 class="axis-lens-title">Sizes</h3>
+                        <p class="axis-lens-definition">Scale options for layout and prominence.</p>
+                        <h4 class="axis-pill-group-title">Examples:</h4>
+                        <div class="axis-lens-pills">
+                            <span class="axis-pill">x-small</span>
+                            <span class="axis-pill">small</span>
+                            <span class="axis-pill">medium</span>
+                            <span class="axis-pill">large</span>
+                        </div>
+                    </article>
+                    <article class="axis-lens-card">
+                        <div class="axis-lens-icon"><i data-lucide="type"></i></div>
+                        <h3 class="axis-lens-title">Content</h3>
+                        <p class="axis-lens-definition">Rules for text, icons, slots, and media within the component.</p>
+                        <h4 class="axis-pill-group-title">Examples:</h4>
+                        <div class="axis-lens-pills">
+                            <span class="axis-pill">label</span>
+                            <span class="axis-pill">icon</span>
+                            <span class="axis-pill">support text</span>
+                        </div>
+                    </article>
+                    <article class="axis-lens-card axis-lens-card--states-full">
+                        <div class="axis-lens-icon"><i data-lucide="activity"></i></div>
+                        <h3 class="axis-lens-title">States</h3>
+                        <p class="axis-lens-definition">Interactive and system states, grouped by category (core, functional, system-driven). <a href="interactive-states.html">Learn more</a>.</p>
+                        <div class="axis-states-groups">
+                            <div class="axis-state-group">
+                                <h4 class="axis-pill-group-title">Core:</h4>
+                                <div class="axis-lens-pills">
+                                    <span class="axis-pill">enabled</span>
+                                    <span class="axis-pill">hover</span>
+                                    <span class="axis-pill">focus</span>
+                                    <span class="axis-pill">focusVisible</span>
+                                    <span class="axis-pill">focusWithin</span>
+                                    <span class="axis-pill">pressed</span>
+                                    <span class="axis-pill">active</span>
+                                    <span class="axis-pill">disabled</span>
+                                </div>
+                            </div>
+                            <div class="axis-state-group">
+                                <h4 class="axis-pill-group-title">Functional:</h4>
+                                <div class="axis-lens-pills">
+                                    <span class="axis-pill">selected</span>
+                                    <span class="axis-pill">toggled</span>
+                                    <span class="axis-pill">expandedCollapsed</span>
+                                    <span class="axis-pill">readOnly</span>
+                                    <span class="axis-pill">viewOnly</span>
+                                    <span class="axis-pill">unsavedDirty</span>
+                                    <span class="axis-pill">paused</span>
+                                </div>
+                            </div>
+                            <div class="axis-state-group">
+                                <h4 class="axis-pill-group-title">System-driven:</h4>
+                                <div class="axis-lens-pills">
+                                    <span class="axis-pill">loading</span>
+                                    <span class="axis-pill">visible</span>
+                                    <span class="axis-pill">hidden</span>
+                                    <span class="axis-pill">autoDismiss</span>
+                                    <span class="axis-pill">triggered</span>
+                                    <span class="axis-pill">persistent</span>
+                                    <span class="axis-pill">completed</span>
+                                    <span class="axis-pill">inProgress</span>
+                                    <span class="axis-pill">info</span>
+                                    <span class="axis-pill">errorFailure</span>
+                                    <span class="axis-pill">success</span>
+                                    <span class="axis-pill">warning</span>
+                                    <span class="axis-pill">empty</span>
+                                    <span class="axis-pill">required</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Context Axis -->
+        <section id="context-axis" class="section bg-light">
+            <div class="container">
+                <h2>Context Axis</h2>
+                <h3 class="axis-subtitle">Where It Exists</h3>
+                <p class="section-intro">The Context Axis defines where and how a component is realized, without redefining the component itself.</p>
+                <div class="axis-grid">
+                    <article class="axis-lens-card">
+                        <div class="axis-lens-icon"><i data-lucide="droplets"></i></div>
+                        <h3 class="axis-lens-title">Theme</h3>
+                        <p class="axis-lens-definition">Visual identity layers applied across the system.</p>
+                        <h4 class="axis-pill-group-title">Examples:</h4>
+                        <div class="axis-lens-pills">
+                            <span class="axis-pill">lightning blue</span>
+                            <span class="axis-pill">cosmos</span>
+                        </div>
+                    </article>
+                    <article class="axis-lens-card">
+                        <div class="axis-lens-icon"><i data-lucide="sun"></i></div>
+                        <h3 class="axis-lens-title">Mode</h3>
+                        <p class="axis-lens-definition">Context or density modes that can coexist with themes.</p>
+                        <h4 class="axis-pill-group-title">Examples:</h4>
+                        <div class="axis-lens-pills">
+                            <span class="axis-pill">light</span>
+                            <span class="axis-pill">dark</span>
+                            <span class="axis-pill">compact</span>
+                            <span class="axis-pill">cozy</span>
+                        </div>
+                    </article>
+                    <article class="axis-lens-card">
+                        <div class="axis-lens-icon"><i data-lucide="code-2"></i></div>
+                        <h3 class="axis-lens-title">Implementation</h3>
+                        <p class="axis-lens-definition">Concrete realizations of the component (Blueprints, LBC, Platform APIs). Blueprints are always GA.</p>
+                        <h4 class="axis-pill-group-title">Examples:</h4>
+                        <div class="axis-lens-pills">
+                            <span class="axis-pill">Blueprints (GA)</span>
+                            <span class="axis-pill">LBC (GA)</span>
+                            <span class="axis-pill">LBC (INT)</span>
+                            <span class="axis-pill">Platform APIs</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- What This Model Is Not -->
+        <section class="section">
+            <div class="container">
+                <h2>What This Model Is Not</h2>
+                <p class="section-intro">This taxonomy intentionally avoids the following concerns, not because they’re unimportant—but because they belong at different layers of the system.</p>
+                <div class="table-wrapper" style="margin-top: 1.5rem; overflow-x: auto;">
+                    <table class="schema-table" style="width: 100%; border-collapse: collapse; background: #ffffff; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.1);" role="table" aria-label="What is excluded from this model and where it belongs">
+                        <thead>
+                            <tr style="background: #f1f5f9;">
+                                <th style="padding: 0.75rem 1rem; text-align: left; font-weight: 600; border-bottom: 1px solid #e2e8f0;">Excluded from this model</th>
+                                <th style="padding: 0.75rem 1rem; text-align: left; font-weight: 600; border-bottom: 1px solid #e2e8f0;">What that means</th>
+                                <th style="padding: 0.75rem 1rem; text-align: left; font-weight: 600; border-bottom: 1px solid #e2e8f0;">Where it does belong</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="border-bottom: 1px solid #e2e8f0;">
+                                <td style="padding: 0.75rem 1rem; font-weight: 500;">Patterns or workflows</td>
+                                <td style="padding: 0.75rem 1rem;">This model does not describe multi-step user flows, task sequences, or cross-component interactions. It focuses on component identity, not user journeys.</td>
+                                <td style="padding: 0.75rem 1rem;">Patterns and workflows that define how components work together to support user tasks (e.g., record creation, case resolution).</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #e2e8f0;">
+                                <td style="padding: 0.75rem 1rem; font-weight: 500;">Business logic or intent</td>
+                                <td style="padding: 0.75rem 1rem;">Components do not encode rules, conditions, or business decisions. They define what something is and how it behaves, not why or when it's used.</td>
+                                <td style="padding: 0.75rem 1rem;">Application logic, product requirements, and recipes that apply business rules in context.</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #e2e8f0;">
+                                <td style="padding: 0.75rem 1rem; font-weight: 500;">Product-specific usage guidance</td>
+                                <td style="padding: 0.75rem 1rem;">The taxonomy avoids guidance that is tightly coupled to a single product, feature, or org configuration.</td>
+                                <td style="padding: 0.75rem 1rem;">Product documentation, recipes, and feature-level guidance tailored to Sales Cloud, Service Cloud, or Experience Cloud use cases.</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.75rem 1rem; font-weight: 500;">Layout systems or page-level structures</td>
+                                <td style="padding: 0.75rem 1rem;">Components are not page templates, layouts, or full-screen compositions. Spatial relationships and content hierarchy are out of scope.</td>
+                                <td style="padding: 0.75rem 1rem;">Templates, page layouts, and experience-level frameworks (e.g., record pages, dashboards).</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="section-intro" style="margin-top: 2rem;">By intentionally excluding these concerns, the taxonomy keeps component definitions stable, reusable, and scalable—while allowing patterns, recipes, and templates to evolve independently.</p>
+            </div>
+        </section>
+
+        <!-- Benefits -->
+        <section class="section bg-light">
+            <div class="container">
+                <h2>Benefits of This Architecture</h2>
+                <div class="benefit-grid">
+                    <div class="benefit-card">
+                        <div class="benefit-icon"><i data-lucide="scaling"></i></div>
+                        <h3>Scales Across Platforms</h3>
+                        <p>Scales across platforms, teams, and time.</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon"><i data-lucide="database"></i></div>
+                        <h3>Structured Metadata</h3>
+                        <p>Supports structured metadata and JSON schemas.</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon"><i data-lucide="target"></i></div>
+                        <h3>Reduces Ambiguity</h3>
+                        <p>Clarifies component intent across atomic, compound, and recipe lenses, while preserving clear boundaries between components and patterns.</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon"><i data-lucide="zap"></i></div>
+                        <h3>Tooling & Evolution</h3>
+                        <p>Enables better tooling, automation, and allows evolution without renaming or reclassifying components.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>UX Foundations | SLDS | Built with Frustration and 💙.</p>
+            <div class="footer-nav">
+                <a href="../index.html">← Back to Overview</a>
+                <a href="component-explorer.html">Pilot Components</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="../script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

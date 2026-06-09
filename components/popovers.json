@@ -1,0 +1,112 @@
+{
+  "component": {
+    "id": "popovers",
+    "name": "Popovers",
+    "description": "A contextual overlay that displays additional content, actions, or information relative to a trigger element. Popovers can contain rich content including text, forms, and interactive elements.",
+    "version": "1.0",
+    "related": [
+      "Tooltip",
+      "Prompt",
+      "Modal"
+    ]
+  },
+  "taxonomy": {
+    "core": {
+      "universal": "standard",
+      "functionalGroup": "containers",
+      "structure": "recipe"
+    },
+    "design": {
+      "variants": [
+        "standard",
+        "prompt"
+      ],
+      "styles": [
+        "neutral",
+        "brand",
+        "error",
+        "warning",
+        "dark",
+        "feature"
+      ],
+      "sizes": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "content": {
+        "header": {
+          "optional": true
+        },
+        "icon": {
+          "supported": true,
+          "positions": [
+            "leading"
+          ],
+          "optional": true
+        },
+        "body": {
+          "required": true
+        },
+        "footer": {
+          "optional": true
+        },
+        "closeButton": {
+          "required": true
+        },
+        "badge": {
+          "optional": true
+        },
+        "extensions": {
+          "footerButtons": {
+            "optional": true
+          },
+          "nubbin": {
+            "required": true,
+            "variants": [
+              "standard"
+            ]
+          },
+          "gripper": {
+            "optional": true
+          }
+        }
+      },
+      "states": {
+        "core": [],
+        "functional": [],
+        "systemDriven": [
+          "visible",
+          "hidden",
+          "triggered",
+          "persistent"
+        ]
+      }
+    },
+    "context": {
+      "themes": [
+        "cosmos",
+        "lightning-blue"
+      ],
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "implementations": {
+        "blueprints": {
+          "ga": true
+        },
+        "lbc": {
+          "ga": false,
+          "int": false
+        },
+        "platformApi": {
+          "supported": false
+        },
+        "figma": {
+          "ga": true
+        }
+      }
+    }
+  }
+}

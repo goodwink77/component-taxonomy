@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toast - SLDS Taxonomy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand': {
+                            50: '#f0f4ff',
+                            100: '#e1e9ff',
+                            500: '#667eea',
+                            600: '#5a67d8',
+                            700: '#4c51bf'
+                        },
+                        'success': {
+                            500: '#38a169',
+                            600: '#319795'
+                        },
+                        'warning': {
+                            500: '#f6ad55'
+                        },
+                        'error': {
+                            500: '#e53e3e'
+                        }
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="component-detail.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body data-component-id="toast">
+    <nav class="top-navigation">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="../../index.html" class="logo-link">
+                    <img src="../../images/sf-logo.png" alt="Salesforce Logo" class="salesforce-logo">
+                </a>
+            </div>
+            <ul class="nav-list">
+                <li><a href="../architecture.html" class="nav-link">Architecture</a></li>
+                <li><a href="../schema-guide.html" class="nav-link">Schema Guide</a></li>
+                <li><a href="../interactive-states.html" class="nav-link">Interactive States</a></li>
+                <li class="nav-dropdown">
+                    <span class="nav-link nav-dropdown-toggle active" aria-haspopup="true" aria-expanded="false">Pilot Components</span>
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="../component-explorer.html">View all</a></li>
+                        <li><a href="accordions.html">Accordions</a></li>
+                        <li><a href="avatar.html">Avatar</a></li>
+                        <li><a href="badges.html">Badges</a></li>
+                        <li><a href="buttons.html">Buttons</a></li>
+                        <li><a href="popovers.html">Popovers</a></li>
+                        <li><a href="text-inputs.html">Text Inputs</a></li>
+                        <li><a href="toggle-switch.html">Toggle Switch</a></li>
+                        <li><a href="toast.html" class="active">Toast</a></li>
+                    </ul>
+                </li>
+                <li class="nav-dropdown">
+                    <span class="nav-link nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Resources</span>
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="../glossary.html">Glossary</a></li>
+                        <li><a href="../axis-index.html">Axis Index</a></li>
+                        <li><a href="../faq.html">FAQs</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="detail-header">
+        <div class="container">
+            <nav class="breadcrumb">
+                <a href="../../index.html">SLDS Taxonomy</a>
+                <span>/</span>
+                <a href="../component-explorer.html">Pilot Components</a>
+                <span>/</span>
+                <span id="breadcrumb-current">Toast</span>
+            </nav>
+            <div class="component-hero">
+                <div class="component-title">
+                    <h1 id="hero-title">Toast</h1>
+                </div>
+                <p class="component-description" id="hero-description">A non-blocking notification that provides brief feedback about an operation or system event. Toasts appear temporarily and can auto-dismiss or persist until user action.</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="detail-main">
+        <!-- Taxonomy Axes (metadata-driven: Core, Design, Context) -->
+        <section class="section">
+            <div class="container">
+                <h2>Taxonomy Axes</h2>
+                <div class="taxonomy-grid">
+                    <div class="taxonomy-section taxonomy-section-core">
+                        <h3 class="taxonomy-axis-header"><i data-lucide="earth" aria-hidden="true"></i> Core</h3>
+                        <div class="taxonomy-items">
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Universal:</span>
+                                <span class="taxonomy-value" id="taxonomy-universal">standard</span>
+                            </div>
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Functional Group:</span>
+                                <span class="taxonomy-value" id="taxonomy-functional-group">notifications</span>
+                            </div>
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Structure:</span>
+                                <span class="taxonomy-value" id="taxonomy-structure">compound</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="taxonomy-section taxonomy-section-design">
+                        <h3 class="taxonomy-axis-header"><i data-lucide="pencil-ruler" aria-hidden="true"></i> Design</h3>
+                        <div class="taxonomy-items">
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Variants:</span>
+                                <span class="taxonomy-value" id="taxonomy-variants">standard, small column</span>
+                            </div>
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Styles:</span>
+                                <span class="taxonomy-value" id="taxonomy-styles">error, success, info, warning</span>
+                            </div>
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Sizes:</span>
+                                <span class="taxonomy-value" id="taxonomy-sizes">medium, large</span>
+                            </div>
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Content:</span>
+                                <span class="taxonomy-value" id="taxonomy-content"><ul class="taxonomy-value-list"><li>Title (required)</li><li>Detail text (optional)</li><li>Leading icon required (optional on size: medium)</li></ul></span>
+                            </div>
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">States:</span>
+                                <span class="taxonomy-value"><a href="#interactive-states">Jump to Interactive States</a></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="taxonomy-section taxonomy-section-context">
+                        <h3 class="taxonomy-axis-header"><i data-lucide="monitor-cloud" aria-hidden="true"></i> Context</h3>
+                        <div class="taxonomy-items">
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Themes:</span>
+                                <span class="taxonomy-value" id="taxonomy-themes">cosmos, lightning-blue</span>
+                            </div>
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Modes:</span>
+                                <span class="taxonomy-value" id="taxonomy-modes">light, dark</span>
+                            </div>
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Implementations:</span>
+                                <span class="taxonomy-value" id="taxonomy-implementations"><ul class="taxonomy-value-list"><li>Blueprints (GA)</li><li>Platform API</li></ul></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Component Anatomy -->
+        <section class="section bg-light">
+            <div class="container">
+                <h2>Component Anatomy</h2>
+                <p class="section-intro">Toast is a <strong>recipe component</strong> with two element levels: shared container-level elements and component-specific elements</p>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem;">
+                    
+                    <!-- Container-Level Elements -->
+                    <div style="background: white; border-radius: 12px; padding: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+                        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 2px solid #667eea;">
+                            <span class="badge" style="background: #667eea; color: white; padding: 0.25rem 0.75rem; font-size: 0.75rem; font-weight: 600; border: none;">CONTAINER-LEVEL</span>
+                            <span style="font-size: 0.8125rem; color: #64748b;">Shared, non-standalone elements</span>
+                        </div>
+                        
+                        <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                            <!-- Status Icon -->
+                            <div style="padding: 0.875rem; background: #f8f9fa; border-radius: 8px;">
+                                <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
+                                    <span style="font-weight: 600; color: #1e293b;">Status Icon</span>
+                                    <span class="badge" style="font-size: 0.75rem; background: #dbeafe; color: #1d4ed8; padding: 0.25rem 0.5rem; border: none;">SHARED</span>
+                                </div>
+                                <p style="margin: 0; font-size: 0.75rem; color: #64748b;">Conveys semantic meaning (success, error, warning, info)</p>
+                            </div>
+                            
+                            <!-- Content Area -->
+                            <div style="padding: 0.875rem; background: #e9ecef; border-radius: 8px;">
+                                <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
+                                    <span style="font-weight: 600; color: #1e293b;">Content Area</span>
+                                    <span class="badge" style="font-size: 0.75rem; background: #fecaca; color: #b91c1c; padding: 0.25rem 0.5rem; border: none;">REQUIRED</span>
+                                    <span class="badge" style="font-size: 0.75rem; background: #dbeafe; color: #1d4ed8; padding: 0.25rem 0.5rem; border: none;">SHARED</span>
+                                </div>
+                                <div style="margin-top: 0.5rem; padding-left: 1rem;">
+                                    <span style="font-size: 0.75rem; color: #64748b;">↳ <strong>Title</strong> (required)</span><br>
+                                    <span style="font-size: 0.75rem; color: #64748b;">↳ <strong>Message</strong> (optional)</span>
+                                </div>
+                            </div>
+                            
+                        </div>
+                        
+                        <div style="margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid #e2e8f0;">
+                            <p style="font-size: 0.75rem; color: #64748b; margin: 0 0 0.5rem 0;"><strong>Shared with:</strong></p>
+                            <div style="display: flex; flex-wrap: wrap; gap: 0.375rem;">
+                                <span class="badge" style="background: #e2e8f0; color: #475569; padding: 0.25rem 0.5rem; font-size: 0.75rem; border: none;">Alert</span>
+                                <span class="badge" style="background: #e2e8f0; color: #475569; padding: 0.25rem 0.5rem; font-size: 0.75rem; border: none;">Banner</span>
+                                <span class="badge" style="background: #e2e8f0; color: #475569; padding: 0.25rem 0.5rem; font-size: 0.75rem; border: none;">Scoped Notification</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Component-Level Elements -->
+                    <div style="background: white; border-radius: 12px; padding: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+                        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 2px solid #f59e0b;">
+                            <span class="badge" style="background: #f59e0b; color: white; padding: 0.25rem 0.75rem; font-size: 0.75rem; font-weight: 600; border: none;">COMPONENT-LEVEL</span>
+                            <span style="font-size: 0.8125rem; color: #64748b;">Component-specific elements</span>
+                        </div>
+                        
+                        <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                            <!-- Close Button -->
+                            <div style="padding: 0.875rem; background: #e9ecef; border-radius: 8px;">
+                                <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
+                                    <span style="font-weight: 600; color: #1e293b;">Close Button</span>
+                                    <span class="badge" style="font-size: 0.75rem; background: #fecaca; color: #b91c1c; padding: 0.25rem 0.5rem; border: none;">REQUIRED</span>
+                                    <span class="badge" style="font-size: 0.75rem; background: #fef3c7; color: #b45309; padding: 0.25rem 0.5rem; border: none;">INTERACTIVE</span>
+                                </div>
+                                <p style="margin: 0; font-size: 0.75rem; color: #64748b;">Position: right — dismisses the toast</p>
+                            </div>
+                            
+                            <!-- Action Link -->
+                            <div style="padding: 0.875rem; background: #f8f9fa; border-radius: 8px;">
+                                <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
+                                    <span style="font-weight: 600; color: #1e293b;">Action Link</span>
+                                    <span class="badge" style="font-size: 0.75rem; background: #fef3c7; color: #92400e; padding: 0.25rem 0.5rem; border: none;">OPTIONAL</span>
+                                    <span class="badge" style="font-size: 0.75rem; background: #fef3c7; color: #b45309; padding: 0.25rem 0.5rem; border: none;">INTERACTIVE</span>
+                                </div>
+                                <p style="margin: 0; font-size: 0.75rem; color: #64748b;">Optional link for user action (e.g., "Undo", "View")</p>
+                            </div>
+                        </div>
+                        
+                        <div class="anatomy-note-box" style="margin-top: 1rem;">
+                            <p><strong>Note:</strong> Component-level elements are specific to Toast and define its unique interaction patterns.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Interactive States -->
+        <section id="interactive-states" class="section">
+            <div class="container">
+                <h2>Interactive States</h2>
+                <p class="section-intro">Based on the authoritative <code>interactive_states.json</code> schema. <span class="persistence-legend"><span class="persistence-badge persistent"><i data-lucide="lock" aria-hidden="true"></i> persistent</span> = maintains state &nbsp; <span class="persistence-badge ephemeral"><i data-lucide="timer" aria-hidden="true"></i> ephemeral</span> = temporary</span></p>
+
+                <div class="states-grid">
+                    <div class="states-category">
+                        <h3>Core States</h3>
+                        <p class="states-description">Toast components are primarily system-driven and do not require core interactive states.</p>
+                        <div class="states-list">
+                            <span class="state-item no-states">No core states defined</span>
+                        </div>
+                    </div>
+
+                    <div class="states-category">
+                        <h3>Functional States</h3>
+                        <p class="states-description">Toast components do not have functional states as they are notification-focused.</p>
+                        <div class="states-list">
+                            <span class="state-item no-states">No functional states defined</span>
+                        </div>
+                    </div>
+
+                    <div class="states-category">
+                        <h3>System-Driven States</h3>
+                        <p class="states-description">System-driven states control visibility and behavior of toast notifications.</p>
+                        <div class="states-list">
+                            <span class="state-item base-badge badge-ephemeral badge-with-icon" data-persistence="ephemeral"><i data-lucide="timer" class="enum-value-icon" aria-hidden="true"></i>visible</span>
+                            <span class="state-item base-badge badge-ephemeral badge-with-icon" data-persistence="ephemeral"><i data-lucide="timer" class="enum-value-icon" aria-hidden="true"></i>hidden</span>
+                            <span class="state-item base-badge badge-ephemeral badge-with-icon" data-persistence="ephemeral"><i data-lucide="timer" class="enum-value-icon" aria-hidden="true"></i>autoDismiss</span>
+                            <span class="state-item base-badge badge-persistent badge-with-icon" data-persistence="persistent"><i data-lucide="lock" class="enum-value-icon" aria-hidden="true"></i>persistent</span>
+                            <span class="state-item base-badge badge-persistent badge-with-icon" data-persistence="persistent"><i data-lucide="lock" class="enum-value-icon" aria-hidden="true"></i>info</span>
+                            <span class="state-item base-badge badge-persistent badge-with-icon" data-persistence="persistent"><i data-lucide="lock" class="enum-value-icon" aria-hidden="true"></i>success</span>
+                            <span class="state-item base-badge badge-persistent badge-with-icon" data-persistence="persistent"><i data-lucide="lock" class="enum-value-icon" aria-hidden="true"></i>warning</span>
+                            <span class="state-item base-badge badge-persistent badge-with-icon" data-persistence="persistent"><i data-lucide="lock" class="enum-value-icon" aria-hidden="true"></i>errorFailure</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Variants Details -->
+        <section class="section">
+            <div class="container">
+                <h2>Variants & Options</h2>
+                <div class="variants-grid">
+                    <!-- Functional Variants Card - Full Width -->
+                    <div class="variant-category" style="grid-column: 1 / -1;">
+                        <h3>Functional Variants</h3>
+                        <div class="variant-definitions" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 1.5rem;">
+                            <div class="variant-definition-card" style="background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%); border-radius: 12px; padding: 1.25rem;">
+                                <label class="variant-item" style="margin-bottom: 0.75rem; display: flex; align-items: center;">
+                                    <input type="radio" name="variant" value="standard" checked>
+                                    <span style="font-weight: 600; font-size: 1rem;">Standard</span>
+                                </label>
+                                <p style="margin: 0; font-size: 0.875rem; color: #475569; line-height: 1.6;">
+                                    The standard toast notification used to provide immediate feedback without disrupting the user's current task. Content is short and contextual, positioned near the top of the screen and centered for visibility and balance.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Configuration Variants Card - Full Width -->
+                    <div class="variant-category" style="grid-column: 1 / -1;">
+                        <h3>Configuration Variants</h3>
+                        <div class="style-variants-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;">
+                            <div class="style-variant-column">
+                                <h4 style="font-size: 1rem; font-weight: 600; color: #1e293b; margin-bottom: 0.75rem;">Styles</h4>
+                                <p class="variant-description"
+                                    style="font-size: 0.875rem; color: #64748b; margin-bottom: 0.75rem; line-height: 1.5;">
+                                    Semantic styles communicate the nature of the notification to users.
+                                </p>
+                                <div class="variant-list" data-category="style">
+                                    <label class="variant-item">
+                                        <input type="radio" name="style" value="error" checked>
+                                        <span>Error</span>
+                                    </label>
+                                    <label class="variant-item">
+                                        <input type="radio" name="style" value="success">
+                                        <span>Success</span>
+                                    </label>
+                                    <label class="variant-item">
+                                        <input type="radio" name="style" value="info">
+                                        <span>Info</span>
+                                    </label>
+                                    <label class="variant-item">
+                                        <input type="radio" name="style" value="warning">
+                                        <span>Warning</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="style-variant-column">
+                                <h4 style="font-size: 1rem; font-weight: 600; color: #1e293b; margin-bottom: 0.75rem;">Content</h4>
+                                <p class="variant-description"
+                                    style="font-size: 0.875rem; color: #64748b; margin-bottom: 0.75rem; line-height: 1.5;">
+                                    Content options determine the level of detail displayed in the toast.
+                                </p>
+                                <div class="variant-list" data-category="content">
+                                    <label class="variant-item">
+                                        <input type="radio" name="content" value="title" checked>
+                                        <span>Title</span>
+                                    </label>
+                                    <label class="variant-item">
+                                        <input type="radio" name="content" value="title + detailed text">
+                                        <span>Title + detailed text</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="style-variant-column">
+                                <h4 style="font-size: 1rem; font-weight: 600; color: #1e293b; margin-bottom: 0.75rem;">Sizes</h4>
+                                <p class="variant-description"
+                                    style="font-size: 0.875rem; color: #64748b; margin-bottom: 0.75rem; line-height: 1.5;">
+                                    Toast width adapts based on viewport and content requirements.
+                                </p>
+                                <div class="variant-list" data-category="size">
+                                    <label class="variant-item">
+                                        <input type="radio" name="size" value="medium" checked>
+                                        <span>Medium</span>
+                                    </label>
+                                    <label class="variant-item">
+                                        <input type="radio" name="size" value="large">
+                                        <span>Large</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="code-generator-actions">
+                    <div class="toggle-group">
+                        <label class="toggle-label">
+                            <input type="checkbox" id="toggle-autoDismiss" class="toggle-checkbox" checked>
+                            <span>Auto Dismiss</span>
+                        </label>
+                    </div>
+                    <button id="generate-code-btn" class="btn-generate-code">Generate Example</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Preview Section -->
+        <section class="section bg-light" id="code-block-section" style="display: none;">
+            <div class="container">
+                <h2>Example Preview</h2>
+                <div class="preview-container" id="component-preview">
+                    <!-- Component preview will be generated here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Context Mapping -->
+        <section class="section bg-light">
+            <div class="container">
+                <h2>Cross-Context Mapping</h2>
+                <p class="section-intro">How this component maps across design and development contexts</p>
+
+                <div class="context-grid">
+                    <div class="context-card">
+                        <h4><span class="env-icon" aria-hidden="true"><i data-lucide="palette"></i></span> Figma</h4>
+                        <p class="env-name">Toast Component</p>
+                        <a href="https://www.figma.com/community/file/1399892502513202095" class="env-link" target="_blank" rel="noopener noreferrer">View in Figma</a>
+                    </div>
+                    <div class="context-card">
+                        <h4><span class="env-icon" aria-hidden="true"><i data-lucide="book-open"></i></span> SLDS Docs</h4>
+                        <p class="env-name">toast</p>
+                        <a href="https://www.lightningdesignsystem.com/components/toast/" class="env-link" target="_blank" rel="noopener noreferrer">View Documentation</a>
+                    </div>
+                    <div class="context-card">
+                        <h4><span class="env-icon" aria-hidden="true"><i data-lucide="book"></i></span> Storybook</h4>
+                        <p class="env-name">Toast</p>
+                        <a href="https://storybook.internal/?path=/story/toast" class="env-link" target="_blank" rel="noopener noreferrer">View in Storybook</a>
+                    </div>
+                    <div class="context-card">
+                        <h4><span class="env-icon" aria-hidden="true"><i data-lucide="github"></i></span> GitHub</h4>
+                        <p class="env-name">ui/components/toast</p>
+                        <a href="https://github.com/salesforce/design-system/tree/master/ui/components/toast" class="env-link" target="_blank" rel="noopener noreferrer">View Source Code</a>
+                    </div>
+                    <div class="context-card">
+                        <h4><span class="env-icon" aria-hidden="true"><i data-lucide="zap"></i></span> Lightning</h4>
+                        <p class="env-name">lightning-toast</p>
+                        <a href="https://developer.salesforce.com/docs/component-library/bundle/lightning-toast" class="env-link" target="_blank" rel="noopener noreferrer">View Component Library</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- JSON Schema -->
+        <section class="section bg-light">
+            <div class="container">
+                <h2>Component JSON</h2>
+                <p class="section-intro">Structured metadata for the 3-Axis taxonomy (Core, Design, Context)</p>
+
+                <!-- Metadata Schema Tables (by Axis) -->
+                <div class="schema-table-container">
+                    <h3 class="schema-section-title">Component</h3>
+                    <div class="schema-table-wrapper">
+                        <table class="schema-table">
+                            <thead>
+                                <tr>
+                                    <th>Property</th>
+                                    <th>Type</th>
+                                    <th>Required</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="prop">component</td>
+                                    <td class="type"><code>object</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Component identity and metadata</td>
+                                </tr>
+                                <tr class="alt">
+                                    <td class="prop">component.id</td>
+                                    <td class="type"><code>string</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Stable, machine-readable identifier (e.g., "toast")</td>
+                                </tr>
+                                <tr>
+                                    <td class="prop">component.name</td>
+                                    <td class="type"><code>string</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Human-readable component name</td>
+                                </tr>
+                                <tr class="alt">
+                                    <td class="prop">component.description</td>
+                                    <td class="type"><code>string</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Conceptual description of the component</td>
+                                </tr>
+                                <tr>
+                                    <td class="prop">component.version</td>
+                                    <td class="type"><code>string</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Metadata schema version (e.g., "1.0")</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3 class="schema-section-title">Core</h3>
+                    <div class="schema-table-wrapper">
+                        <table class="schema-table">
+                            <thead>
+                                <tr>
+                                    <th>Property</th>
+                                    <th>Type</th>
+                                    <th>Required</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="prop">taxonomy.core.universal</td>
+                                    <td class="type"><code>string</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>"standard" or "system-specific". Toast: "standard"</td>
+                                </tr>
+                                <tr class="alt">
+                                    <td class="prop">taxonomy.core.functionalGroup</td>
+                                    <td class="type"><code>string</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Functional grouping. Toast: "notifications"</td>
+                                </tr>
+                                <tr>
+                                    <td class="prop">taxonomy.core.structure</td>
+                                    <td class="type"><code>string</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>"atomic", "compound", or "recipe". Toast: "compound"</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3 class="schema-section-title">Design</h3>
+                    <div class="schema-table-wrapper">
+                        <table class="schema-table">
+                            <thead>
+                                <tr>
+                                    <th>Property</th>
+                                    <th>Type</th>
+                                    <th>Required</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="prop">taxonomy.design.variants</td>
+                                    <td class="type"><code>array&lt;string&gt;</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Visual or structural variants. Toast: ["standard", "small column"]</td>
+                                </tr>
+                                <tr class="alt">
+                                    <td class="prop">taxonomy.design.styles</td>
+                                    <td class="type"><code>array&lt;string&gt;</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Semantic styles. Toast: ["error", "success", "info", "warning"]</td>
+                                </tr>
+                                <tr>
+                                    <td class="prop">taxonomy.design.sizes</td>
+                                    <td class="type"><code>array&lt;string&gt;</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Supported sizes. Toast: ["medium", "large"]</td>
+                                </tr>
+                                <tr class="alt">
+                                    <td class="prop">taxonomy.design.content</td>
+                                    <td class="type"><code>object</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Content options: title (required), detailText (optional), leading icon (required; optional on medium size). See anatomy.</td>
+                                </tr>
+                                <tr>
+                                    <td class="prop">taxonomy.design.states</td>
+                                    <td class="type"><code>object</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Object with <code>core</code>, <code>functional</code>, <code>systemDriven</code> arrays. Toast: core [], functional []; systemDriven: visible, hidden, autoDismiss, persistent, triggered, info, success, errorFailure, warning. See <a href="#interactive-states">Interactive States</a>.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3 class="schema-section-title">Context</h3>
+                    <div class="schema-table-wrapper">
+                        <table class="schema-table">
+                            <thead>
+                                <tr>
+                                    <th>Property</th>
+                                    <th>Type</th>
+                                    <th>Required</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="prop">taxonomy.context.themes</td>
+                                    <td class="type"><code>array&lt;string&gt;</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Design themes. Toast: ["cosmos", "lightning-blue"]</td>
+                                </tr>
+                                <tr class="alt">
+                                    <td class="prop">taxonomy.context.modes</td>
+                                    <td class="type"><code>array&lt;string&gt;</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>Context or density modes. Toast: ["light", "dark"]</td>
+                                </tr>
+                                <tr>
+                                    <td class="prop">taxonomy.context.implementations</td>
+                                    <td class="type"><code>object</code></td>
+                                    <td class="req"><span>✓</span></td>
+                                    <td>blueprints (ga), platformApi (supported). Toast: blueprints ga true; platformApi.supported true</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="json-container">
+                    <pre><code class="json-code">// Loading component JSON...</code></pre>
+                </div>
+
+                <div class="json-actions">
+                    <button onclick="copyToClipboard()" class="btn-copy">Copy JSON</button>
+                    <a href="../../components/toast.json" class="btn-download" target="_blank">Download File</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>UX Foundations | SLDS | Built with Frustration and 💙.</p>
+            <div class="footer-nav">
+                <a href="../../index.html">← Back to Overview</a>
+                <a href="../component-explorer.html">View All Pilot Components</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="component-detail.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>document.addEventListener('DOMContentLoaded', function(){ if (typeof lucide !== 'undefined') lucide.createIcons(); });</script>
+</body>
+
+</html>

@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schema Guide - SLDS Taxonomy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand': {
+                            50: '#f0f4ff',
+                            100: '#e1e9ff',
+                            500: '#667eea',
+                            600: '#5a67d8',
+                            700: '#4c51bf'
+                        },
+                        'success': {
+                            500: '#38a169',
+                            600: '#319795'
+                        },
+                        'warning': {
+                            500: '#f6ad55'
+                        },
+                        'error': {
+                            500: '#e53e3e'
+                        }
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="../styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .code-block {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            overflow-x: auto;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 0.875rem;
+            line-height: 1.6;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        .code-block pre {
+            margin: 0;
+            padding: 0;
+            background: transparent;
+            color: inherit;
+            font-family: inherit;
+            font-size: inherit;
+            line-height: inherit;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        .code-block code {
+            display: block;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        .schema-section {
+            margin-bottom: 3rem;
+        }
+        .field-card {
+            background: var(--slds-card-gradient);
+            border: none;
+            border-radius: 12px;
+            padding: 1.5rem 1.75rem;
+            margin-bottom: 1rem;
+            box-shadow: var(--slds-card-shadow);
+        }
+        /* Exclude Interactive States Reference section from architecture card styling */
+        #interactive-states-reference .field-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+            box-shadow: none;
+        }
+        /* Persistence property card: info-style highlight */
+        .field-card--persistence {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border-left: 4px solid #0ea5e9;
+        }
+        .field-name {
+            font-weight: 600;
+            color: #1e293b;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 1rem;
+        }
+        .field-required {
+            margin-left: 0.5rem;
+        }
+        .field-optional {
+            display: inline-block;
+            background: #f1f5f9;
+            color: #475569;
+            padding: 0.25rem 0.5rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+            font-family: var(--slds-font-ui);
+        }
+        .enum-values {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+        /* Pills/badges: match site base-badge (use CSS vars from styles.css) */
+        .enum-value {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.35rem 0.75rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--slds-c-brand-blue);
+            background: var(--slds-c-brand-blue-tint);
+            border: 0;
+            border-radius: 999px;
+            font-family: var(--slds-font-ui);
+        }
+        .enum-value .enum-value-icon,
+        .enum-value svg {
+            width: 1em;
+            height: 1em;
+            flex-shrink: 0;
+        }
+        /* State badges (enabled, hover, etc.) use base variant — no override */
+        .schema-comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .schema-column {
+            display: flex;
+            flex-direction: column;
+        }
+        .schema-column h3 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 1rem;
+        }
+        @media (max-width: 768px) {
+            .schema-comparison {
+                grid-template-columns: 1fr;
+            }
+        }
+        .btn-copy-schema {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 1rem;
+            width: 100%;
+        }
+        .btn-copy-schema:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .btn-copy-schema:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <nav class="top-navigation">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="../index.html" class="logo-link">
+                    <img src="../images/sf-logo.png" alt="Salesforce Logo" class="salesforce-logo">
+                </a>
+            </div>
+            <ul class="nav-list">
+                <li><a href="architecture.html" class="nav-link">Architecture</a></li>
+                <li><a href="schema-guide.html" class="nav-link active">Schema Guide</a></li>
+                <li><a href="interactive-states.html" class="nav-link">Interactive States</a></li>
+                <li class="nav-dropdown">
+                    <span class="nav-link nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Pilot Components</span>
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="component-explorer.html">View all</a></li>
+                        <li><a href="components/accordions.html">Accordions</a></li>
+                        <li><a href="components/avatar.html">Avatar</a></li>
+                        <li><a href="components/badges.html">Badges</a></li>
+                        <li><a href="components/buttons.html">Buttons</a></li>
+                        <li><a href="components/popovers.html">Popovers</a></li>
+                        <li><a href="components/text-inputs.html">Text Inputs</a></li>
+                        <li><a href="components/toggle-switch.html">Toggle Switch</a></li>
+                        <li><a href="components/toast.html">Toast</a></li>
+                    </ul>
+                </li>
+                <li class="nav-dropdown">
+                    <span class="nav-link nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Resources</span>
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="glossary.html">Glossary</a></li>
+                        <li><a href="axis-index.html">Axis Index</a></li>
+                        <li><a href="faq.html">FAQs</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container">
+            <nav class="breadcrumb">
+                <a href="../index.html">Component Taxonomy Architecture</a>
+                <span>/</span>
+                <span>Schema Guide</span>
+            </nav>
+            <h1>Schema Structure Guide</h1>
+            <p class="hero-subtitle">Understanding Component Metadata Organization</p>
+            <p class="hero-description">
+                This guide explains each field, its purpose, and how it maps to the 3-Axis taxonomy model.
+            </p>
+        </div>
+    </header>
+
+    <main>
+        <!-- Schema Overview Section -->
+        <section class="section schema-overview-section">
+            <div class="container">
+                <h2>Schema Overview</h2>
+                <p class="section-intro">
+                    The component schema is a JSON Schema (draft 2020-12) that defines the structure and validation rules for component metadata. <br><br>It follows the 3-Axis taxonomy model: <br><strong>Core • Design • Context</strong>         
+                </p>
+                
+                <div class="schema-comparison">
+                    <div class="schema-column">
+                        <h3>Schema Structure</h3>
+                        <div class="code-block">
+<pre><code id="schema-structure-code">{
+  "component": {
+    "id": "component-id",
+    "name": "Component Name",
+    "description": "A conceptual description of the component's purpose and behavior.",
+    "version": "1.0",
+    "related": ["Related Component 1", "Related Component 2"]
+  },
+  "taxonomy": {
+    "core": {
+      "universal": "standard",
+      "functionalGroup": "Actions & menus",
+      "structure": "atomic"
+    },
+    "design": {
+      "variants": ["variant1", "variant2"],
+      "styles": ["style1", "style2"],
+      "sizes": ["x-small", "small", "medium", "large"],
+      "content": {
+        "label": { "required": false },
+        "icon": { "supported": true, "positions": ["leading", "trailing", "only"] },
+        "supportText": { "supported": false }
+      },
+      "states": {
+        "core": ["enabled", "hover", "focus", "disabled"],
+        "functional": [],
+        "systemDriven": []
+      }
+    },
+    "context": {
+      "themes": ["theme1", "theme2"],
+      "modes": ["light", "dark"],
+      "implementations": {
+        "blueprints": { "ga": true },
+        "lbc": { "ga": true, "int": false },
+        "figma": { "ga": true },
+        "platformApi": { "supported": false }
+      }
+    }
+  }
+}</code></pre>
+                        </div>
+                        <button onclick="copySchemaToClipboard()" class="btn-copy-schema" id="copy-schema-btn">Copy Schema</button>
+                    </div>
+                    <div class="schema-column">
+                        <h3>Example: Buttons Component</h3>
+                        <div class="code-block">
+<pre><code>{
+  "component": {
+    "id": "buttons",
+    "name": "Buttons",
+    "description": "An interactive element that triggers an action when activated.",
+    "version": "1.0",
+    "related": ["Button Icons", "Button Groups", "Split Buttons"]
+  },
+  "taxonomy": {
+    "core": {
+      "universal": "standard",
+      "functionalGroup": "Actions & menus",
+      "structure": "atomic"
+    },
+    "design": {
+      "variants": ["primary (filled)", "secondary (outlined)", "tertiary (plain)"],
+      "styles": ["brand", "neutral", "destructive", "success", "inverse"],
+      "sizes": ["x-small", "small", "medium", "large"],
+      "content": {
+        "label": { "required": false },
+        "icon": { "supported": true, "positions": ["leading", "trailing", "only"] },
+        "supportText": { "supported": false }
+      },
+      "states": {
+        "core": ["enabled", "hover", "focus", "focusVisible", "pressed", "active", "disabled"],
+        "functional": [],
+        "systemDriven": ["loading"]
+      }
+    },
+    "context": {
+      "themes": ["cosmos", "lightning-blue"],
+      "modes": ["light", "dark"],
+      "implementations": {
+        "blueprints": { "ga": true },
+        "lbc": { "ga": true, "int": true },
+        "figma": { "ga": true },
+        "platformApi": { "supported": false }
+      }
+    }
+  }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Root Level Fields -->
+        <section class="section bg-light">
+            <div class="container">
+                <h2>Root Level Fields</h2>
+                <p class="section-intro">The schema has two required root properties: <code>component</code> (identity and metadata) and <code>taxonomy</code> (the 3-Axis classification: Core, Design, Context).</p>
+                
+                <div class="schema-section">
+                    <div class="field-card">
+                        <div class="field-name">
+                            component
+                            <span class="base-badge badge-required field-required">Required</span>
+                        </div>
+                        <p class="mt-2 text-gray-600">Object containing component identity and optional related components.</p>
+                        <p class="mt-2"><strong>Type:</strong> <code>object</code></p>
+                        <p class="mt-2"><strong>Required properties:</strong> <code>id</code>, <code>name</code>, <code>description</code>, <code>version</code></p>
+                        <ul class="mt-2 ml-4 text-gray-600 space-y-1">
+                            <li><code>id</code> (string) — Stable, machine-readable identifier (e.g., "buttons")</li>
+                            <li><code>name</code> (string) — Human-readable name (e.g., "Buttons")</li>
+                            <li><code>description</code> (string) — Conceptual description of the component</li>
+                            <li><code>version</code> (string) — Metadata schema version (e.g., "1.0")</li>
+                            <li><code>related</code> (array of strings, optional) — Similar or related component names or ids for cross-referencing (e.g., <code>["Button Icons", "Button Groups", "Split Buttons"]</code>)</li>
+                        </ul>
+                    </div>
+
+                    <div class="field-card">
+                        <div class="field-name">
+                            taxonomy
+                            <span class="base-badge badge-required field-required">Required</span>
+                        </div>
+                        <p class="mt-2 text-gray-600">The 3-Axis classification object: Core, Design, and Context.</p>
+                        <p class="mt-2"><strong>Type:</strong> <code>object</code></p>
+                        <p class="mt-2"><strong>Required properties:</strong> <code>core</code>, <code>design</code>, <code>context</code></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Core Axis (taxonomy.core) -->
+        <section class="section">
+            <div class="container">
+                <h2>Core Axis — <code>taxonomy.core</code></h2>
+                <p class="section-intro">
+                    <strong>Structural classification: </strong>What kind of component this is.<br><strong>Required properties:</strong> <code>universal</code>, <code>functionalGroup</code>, <code>structure</code>.
+                </p>
+
+                <div class="schema-section">
+                    <div class="field-card">
+                        <div class="field-name">
+                            universal
+                            <span class="base-badge badge-required field-required">Required</span>
+                        </div>
+                        <p class="mt-2 text-gray-600">Whether the component is common across systems or unique to our platform (Universality Lens).</p>
+                        <p class="mt-2"><strong>Type:</strong> <code>string</code> (enum)</p>
+                        <div class="enum-values">
+                            <span class="enum-value">standard</span>
+                            <span class="enum-value">system-specific</span>
+                        </div>
+                    </div>
+
+                    <div class="field-card">
+                        <div class="field-name">
+                            functionalGroup
+                            <span class="base-badge badge-required field-required">Required</span>
+                        </div>
+                        <p class="mt-2 text-gray-600">Functional grouping for categorization (Functional Group Lens).</p>
+                        <p class="mt-2"><strong>Type:</strong> <code>string</code> (enum)</p>
+                        <div class="enum-values">
+                            <span class="enum-value">actions & menus</span>
+                            <span class="enum-value">containers</span>
+                            <span class="enum-value">images (Visuals)</span>
+                            <span class="enum-value">input</span>
+                            <span class="enum-value">forms</span>
+                            <span class="enum-value">navigation</span>
+                            <span class="enum-value">notifications</span>
+                            <span class="enum-value">progress</span>
+                            <span class="enum-value">tables & trees</span>
+                        </div>
+                    </div>
+
+                    <div class="field-card">
+                        <div class="field-name">
+                            structure
+                            <span class="base-badge badge-required field-required">Required</span>
+                        </div>
+                        <p class="mt-2 text-gray-600">Structural complexity (Structural Lens): atomic, compound, or recipe.</p>
+                        <p class="mt-2"><strong>Type:</strong> <code>string</code> (enum)</p>
+                        <div class="enum-values">
+                            <span class="enum-value">atomic</span>
+                            <span class="enum-value">compound</span>
+                            <span class="enum-value">recipe</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Design Axis (taxonomy.design) -->
+        <section class="section bg-light">
+            <div class="container">
+                <h2>Design Axis — <code>taxonomy.design</code></h2>
+                <p class="section-intro">
+                    Component configuration: how a component can vary without changing its core identity. Answers: <strong>How can this component be configured?</strong> Required properties: <code>variants</code>, <code>styles</code>, <code>sizes</code>, <code>content</code>, <code>states</code>.
+                </p>
+
+                <div class="schema-section">
+                    <div class="field-card">
+                        <div class="field-name">
+                            variants
+                            <span class="base-badge badge-required field-required">Required</span>
+                        </div>
+                        <p class="mt-2 text-gray-600">Visual or structural variants (e.g., primary, secondary, destructive).</p>
+                        <p class="mt-2"><strong>Type:</strong> <code>array</code> of strings</p>
+                        <p class="mt-2"><strong>Example:</strong> <code>["primary (filled)", "secondary (outlined)", "tertiary (plain)"]</code></p>
+                    </div>
+
+                    <div class="field-card">
+                        <div class="field-name">
+                            styles
+                            <span class="base-badge badge-required field-required">Required</span>
+                        </div>
+                        <p class="mt-2 text-gray-600">Stylistic treatments that do not change meaning.</p>
+                        <p class="mt-2"><strong>Type:</strong> <code>array</code> of strings</p>
+                        <p class="mt-2"><strong>Example:</strong> <code>["brand", "neutral", "destructive", "success", "inverse"]</code></p>
+                    </div>
+
+                    <div class="field-card">
+                        <div class="field-name">
+                            sizes
+                            <span class="base-badge badge-required field-required">Required</span>
+                        </div>
+                        <p class="mt-2 text-gray-600">Supported component sizes. Enum: x-small, small, medium, large.</p>
+                        <p class="mt-2"><strong>Type:</strong> <code>array</code> of strings (enum)</p>
+                        <div class="enum-values">
+                            <span class="enum-value">x-small</span>
+                            <span class="enum-value">small</span>
+                            <span class="enum-value">medium</span>
+                            <span class="enum-value">large</span>
+                        </div>
+                    </div>
+
+                    <div class="field-card">
+                        <div class="field-name">
+                            content
+                            <span class="base-badge badge-required field-required">Required</span>
+                        </div>
+                        <p class="mt-2 text-gray-600">Rules for label, icon, and support text. Object with optional <code>label</code> (required, maxLength), <code>icon</code> (supported, positions: leading, trailing, only), <code>supportText</code> (supported).</p>
+                        <p class="mt-2"><strong>Type:</strong> <code>object</code></p>
+                    </div>
+
+                    <div class="field-card">
+                        <div class="field-name">
+                            states
+                            <span class="base-badge badge-required field-required">Required</span>
+                        </div>
+                        <p class="mt-2 text-gray-600">Interactive states supported by the component, grouped by category. State names must match those defined in <code>components/interactive_states.json</code>. Three categories: <code>core</code>, <code>functional</code>, <code>systemDriven</code>—each an array of state names.</p>
+                        <p class="mt-2"><strong>Type:</strong> <code>object</code> with properties <code>core</code>, <code>functional</code>, <code>systemDriven</code> (each <code>array</code> of strings, enum per category)</p>
+                        <p class="mt-2 text-gray-600">See the Interactive States Reference section below for the full list and categories.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Context Axis (taxonomy.context) -->
+        <section class="section">
+            <div class="container">
+                <h2>Context Axis — <code>taxonomy.context</code></h2>
+                <p class="section-intro">
+                    Where and how the component is realized. Answers: <strong>In what context does this component exist?</strong> Required properties: <code>themes</code>, <code>modes</code>, <code>implementations</code>.
+                </p>
+
+                <div class="schema-section">
+                    <div class="field-card">
+                        <div class="field-name">
+                            themes
+                            <span class="base-badge badge-required field-required">Required</span>
+                        </div>
+                        <p class="mt-2 text-gray-600">Design themes in which the component exists (e.g., Lightning Blue, Cosmos).</p>
+                        <p class="mt-2"><strong>Type:</strong> <code>array</code> of strings</p>
+                        <p class="mt-2"><strong>Example:</strong> <code>["cosmos", "lightning-blue"]</code></p>
+                    </div>
+
+                    <div class="field-card">
+                        <div class="field-name">
+                            modes
+                            <span class="base-badge badge-required field-required">Required</span>
+                        </div>
+                        <p class="mt-2 text-gray-600">Context or density modes that can coexist with themes.</p>
+                        <p class="mt-2"><strong>Type:</strong> <code>array</code> of strings (enum)</p>
+                        <div class="enum-values">
+                            <span class="enum-value">light</span>
+                            <span class="enum-value">dark</span>
+                            <span class="enum-value">compact</span>
+                            <span class="enum-value">cozy</span>
+                        </div>
+                    </div>
+
+                    <div class="field-card">
+                        <div class="field-name">
+                            implementations
+                            <span class="base-badge badge-required field-required">Required</span>
+                        </div>
+                        <p class="mt-2 text-gray-600">Concrete realizations: Blueprints (always GA), Lightning Base Components (GA/INT), Figma Library (GA), Platform API.</p>
+                        <p class="mt-2"><strong>Type:</strong> <code>object</code></p>
+                        <p class="mt-2"><strong>Required properties:</strong></p>
+                        <ul class="mt-1 ml-4 text-gray-600">
+                            <li><code>blueprints</code> — object with <code>ga</code> (boolean, always <code>true</code>; blueprints are always GA)</li>
+                            <li><code>lbc</code> — object with <code>ga</code>, <code>int</code> (boolean)</li>
+                            <li><code>platformApi</code> — object with <code>supported</code> (boolean), optional <code>notes</code> (string)</li>
+                        </ul>
+                        <p class="mt-2"><strong>Example:</strong> <code>{"blueprints": {"ga": true}, "lbc": {"ga": true, "int": true}, "platformApi": {"supported": false}}</code></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- States Section (cards here keep original styling) -->
+        <section id="interactive-states-reference" class="section bg-light">
+            <div class="container">
+                <h2>Interactive States Reference</h2>
+                <p class="section-intro">
+                    The Design axis property <code>taxonomy.design.states</code> is an object with three categories—<code>core</code>, <code>functional</code>, <code>systemDriven</code>—each an array of state names. Full definitions (description, appliesTo, persistence) live in <code>components/interactive_states.json</code>, organized by the same categories.
+                </p>
+
+                <div class="schema-section">
+                    <!-- Persistence Property -->
+                    <div class="field-card field-card--persistence">
+                        <div class="field-name">
+                            persistence
+                            <span class="base-badge badge-required field-required">Required per state</span>
+                        </div>
+                        <p class="mt-2 text-gray-600">Each state in <code>interactive_states.json</code> has a persistence property indicating how long the state lasts</p>
+                        <p class="mt-2"><strong>Type:</strong> <code>string</code> (enum)</p>
+                        <div class="enum-values">
+                            <span class="base-badge badge-persistent badge-with-icon"><i data-lucide="lock" class="enum-value-icon" aria-hidden="true"></i>Persistent</span>
+                            <span class="base-badge badge-ephemeral badge-with-icon"><i data-lucide="timer" class="enum-value-icon" aria-hidden="true"></i>Ephemeral</span>
+                        </div>
+                        <p class="mt-3 text-gray-600"><strong>persistent</strong> = State maintains until explicitly changed (e.g., enabled, disabled, selected)</p>
+                        <p class="mt-1 text-gray-600"><strong>ephemeral</strong> = Temporary state that reverts automatically (e.g., hover, focus, loading)</p>
+                    </div>
+
+                    <div class="field-card">
+                        <div class="field-name">
+                            states (taxonomy.design.states)
+                        </div>
+                        <p class="mt-2 text-gray-600">Part of the Design axis. Object with <code>core</code>, <code>functional</code>, and <code>systemDriven</code>—each an array of state names; full definitions are in <code>interactive_states.json</code>.</p>
+                        <p class="mt-2"><strong>Type:</strong> <code>object</code> with <code>core</code>, <code>functional</code>, <code>systemDriven</code> (arrays of strings)</p>
+                        
+                        <div class="mt-4 pl-4 border-l-4 border-brand-500">
+                            <div class="field-name mt-4">core</div>
+                            <p class="mt-2 text-gray-600">Foundational interactive behaviors required for every interactive component</p>
+                            <p class="mt-2"><strong>Type:</strong> <code>array</code> of strings (enum)</p>
+                            <div class="enum-values">
+                                <span class="enum-value" title="persistent"><i data-lucide="lock" class="enum-value-icon" aria-hidden="true"></i>enabled</span>
+                                <span class="enum-value" title="ephemeral"><i data-lucide="timer" class="enum-value-icon" aria-hidden="true"></i>hover</span>
+                                <span class="enum-value" title="ephemeral"><i data-lucide="timer" class="enum-value-icon" aria-hidden="true"></i>focus</span>
+                                <span class="enum-value" title="ephemeral"><i data-lucide="timer" class="enum-value-icon" aria-hidden="true"></i>focusVisible</span>
+                                <span class="enum-value" title="ephemeral"><i data-lucide="timer" class="enum-value-icon" aria-hidden="true"></i>focusWithin</span>
+                                <span class="enum-value" title="ephemeral"><i data-lucide="timer" class="enum-value-icon" aria-hidden="true"></i>pressed</span>
+                                <span class="enum-value" title="persistent"><i data-lucide="lock" class="enum-value-icon" aria-hidden="true"></i>active</span>
+                                <span class="enum-value" title="persistent"><i data-lucide="lock" class="enum-value-icon" aria-hidden="true"></i>disabled</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pl-4 border-l-4 border-success-500">
+                            <div class="field-name mt-4">functional</div>
+                            <p class="mt-2 text-gray-600">Contextual and component-specific states reflecting role or status</p>
+                            <p class="mt-2"><strong>Type:</strong> <code>array</code> of strings (enum)</p>
+                            <div class="enum-values">
+                                <span class="enum-value" title="persistent"><i data-lucide="lock" class="enum-value-icon" aria-hidden="true"></i>selected</span>
+                                <span class="enum-value" title="persistent"><i data-lucide="lock" class="enum-value-icon" aria-hidden="true"></i>toggled</span>
+                                <span class="enum-value" title="persistent"><i data-lucide="lock" class="enum-value-icon" aria-hidden="true"></i>expandedCollapsed</span>
+                                <span class="enum-value" title="persistent"><i data-lucide="lock" class="enum-value-icon" aria-hidden="true"></i>readOnly</span>
+                                <span class="enum-value" title="persistent"><i data-lucide="lock" class="enum-value-icon" aria-hidden="true"></i>viewOnly</span>
+                                <span class="enum-value" title="persistent"><i data-lucide="lock" class="enum-value-icon" aria-hidden="true"></i>unsavedDirty</span>
+                                <span class="enum-value" title="persistent"><i data-lucide="lock" class="enum-value-icon" aria-hidden="true"></i>paused</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pl-4 border-l-4 border-warning-500">
+                            <div class="field-name mt-4">systemDriven</div>
+                            <p class="mt-2 text-gray-600">Triggered by application or system without direct user interaction</p>
+                            <p class="mt-2"><strong>Type:</strong> <code>array</code> of strings (enum)</p>
+                            <div class="enum-values">
+                                <span class="enum-value" title="ephemeral"><i data-lucide="timer" class="enum-value-icon" aria-hidden="true"></i>loading</span>
+                                <span class="enum-value" title="ephemeral"><i data-lucide="timer" class="enum-value-icon" aria-hidden="true"></i>visible</span>
+                                <span class="enum-value" title="ephemeral"><i data-lucide="timer" class="enum-value-icon" aria-hidden="true"></i>hidden</span>
+                                <span class="enum-value" title="ephemeral"><i data-lucide="timer" class="enum-value-icon" aria-hidden="true"></i>autoDismiss</span>
+                                <span class="enum-value" title="ephemeral"><i data-lucide="timer" class="enum-value-icon" aria-hidden="true"></i>triggered</span>
+                                <span class="enum-value" title="persistent"><i data-lucide="lock" class="enum-value-icon" aria-hidden="true"></i>persistent</span>
+                                <span class="enum-value" title="persistent"><i data-lucide="lock" class="enum-value-icon" aria-hidden="true"></i>completed</span>
+                                <span class="enum-value" title="persistent"><i data-lucide="lock" class="enum-value-icon" aria-hidden="true"></i>inProgress</span>
+                                <span class="enum-value" title="persistent"><i data-lucide="lock" class="enum-value-icon" aria-hidden="true"></i>info</span>
+                                <span class="enum-value" title="persistent"><i data-lucide="lock" class="enum-value-icon" aria-hidden="true"></i>errorFailure</span>
+                                <span class="enum-value" title="persistent"><i data-lucide="lock" class="enum-value-icon" aria-hidden="true"></i>success</span>
+                                <span class="enum-value" title="persistent"><i data-lucide="lock" class="enum-value-icon" aria-hidden="true"></i>warning</span>
+                                <span class="enum-value" title="persistent"><i data-lucide="lock" class="enum-value-icon" aria-hidden="true"></i>empty</span>
+                                <span class="enum-value" title="persistent"><i data-lucide="lock" class="enum-value-icon" aria-hidden="true"></i>required</span>
+                            </div>
+                        </div>
+
+                        <div class="code-block mt-4">
+<pre><code>// From interactive_states.json - each state includes persistence
+{
+  "core": {
+    "enabled": { "description": "...", "appliesTo": "...", "persistence": "persistent" },
+    "hover": { "description": "...", "appliesTo": "...", "persistence": "ephemeral" }
+  }
+}
+
+// Component schema: taxonomy.design.states is an object with core, functional, systemDriven
+{
+  "design": {
+    "states": {
+      "core": ["enabled", "hover", "focus", "focusVisible", "pressed", "active", "disabled"],
+      "functional": [],
+      "systemDriven": ["loading"]
+    }
+  }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Complete Example Section -->
+        <section class="section">
+            <div class="container">
+                <h2>Complete Example</h2>
+                <p class="section-intro">A full example using the 3-Axis model: <code>component</code> (identity and optional <code>related</code>) and <code>taxonomy</code> (core, design, context).</p>
+                
+                <div class="code-block">
+<pre><code>{
+  "component": {
+    "id": "buttons",
+    "name": "Buttons",
+    "description": "An interactive element that triggers an action when activated.",
+    "version": "1.0",
+    "related": ["Button Icons", "Button Groups", "Split Buttons"]
+  },
+  "taxonomy": {
+    "core": {
+      "universal": "standard",
+      "functionalGroup": "Actions & menus",
+      "structure": "atomic"
+    },
+    "design": {
+      "variants": ["primary (filled)", "secondary (outlined)", "tertiary (plain)"],
+      "styles": ["brand", "neutral", "destructive", "success", "inverse"],
+      "sizes": ["x-small", "small", "medium", "large"],
+      "content": {
+        "label": { "required": false },
+        "icon": { "supported": true, "positions": ["leading", "trailing", "only"] },
+        "supportText": { "supported": false }
+      },
+      "states": {
+        "core": ["enabled", "hover", "focus", "focusVisible", "pressed", "active", "disabled"],
+        "functional": [],
+        "systemDriven": ["loading"]
+      }
+    },
+    "context": {
+      "themes": ["cosmos", "lightning-blue"],
+      "modes": ["light", "dark"],
+      "implementations": {
+        "blueprints": { "ga": true },
+        "lbc": { "ga": true, "int": true },
+        "figma": { "ga": true },
+        "platformApi": { "supported": false }
+      }
+    }
+  }
+}</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- Validation Section -->
+        <section class="section bg-light">
+            <div class="container">
+                <h2>Schema Validation</h2>
+                <p class="section-intro">All component JSON files must validate against the schema</p>
+                
+                <div class="field-card">
+                    <h3 class="text-xl font-semibold mb-4">Required Fields (3-Axis Model)</h3>
+                    <p class="text-gray-600 mb-4">The schema requires two root properties and organizes taxonomy into three axes:</p>
+                    <ul class="list-disc list-inside space-y-2 text-gray-700">
+                        <li><code>component</code> (object, required):
+                            <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                                <li><code>id</code>, <code>name</code>, <code>description</code>, <code>version</code> (required)</li>
+                                <li><code>related</code> (array of strings, optional) — similar components for cross-reference</li>
+                            </ul>
+                        </li>
+                        <li><code>taxonomy.core</code> (object, required): <code>universal</code>, <code>functionalGroup</code>, <code>structure</code></li>
+                        <li><code>taxonomy.design</code> (object, required): <code>variants</code>, <code>styles</code>, <code>sizes</code>, <code>content</code>, <code>states</code></li>
+                        <li><code>taxonomy.context</code> (object, required): <code>themes</code>, <code>modes</code>, <code>implementations</code></li>
+                    </ul>
+                </div>
+
+                <div class="field-card mt-4">
+                    <h3 class="text-xl font-semibold mb-4">Validation Tools</h3>
+                    <p class="text-gray-600 mb-4">Use the provided validation scripts to ensure your component JSON files conform to the schema:</p>
+                    <div class="code-block">
+# Python validation
+python3 scripts/validate-components.py
+
+# Node.js validation
+node scripts/validate-components.js
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>UX Foundations | SLDS | Built with Frustration and 💙.</p>
+            <div class="footer-nav">
+                <a href="../index.html">← Back to Overview</a>
+                <a href="architecture.html">View Architecture</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+    <script>
+        // Copy Schema Structure to clipboard
+        function copySchemaToClipboard() {
+            const schemaCode = document.getElementById('schema-structure-code').textContent;
+            const copyBtn = document.getElementById('copy-schema-btn');
+            
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(schemaCode).then(() => {
+                    showSchemaCopyFeedback(copyBtn);
+                }).catch(err => {
+                    console.error('Failed to copy: ', err);
+                    fallbackCopySchemaToClipboard(schemaCode, copyBtn);
+                });
+            } else {
+                fallbackCopySchemaToClipboard(schemaCode, copyBtn);
+            }
+        }
+
+        // Fallback copy method for older browsers
+        function fallbackCopySchemaToClipboard(text, button) {
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            textArea.style.position = 'fixed';
+            textArea.style.top = '0';
+            textArea.style.left = '0';
+            textArea.style.width = '2em';
+            textArea.style.height = '2em';
+            textArea.style.padding = '0';
+            textArea.style.border = 'none';
+            textArea.style.outline = 'none';
+            textArea.style.boxShadow = 'none';
+            textArea.style.background = 'transparent';
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            
+            try {
+                document.execCommand('copy');
+                showSchemaCopyFeedback(button);
+            } catch (err) {
+                console.error('Fallback copy failed: ', err);
+            }
+            
+            document.body.removeChild(textArea);
+        }
+
+        // Show copy feedback
+        function showSchemaCopyFeedback(button) {
+            const originalText = button.textContent;
+            const originalBackground = button.style.background;
+            
+            button.textContent = 'Copied! ✓';
+            button.style.background = '#38a169';
+            
+            setTimeout(() => {
+                button.textContent = originalText;
+                button.style.background = originalBackground || '#667eea';
+            }, 2000);
+        }
+    </script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{COMPONENT_NAME}} - SLDS Taxonomy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand': {
+                            50: '#f0f4ff',
+                            100: '#e1e9ff',
+                            500: '#667eea',
+                            600: '#5a67d8',
+                            700: '#4c51bf'
+                        },
+                        'success': {
+                            500: '#38a169',
+                            600: '#319795'
+                        },
+                        'warning': {
+                            500: '#f6ad55'
+                        },
+                        'error': {
+                            500: '#e53e3e'
+                        }
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="component-detail.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="top-navigation">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="../../index.html" class="logo-link">
+                    <img src="../../images/sf-logo.png" alt="Salesforce Logo" class="salesforce-logo">
+                </a>
+            </div>
+            <ul class="nav-list">
+                <li><a href="../architecture.html" class="nav-link">Architecture</a></li>
+                <li><a href="../schema-guide.html" class="nav-link">Schema Guide</a></li>
+                <li><a href="../interactive-states.html" class="nav-link">Interactive States</a></li>
+                <li class="nav-dropdown">
+                    <span class="nav-link nav-dropdown-toggle active" aria-haspopup="true" aria-expanded="false">Pilot Components</span>
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="../component-explorer.html">View all</a></li>
+                        <li><a href="accordions.html">Accordions</a></li>
+                        <li><a href="avatar.html">Avatar</a></li>
+                        <li><a href="badges.html">Badges</a></li>
+                        <li><a href="buttons.html">Buttons</a></li>
+                        <li><a href="popovers.html">Popovers</a></li>
+                        <li><a href="text-inputs.html">Text Inputs</a></li>
+                        <li><a href="toggle-switch.html">Toggle Switch</a></li>
+                        <li><a href="toast.html">Toast</a></li>
+                    </ul>
+                </li>
+                <li class="nav-dropdown">
+                    <span class="nav-link nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Resources</span>
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="../glossary.html">Glossary</a></li>
+                        <li><a href="../axis-index.html">Axis Index</a></li>
+                        <li><a href="../faq.html">FAQs</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="detail-header">
+        <div class="container">
+            <nav class="breadcrumb">
+                <a href="../../index.html">SLDS Taxonomy</a> 
+                <span>/</span> 
+                <a href="../component-explorer.html">Pilot Components</a> 
+                <span>/</span> 
+                <span>{{COMPONENT_NAME}}</span>
+            </nav>
+            <div class="component-hero">
+                <div class="component-title">
+                    <h1>{{COMPONENT_NAME}}</h1>
+                </div>
+                <p class="component-description">{{DESCRIPTION}}</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="detail-main">
+        <!-- Taxonomy Overview -->
+        <section class="section">
+            <div class="container">
+                <h2>Taxonomy Overview</h2>
+                <div class="taxonomy-grid">
+                    <div class="taxonomy-section scale-variants">
+                        <h3>🌌 Scale Variants</h3>
+                        <div class="taxonomy-items">
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Domain:</span>
+                                <span class="taxonomy-value">{{SCOPE}}</span>
+                            </div>
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Implementations:</span>
+                                <span class="taxonomy-value">{{FRAMEWORK}}</span>
+                            </div>
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Agentic:</span>
+                                <span class="taxonomy-value agentic-{{AGENTIC}}">{{AGENTIC}}</span>
+                            </div>
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Themes:</span>
+                                <span class="taxonomy-value">{{THEME}}</span>
+                            </div>
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Modes:</span>
+                                <span class="taxonomy-value">{{MODE}}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="taxonomy-section functional-variants">
+                        <h3>⚙️ Functional Variants</h3>
+                        <div class="taxonomy-items">
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Form Factors:</span>
+                                <span class="taxonomy-value">{{FORM_FACTORS}}</span>
+                            </div>
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Category:</span>
+                                <span class="taxonomy-value">{{DOMAIN}}</span>
+                            </div>
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Variants:</span>
+                                <span class="taxonomy-value">{{TYPES_COUNT}} variants</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="taxonomy-section style-variants">
+                        <h3>🎨 Style Variants</h3>
+                        <div class="taxonomy-items">
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Styles:</span>
+                                <span class="taxonomy-value">{{STYLES_COUNT}} options</span>
+                            </div>
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Content:</span>
+                                <span class="taxonomy-value">{{CONTENT_COUNT}} layouts</span>
+                            </div>
+                            <div class="taxonomy-item">
+                                <span class="taxonomy-label">Sizes:</span>
+                                <span class="taxonomy-value">{{SIZES_COUNT}} scales</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive States -->
+        <section class="section bg-light">
+            <div class="container">
+                <h2>Interactive States</h2>
+                <p class="section-intro">Based on the authoritative <code>interactive_states.json</code> schema. <span class="persistence-legend"><span class="persistence-badge persistent"><i data-lucide="lock" aria-hidden="true"></i> persistent</span> = maintains state &nbsp; <span class="persistence-badge ephemeral"><i data-lucide="timer" aria-hidden="true"></i> ephemeral</span> = temporary</span></p>
+                
+                <div class="states-grid">
+                    <div class="states-category">
+                        <h3>Core States</h3>
+                        <p class="states-description">{{CORE_ABOUT}}</p>
+                        <div class="states-list">
+{{CORE_STATES}}
+                        </div>
+                    </div>
+
+                    <div class="states-category">
+                        <h3>Functional States</h3>
+                        <p class="states-description">{{FUNCTIONAL_ABOUT}}</p>
+                        <div class="states-list">
+{{FUNCTIONAL_STATES}}
+                        </div>
+                    </div>
+
+                    <div class="states-category">
+                        <h3>System-Driven States</h3>
+                        <p class="states-description">{{SYSTEM_ABOUT}}</p>
+                        <div class="states-list">
+{{SYSTEM_STATES}}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Variants Details -->
+        <section class="section">
+            <div class="container">
+                <h2>Variants & Options</h2>
+                <div class="variants-grid">
+                    <div class="variant-category">
+                        <h3>Variants</h3>
+                        <div class="variant-list">
+{{TYPES_LIST}}
+                        </div>
+                    </div>
+
+                    <div class="variant-category">
+                        <h3>Styles</h3>
+                        <div class="variant-list">
+{{STYLES_LIST}}
+                        </div>
+                    </div>
+
+                    <div class="variant-category">
+                        <h3>Sizes</h3>
+                        <div class="variant-list">
+{{SIZES_LIST}}
+                        </div>
+                    </div>
+
+                    <div class="variant-category">
+                        <h3>Content</h3>
+                        <div class="variant-list">
+{{CONTENT_LIST}}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Context Mapping -->
+        <section class="section bg-light">
+            <div class="container">
+                <h2>Cross-Context Mapping</h2>
+                <p class="section-intro">How this component maps across design and development contexts</p>
+                
+                <div class="context-grid">
+                    <div class="context-card">
+                        <div class="env-icon">🎨</div>
+                        <h4>Figma</h4>
+                        <p class="env-name">{{FIGMA_NAME}}</p>
+                        <a href="{{FIGMA_URL}}" class="env-link" target="_blank" rel="noopener noreferrer">View in Figma →</a>
+                    </div>
+
+                    <div class="context-card">
+                        <div class="env-icon">📚</div>
+                        <h4>SLDS Docs</h4>
+                        <p class="env-name">{{SLDS_NAME}}</p>
+                        <a href="{{SLDS_URL}}" class="env-link" target="_blank">View Documentation →</a>
+                    </div>
+
+                    <div class="context-card">
+                        <div class="env-icon">🛠️</div>
+                        <h4>Storybook</h4>
+                        <p class="env-name">{{STORYBOOK_NAME}}</p>
+                        <a href="{{STORYBOOK_URL}}" class="env-link" target="_blank">View in Storybook →</a>
+                    </div>
+
+                    <div class="context-card">
+                        <div class="env-icon">💾</div>
+                        <h4>GitHub</h4>
+                        <p class="env-name">{{GITHUB_NAME}}</p>
+                        <a href="{{GITHUB_URL}}" class="env-link" target="_blank">View Source Code →</a>
+                    </div>
+
+                    <div class="context-card">
+                        <div class="env-icon">⚡</div>
+                        <h4>Lightning</h4>
+                        <p class="env-name">{{LIGHTNING_NAME}}</p>
+                        <a href="{{LIGHTNING_URL}}" class="env-link" target="_blank">View Component Library →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- JSON Schema -->
+        <section class="section bg-light">
+            <div class="container">
+                <h2>Component JSON</h2>
+                <p class="section-intro">Structured metadata for the 3-Axis taxonomy (Core, Design, Context)</p>
+                
+                <div class="json-container">
+                    <pre><code class="json-code">{{JSON_SCHEMA}}</code></pre>
+                </div>
+                
+                <div class="json-actions">
+                    <button onclick="copyToClipboard()" class="btn-copy">Copy JSON</button>
+                    <a href="../../components/{{COMPONENT_FILE}}" class="btn-download" target="_blank">Download File</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>UX Foundations | SLDS | Built with Frustration and 💙.</p>
+            <div class="footer-nav">
+                <a href="../../index.html">← Back to Overview</a>
+                <a href="../component-explorer.html">View All Pilot Components</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="component-detail.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>document.addEventListener('DOMContentLoaded', function(){ if (typeof lucide !== 'undefined') lucide.createIcons(); });</script>
+</body>
+</html>

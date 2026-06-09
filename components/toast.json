@@ -1,0 +1,90 @@
+{
+  "component": {
+    "id": "toast",
+    "name": "Toast",
+    "description": "A non-blocking notification that provides brief feedback about an operation or system event. Toasts appear temporarily and can auto-dismiss or persist until user action.",
+    "version": "1.0"
+  },
+  "taxonomy": {
+    "core": {
+      "universal": "standard",
+      "functionalGroup": "notifications",
+      "structure": "compound"
+    },
+    "design": {
+      "variants": [
+        "standard",
+        "small column"
+      ],
+      "styles": [
+        "error",
+        "success",
+        "info",
+        "warning"
+      ],
+      "sizes": [
+        "medium",
+        "large"
+      ],
+      "content": {
+        "icon": {
+          "supported": true,
+          "positions": [
+            "leading"
+          ],
+          "optional": false
+        },
+        "extensions": {
+          "title": {
+            "required": true
+          },
+          "detailText": {
+            "optional": true
+          },
+          "leadingIconRequiredOnSizes": [
+            "large"
+          ],
+          "leadingIconOptionalOnSizes": [
+            "medium"
+          ]
+        }
+      },
+      "states": {
+        "core": [],
+        "functional": [],
+        "systemDriven": [
+          "visible",
+          "hidden",
+          "autoDismiss",
+          "persistent",
+          "triggered",
+          "info",
+          "success",
+          "errorFailure",
+          "warning"
+        ]
+      }
+    },
+    "context": {
+      "themes": [
+        "cosmos",
+        "lightning-blue"
+      ],
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "implementations": {
+        "blueprints": {
+          "ga": true
+        },
+        "platformApi": {
+          "supported": true
+        },
+        "figma": {
+          "ga": true
+        }
+      }
+    }
+  }
+}

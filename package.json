@@ -1,7 +1,7 @@
 {
-  "name": "slds-taxonomy",
+  "name": "component-taxonomy",
   "version": "1.0.0",
-  "description": "SLDS Component Taxonomy Metadata System",
+  "description": "Component Taxonomy Metadata System",
   "main": "index.js",
   "scripts": {
     "validate": "node scripts/validate-components.js",
@@ -9,13 +9,12 @@
     "build": "node scripts/build-index.js"
   },
   "keywords": [
-    "slds",
     "design-system",
     "taxonomy",
     "metadata",
     "components"
   ],
-  "author": "Salesforce UX",
+  "author": "",
   "license": "MIT",
   "devDependencies": {
     "ajv": "^8.12.0"

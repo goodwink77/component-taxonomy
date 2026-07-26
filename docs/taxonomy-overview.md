@@ -1,4 +1,4 @@
-# SLDS Taxonomy Documentation
+# Component Taxonomy Documentation
 
 ## 📊 Pilot Component Overview Matrix
 
@@ -12,18 +12,18 @@
 
 ---
 
-## 🎯 LWC Category Distribution
+## 🎯 Framework Category Distribution
 
-Our pilot components align with the Lightning Web Component functional categories:
+Our pilot components align with common design system functional categories:
 
-| Category | Pilot Components | Count | LWC Examples |
+| Category | Pilot Components | Count | Framework Examples |
 |----------|-----------------|-------|--------------|
 | **Actions & Menus** | Buttons | 1 | Button, Button Group, Button Menu |
 | **Containers** | Accordions, Popovers | 2 | Accordion, Card, Modal |
 | **Input** | Text Inputs | 1 | Input, Text Area, Combobox |
 | **Notifications** | Toast | 1 | Toast, Alert, Prompt |
 
-> **Reference**: [Lightning Component Library - Components](https://developer.salesforce.com/docs/platform/lightning-component-reference/guide/components.html)
+> **Reference**: Component Library documentation for your design system
 
 ---
 
@@ -36,8 +36,8 @@ The component taxonomy is composed of independent, descriptive levels. Each leve
 | Property | Example Values | Description |
 |----------|----------------|-------------|
 | **Domain** | Core / Product | How widely a component is used across the system |
-| **Framework** | HTML Blueprint / LWC / Figma | Development framework and component model |
-| **Theme** | Cosmos / Lightning Blue | Visual theme across all UI touchpoints |
+| **Framework** | HTML Blueprint / Web Component / Figma | Development framework and component model |
+| **Theme** | Default / Legacy | Visual theme across all UI touchpoints |
 | **Agentic** | True / False | Guidelines for AI styling and automation |
 | **Mode** | Light / Dark | Visual variant reflecting global UI mode |
 
@@ -121,7 +121,7 @@ The component taxonomy is composed of independent, descriptive levels. Each leve
 ## 🏗️ Architecture Summary
 
 ```
-SLDS Taxonomy/
+Component Taxonomy/
 ├── 📁 components/           # 5 JSON metadata files (pilot)
 ├── 📁 schema/              # Validation schema
 ├── 📁 mappings/            # Cross-context index
@@ -142,7 +142,7 @@ SLDS Taxonomy/
 ## 🎯 Key Metrics
 
 - **Pilot Components**: 5 core components ✓
-- **LWC Categories**: 4 represented (Actions & Menus, Containers, Input, Notifications) ✓
+- **Framework Categories**: 4 represented (Actions & Menus, Containers, Input, Notifications) ✓
 - **Interactive States**: 29 standardized states ✓
 - **Schema Validation**: 100% pass rate ✓
 - **Form Factors**: 4 supported devices ✓

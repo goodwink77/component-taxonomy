@@ -69,8 +69,8 @@
     },
     "context": {
       "themes": [
-        "cosmos",
-        "lightning-blue"
+        "default",
+        "legacy"
       ],
       "modes": [
         "light",
@@ -80,7 +80,7 @@
         "blueprints": {
           "ga": true
         },
-        "lbc": {
+        "webComponent": {
           "ga": true
         },
         "platformApi": {

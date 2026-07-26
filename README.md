@@ -7,7 +7,7 @@ When we look across the design system landscape, it’s clear that we’re not i
 ## Executive Summary  
 ### Unifying Component Taxonomy: AI Strategic Multiplier
 
-As our enterprise design system evolves, inconsistency across design, development, and documentation environments creates friction and inefficiencies. Without a shared taxonomy that clearly defines components, states, and variants across tools like **Figma**, **GitHub**, and **SLDS**, teams lose alignment. This slows velocity, increases onboarding time, and makes it harder to scale or govern the system effectively.  
+As an enterprise design system evolves, inconsistency across design, development, and documentation environments creates friction and inefficiencies. Without a shared taxonomy that clearly defines components, states, and variants across tools like **Figma**, **GitHub**, and design system documentation sites, teams lose alignment. This slows velocity, increases onboarding time, and makes it harder to scale or govern the system effectively.  
 
 A **unified classification model** is critical for long-term system scalability and cross-functional collaboration.
 
@@ -19,13 +19,13 @@ A **unified classification model** is critical for long-term system scalability 
 ---
 
 ## Strategic Message
-> **“A unified taxonomy is foundational infrastructure—built to scale AI, streamline development, and enable agentic experiences across the Salesforce ecosystem.”**
+> **“A unified taxonomy is foundational infrastructure—built to scale AI, streamline development, and enable agentic experiences across the design system's ecosystem.”**
 
 ---
 
 ## Infrastructure—Not Your Traditional Problem
 
-As Salesforce scales its design and engineering systems, inconsistencies in **component naming, structure, and styling** across environments (HTML Blueprints, Lightning Base Components, internal frameworks) create confusion, increase implementation effort, and hinder cross-functional alignment.  
+As an organization scales its design and engineering systems, inconsistencies in **component naming, structure, and styling** across environments (HTML Blueprints, native framework components, internal frameworks) create confusion, increase implementation effort, and hinder cross-functional alignment.  
 
 These issues result from **legacy decisions**, disconnected use cases, and parallel development.  
 
@@ -42,7 +42,7 @@ Taxonomy enables agents to:
 - Validate code
 - Generate documentation
 
-This effort prepares Salesforce’s design system to **scale through automation and AI**, not just human contribution.
+This effort prepares the design system to **scale through automation and AI**, not just human contribution.
 
 **The infrastructure “problem” to solve:**  
 > Clear and scalable infrastructure to mine metadata, enabling scale through automation and AI.  
@@ -92,17 +92,17 @@ Build a structured, scalable taxonomy across all environments (design, dev, cont
 - Enable context-aware component recommendations, design-to-code, and smart UI generation
 
 ### 3. Power Scalable, Consistent Customer Experiences
-- Unify the building blocks behind Sales Cloud, Service Cloud, Experience Cloud, and partner apps
+- Unify the building blocks behind core products, admin tools, and partner apps
 
 ### 4. Future-Proof the Platform
 - Create a flexible, governed foundation for new frameworks, form factors, and agentic systems
 
-### 5. Reinforce the Salesforce UX & Product Ontology
+### 5. Reinforce the Organization's UX & Product Ontology
 Align local systems with the larger enterprise vocabulary to ensure cohesion, reuse, and contribution at scale
 
 ## Deliverables
 - Improved and refined structure across all UXF environments  
-  _Example: The Cosmos Web Components library is restructured to align with the established domains._
+  _Example: The Default Web Components library is restructured to align with the established domains._
 - Intuitive IA throughout UXF environments that supports relevant/progressive disclosure by agents or users
 - Metadata (possibly in JSON) available for agents to consume  
   _Example: The Design System Help Agent could use a 1-to-1 mapping to identify component availability across environments, variants, and framework support._
@@ -116,7 +116,7 @@ Align local systems with the larger enterprise vocabulary to ensure cohesion, re
 
 **Steps:**
 1. Define shared metadata (name, variant, state, size)
-2. Map components across Figma, SLDS, Storybook, GitHub, Base Components
+2. Map components across Figma, design system docs, Storybook, GitHub, and native framework components
 3. Create a scalable index mapping UXF environments to Base Components
 4. Build support and collect metadata for AI and agentic workflows
 

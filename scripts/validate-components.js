@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * SLDS Taxonomy Component Validator
+ * Component Taxonomy Validator
  * Validates all component JSON files against the schema
  */
 
@@ -82,7 +82,7 @@ function checkRequiredProperties(componentData, componentFile) {
  * Main validation function
  */
 function validateAllComponents() {
-  console.log('🔍 SLDS Taxonomy Component Validation\n');
+  console.log('🔍 Component Taxonomy Validation\n');
   
   const schema = loadJSON(SCHEMA_PATH);
   if (!schema) {

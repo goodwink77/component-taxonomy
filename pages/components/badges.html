@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Badges - SLDS Taxonomy</title>
+    <title>Badges - Component Taxonomy</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -12,11 +12,11 @@
                 extend: {
                     colors: {
                         'brand': {
-                            50: '#f0f4ff',
-                            100: '#e1e9ff',
-                            500: '#667eea',
-                            600: '#5a67d8',
-                            700: '#4c51bf'
+                            50: '#faf3ea',
+                            100: '#f1e2d4',
+                            500: '#c4633a',
+                            600: '#8a4527',
+                            700: '#6d3620'
                         },
                         'success': {
                             500: '#38a169',
@@ -30,7 +30,7 @@
                         }
                     },
                     fontFamily: {
-                        'inter': ['Inter', 'sans-serif']
+                        'inter': ['Space Grotesk', 'sans-serif']
                     }
                 }
             }
@@ -40,7 +40,7 @@
     <link rel="stylesheet" href="component-detail.css">
     <style>.badge { border-left: none; }</style>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap"
         rel="stylesheet">
 </head>
 
@@ -49,7 +49,8 @@
         <div class="container">
             <div class="nav-brand">
                 <a href="../../index.html" class="logo-link">
-                    <img src="../../images/sf-logo.png" alt="Salesforce Logo" class="salesforce-logo">
+                    <img src="../../images/logo.png" alt="Kyle Goodwin" class="site-logo">
+                    <span class="logo-wordmark">Component Taxonomy</span>
                 </a>
             </div>
             <ul class="nav-list">
@@ -74,7 +75,6 @@
                     <span class="nav-link nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Resources</span>
                     <ul class="nav-dropdown-menu">
                         <li><a href="../glossary.html">Glossary</a></li>
-                        <li><a href="../axis-index.html">Axis Index</a></li>
                         <li><a href="../faq.html">FAQs</a></li>
                     </ul>
                 </li>
@@ -84,13 +84,6 @@
 
     <header class="detail-header">
         <div class="container">
-            <nav class="breadcrumb">
-                <a href="../../index.html">SLDS Taxonomy</a>
-                <span>/</span>
-                <a href="../component-explorer.html">Pilot Components</a>
-                <span>/</span>
-                <span id="breadcrumb-current">Badges</span>
-            </nav>
             <div class="component-hero">
                 <div class="component-title">
                     <h1 id="hero-title">Badges</h1>
@@ -195,7 +188,7 @@
                                     <span class="anatomy-part-label">Icon</span>
                                     <span class="anatomy-part-optional">OPTIONAL</span>
                                 </div>
-                                <p class="anatomy-part-desc">Optional SLDS icon before or after the label (<code>icon-position="start"</code> or <code>end</code>).</p>
+                                <p class="anatomy-part-desc">Optional icon before or after the label (<code>icon-position="start"</code> or <code>end</code>).</p>
                             </div>
                             <div class="anatomy-part-card">
                                 <div class="anatomy-part-label-row">
@@ -206,7 +199,7 @@
                             </div>
                         </div>
                         <div class="anatomy-note-box">
-                            <p><strong>Atomic Components</strong> are self-contained. Badge implements the <a href="https://v1.lightningdesignsystem.com/components/badges/" target="_blank" rel="noopener noreferrer">SLDS Badges blueprint</a> and is available as <code>lightning-badge</code> in Lightning Web Components. Badges do not support links; use <code>lightning-pill</code> for labels that can contain links.</p>
+                            <p><strong>Atomic Components</strong> are self-contained. Badge implements a standard <strong>Badges blueprint</strong> pattern found across most design systems, typically available as a native <code>ds-badge</code> component in component frameworks. Badges do not support links; a separate <code>ds-pill</code> or <code>ds-tag</code> component is typically used for labels that can contain links.</p>
                         </div>
                     </div>
                 </div>
@@ -368,9 +361,9 @@
                         <a href="https://www.figma.com/community/file/1399892502513202095" class="env-link" target="_blank" rel="noopener noreferrer">View in Figma</a>
                     </div>
                     <div class="context-card">
-                        <h4><span class="env-icon" aria-hidden="true"><i data-lucide="book-open"></i></span> SLDS Docs</h4>
+                        <h4><span class="env-icon" aria-hidden="true"><i data-lucide="book-open"></i></span> Design System Docs</h4>
                         <p class="env-name">badges</p>
-                        <a href="https://v1.lightningdesignsystem.com/components/badges/" class="env-link" target="_blank" rel="noopener noreferrer">View Documentation</a>
+                        <a href="https://your-design-system.example/components/badges/" class="env-link" target="_blank" rel="noopener noreferrer">View Documentation</a>
                     </div>
                     <div class="context-card">
                         <h4><span class="env-icon" aria-hidden="true"><i data-lucide="book"></i></span> Storybook</h4>
@@ -380,12 +373,12 @@
                     <div class="context-card">
                         <h4><span class="env-icon" aria-hidden="true"><i data-lucide="github"></i></span> GitHub</h4>
                         <p class="env-name">ui/components/badge</p>
-                        <a href="https://github.com/salesforce/design-system/tree/master/ui/components/badge" class="env-link" target="_blank" rel="noopener noreferrer">View Source Code</a>
+                        <a href="https://github.com/your-org/design-system/tree/master/ui/components/badge" class="env-link" target="_blank" rel="noopener noreferrer">View Source Code</a>
                     </div>
                     <div class="context-card">
-                        <h4><span class="env-icon" aria-hidden="true"><i data-lucide="zap"></i></span> Lightning</h4>
-                        <p class="env-name">lightning-badge</p>
-                        <a href="https://developer.salesforce.com/docs/platform/lightning-component-reference/guide/lightning-badge.html" class="env-link" target="_blank" rel="noopener noreferrer">View Component Library</a>
+                        <h4><span class="env-icon" aria-hidden="true"><i data-lucide="zap"></i></span> Framework Component</h4>
+                        <p class="env-name">ds-badge</p>
+                        <a href="https://your-design-system.example/components/badge" class="env-link" target="_blank" rel="noopener noreferrer">View Component Library</a>
                     </div>
                 </div>
             </div>
@@ -547,7 +540,7 @@
                                     <td class="prop">taxonomy.context.themes</td>
                                     <td class="type"><code>array&lt;string&gt;</code></td>
                                     <td class="req"><span>✓</span></td>
-                                    <td>Design themes. Badges: ["cosmos", "lightning-blue"]</td>
+                                    <td>Design themes. Badges: ["default", "legacy"]</td>
                                 </tr>
                                 <tr class="alt">
                                     <td class="prop">taxonomy.context.modes</td>
@@ -581,7 +574,7 @@
 
     <footer class="footer">
         <div class="container">
-            <p>UX Foundations | SLDS | Built with Frustration and 💙.</p>
+            <p>Component Taxonomy · Built with Frustration and 💙.</p>
             <div class="footer-nav">
                 <a href="../../index.html">← Back to Overview</a>
                 <a href="../component-explorer.html">View All Pilot Components</a>

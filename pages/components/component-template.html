@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{COMPONENT_NAME}} - SLDS Taxonomy</title>
+    <title>{{COMPONENT_NAME}} - Component Taxonomy</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -11,11 +11,11 @@
                 extend: {
                     colors: {
                         'brand': {
-                            50: '#f0f4ff',
-                            100: '#e1e9ff',
-                            500: '#667eea',
-                            600: '#5a67d8',
-                            700: '#4c51bf'
+                            50: '#faf3ea',
+                            100: '#f1e2d4',
+                            500: '#c4633a',
+                            600: '#8a4527',
+                            700: '#6d3620'
                         },
                         'success': {
                             500: '#38a169',
@@ -29,7 +29,7 @@
                         }
                     },
                     fontFamily: {
-                        'inter': ['Inter', 'sans-serif']
+                        'inter': ['Space Grotesk', 'sans-serif']
                     }
                 }
             }
@@ -37,14 +37,15 @@
     </script>
     <link rel="stylesheet" href="../../styles.css">
     <link rel="stylesheet" href="component-detail.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
     <nav class="top-navigation">
         <div class="container">
             <div class="nav-brand">
                 <a href="../../index.html" class="logo-link">
-                    <img src="../../images/sf-logo.png" alt="Salesforce Logo" class="salesforce-logo">
+                    <img src="../../images/logo.png" alt="Kyle Goodwin" class="site-logo">
+                    <span class="logo-wordmark">Component Taxonomy</span>
                 </a>
             </div>
             <ul class="nav-list">
@@ -69,7 +70,6 @@
                     <span class="nav-link nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Resources</span>
                     <ul class="nav-dropdown-menu">
                         <li><a href="../glossary.html">Glossary</a></li>
-                        <li><a href="../axis-index.html">Axis Index</a></li>
                         <li><a href="../faq.html">FAQs</a></li>
                     </ul>
                 </li>
@@ -79,13 +79,6 @@
 
     <header class="detail-header">
         <div class="container">
-            <nav class="breadcrumb">
-                <a href="../../index.html">SLDS Taxonomy</a> 
-                <span>/</span> 
-                <a href="../component-explorer.html">Pilot Components</a> 
-                <span>/</span> 
-                <span>{{COMPONENT_NAME}}</span>
-            </nav>
             <div class="component-hero">
                 <div class="component-title">
                     <h1>{{COMPONENT_NAME}}</h1>
@@ -252,9 +245,9 @@
 
                     <div class="context-card">
                         <div class="env-icon">📚</div>
-                        <h4>SLDS Docs</h4>
-                        <p class="env-name">{{SLDS_NAME}}</p>
-                        <a href="{{SLDS_URL}}" class="env-link" target="_blank">View Documentation →</a>
+                        <h4>Design System Docs</h4>
+                        <p class="env-name">{{DOCS_NAME}}</p>
+                        <a href="{{DOCS_URL}}" class="env-link" target="_blank">View Documentation →</a>
                     </div>
 
                     <div class="context-card">
@@ -273,9 +266,9 @@
 
                     <div class="context-card">
                         <div class="env-icon">⚡</div>
-                        <h4>Lightning</h4>
-                        <p class="env-name">{{LIGHTNING_NAME}}</p>
-                        <a href="{{LIGHTNING_URL}}" class="env-link" target="_blank">View Component Library →</a>
+                        <h4>Framework Component</h4>
+                        <p class="env-name">{{FRAMEWORK_NAME}}</p>
+                        <a href="{{FRAMEWORK_URL}}" class="env-link" target="_blank">View Component Library →</a>
                     </div>
                 </div>
             </div>
@@ -301,7 +294,7 @@
 
     <footer class="footer">
         <div class="container">
-            <p>UX Foundations | SLDS | Built with Frustration and 💙.</p>
+            <p>Component Taxonomy · Built with Frustration and 💙.</p>
             <div class="footer-nav">
                 <a href="../../index.html">← Back to Overview</a>
                 <a href="../component-explorer.html">View All Pilot Components</a>

@@ -9,7 +9,7 @@ const components = [
         category: "containers",
         categoryId: "containers",
         structure: "compound",
-        frameworks: ["Lightning Web Component (GA)", "HTML Blueprint (GA)", "Figma Library (GA)"],
+        frameworks: ["Web Component (GA)", "HTML Blueprint (GA)", "Figma Library (GA)"],
         agentic: true,
         related: ["Tabs", "Tree"],
         states: 10
@@ -23,7 +23,7 @@ const components = [
         category: "Images (visual)",
         categoryId: "images-visual",
         structure: "atomic",
-        frameworks: ["Lightning Web Component (GA)", "HTML Blueprint (GA)", "Figma Library (GA)"],
+        frameworks: ["Web Component (GA)", "HTML Blueprint (GA)", "Figma Library (GA)"],
         agentic: true,
         related: ["Avatar Group", "Icon"],
         states: 7
@@ -37,7 +37,7 @@ const components = [
         category: "Notifications",
         categoryId: "notifications",
         structure: "atomic",
-        frameworks: ["Lightning Web Component (GA)", "HTML Blueprint (GA)", "Figma Library (GA)"],
+        frameworks: ["Web Component (GA)", "HTML Blueprint (GA)", "Figma Library (GA)"],
         agentic: true,
         related: ["Pills", "Counter", "Label"],
         states: 1
@@ -51,7 +51,7 @@ const components = [
         category: "Actions & menus",
         categoryId: "actions-menu",
         structure: "atomic",
-        frameworks: ["Lightning Web Component (GA)", "HTML Blueprint (GA)", "Figma Library (GA)"],
+        frameworks: ["Web Component (GA)", "HTML Blueprint (GA)", "Figma Library (GA)"],
         agentic: true,
         related: ["Button Icons", "Button Groups", "Split Buttons"],
         states: 8
@@ -65,7 +65,7 @@ const components = [
         category: "input",
         categoryId: "input",
         structure: "compound",
-        frameworks: ["Lightning Web Component (GA)", "HTML Blueprint (GA)", "Figma Library (GA)"],
+        frameworks: ["Web Component (GA)", "HTML Blueprint (GA)", "Figma Library (GA)"],
         agentic: true,
         related: ["Textarea", "Combobox"],
         states: 13
@@ -79,7 +79,7 @@ const components = [
         category: "Input",
         categoryId: "input",
         structure: "atomic",
-        frameworks: ["Lightning Web Component (GA)", "HTML Blueprint (GA)", "Figma Library (GA)"],
+        frameworks: ["Web Component (GA)", "HTML Blueprint (GA)", "Figma Library (GA)"],
         agentic: true,
         related: ["Checkbox", "Checkbox Button Group", "Radio Group"],
         states: 8
@@ -93,7 +93,7 @@ const components = [
         category: "notifications",
         categoryId: "notifications",
         structure: "recipe",
-        frameworks: ["Lightning Web Component (GA)", "HTML Blueprint (GA)", "Figma Library (GA)"],
+        frameworks: ["Web Component (GA)", "HTML Blueprint (GA)", "Figma Library (GA)"],
         agentic: true,
         related: ["Alert", "Prompt", "Banner", "Modal"],
         states: 5

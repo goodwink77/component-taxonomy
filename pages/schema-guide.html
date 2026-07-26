@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Schema Guide - SLDS Taxonomy</title>
+    <title>Schema Guide - Component Taxonomy</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -11,11 +11,11 @@
                 extend: {
                     colors: {
                         'brand': {
-                            50: '#f0f4ff',
-                            100: '#e1e9ff',
-                            500: '#667eea',
-                            600: '#5a67d8',
-                            700: '#4c51bf'
+                            50: '#faf3ea',
+                            100: '#f1e2d4',
+                            500: '#c4633a',
+                            600: '#8a4527',
+                            700: '#6d3620'
                         },
                         'success': {
                             500: '#38a169',
@@ -29,18 +29,18 @@
                         }
                     },
                     fontFamily: {
-                        'inter': ['Inter', 'sans-serif']
+                        'inter': ['Space Grotesk', 'sans-serif']
                     }
                 }
             }
         }
     </script>
     <link rel="stylesheet" href="../styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         .code-block {
-            background: #1e293b;
-            color: #e2e8f0;
+            background: #111111;
+            color: #ede6da;
             padding: 1.5rem;
             border-radius: 0.5rem;
             overflow-x: auto;
@@ -82,18 +82,18 @@
         /* Exclude Interactive States Reference section from architecture card styling */
         #interactive-states-reference .field-card {
             background: white;
-            border: 1px solid #e2e8f0;
+            border: 1px solid #d9d0c2;
             border-radius: 0.5rem;
             box-shadow: none;
         }
         /* Persistence property card: info-style highlight */
         .field-card--persistence {
-            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
-            border-left: 4px solid #0ea5e9;
+            background: linear-gradient(135deg, #faf3ea 0%, #f1e2d4 100%);
+            border-left: 4px solid #b8863b;
         }
         .field-name {
             font-weight: 600;
-            color: #1e293b;
+            color: #111111;
             font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
             font-size: 1rem;
         }
@@ -102,8 +102,8 @@
         }
         .field-optional {
             display: inline-block;
-            background: #f1f5f9;
-            color: #475569;
+            background: #ede6da;
+            color: #666666;
             padding: 0.25rem 0.5rem;
             border-radius: 9999px;
             font-size: 0.75rem;
@@ -151,7 +151,7 @@
         .schema-column h3 {
             font-size: 1.125rem;
             font-weight: 600;
-            color: #1e293b;
+            color: #111111;
             margin-bottom: 1rem;
         }
         @media (max-width: 768px) {
@@ -160,7 +160,7 @@
             }
         }
         .btn-copy-schema {
-            background: #667eea;
+            background: #c4633a;
             color: white;
             border: none;
             padding: 0.75rem 1.5rem;
@@ -173,7 +173,7 @@
             width: 100%;
         }
         .btn-copy-schema:hover {
-            background: #5a67d8;
+            background: #8a4527;
             transform: translateY(-2px);
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
         }
@@ -187,7 +187,8 @@
         <div class="container">
             <div class="nav-brand">
                 <a href="../index.html" class="logo-link">
-                    <img src="../images/sf-logo.png" alt="Salesforce Logo" class="salesforce-logo">
+                    <img src="../images/logo.png" alt="Kyle Goodwin" class="site-logo">
+                    <span class="logo-wordmark">Component Taxonomy</span>
                 </a>
             </div>
             <ul class="nav-list">
@@ -212,7 +213,6 @@
                     <span class="nav-link nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Resources</span>
                     <ul class="nav-dropdown-menu">
                         <li><a href="glossary.html">Glossary</a></li>
-                        <li><a href="axis-index.html">Axis Index</a></li>
                         <li><a href="faq.html">FAQs</a></li>
                     </ul>
                 </li>
@@ -222,11 +222,6 @@
 
     <header class="hero">
         <div class="container">
-            <nav class="breadcrumb">
-                <a href="../index.html">Component Taxonomy Architecture</a>
-                <span>/</span>
-                <span>Schema Guide</span>
-            </nav>
             <h1>Schema Structure Guide</h1>
             <p class="hero-subtitle">Understanding Component Metadata Organization</p>
             <p class="hero-description">
@@ -282,7 +277,7 @@
       "modes": ["light", "dark"],
       "implementations": {
         "blueprints": { "ga": true },
-        "lbc": { "ga": true, "int": false },
+        "webComponent": { "ga": true, "int": false },
         "figma": { "ga": true },
         "platformApi": { "supported": false }
       }
@@ -325,11 +320,11 @@
       }
     },
     "context": {
-      "themes": ["cosmos", "lightning-blue"],
+      "themes": ["default", "legacy"],
       "modes": ["light", "dark"],
       "implementations": {
         "blueprints": { "ga": true },
-        "lbc": { "ga": true, "int": true },
+        "webComponent": { "ga": true, "int": true },
         "figma": { "ga": true },
         "platformApi": { "supported": false }
       }
@@ -518,9 +513,9 @@
                             themes
                             <span class="base-badge badge-required field-required">Required</span>
                         </div>
-                        <p class="mt-2 text-gray-600">Design themes in which the component exists (e.g., Lightning Blue, Cosmos).</p>
+                        <p class="mt-2 text-gray-600">Design themes in which the component exists (e.g., Legacy, Default).</p>
                         <p class="mt-2"><strong>Type:</strong> <code>array</code> of strings</p>
-                        <p class="mt-2"><strong>Example:</strong> <code>["cosmos", "lightning-blue"]</code></p>
+                        <p class="mt-2"><strong>Example:</strong> <code>["default", "legacy"]</code></p>
                     </div>
 
                     <div class="field-card">
@@ -543,15 +538,15 @@
                             implementations
                             <span class="base-badge badge-required field-required">Required</span>
                         </div>
-                        <p class="mt-2 text-gray-600">Concrete realizations: Blueprints (always GA), Lightning Base Components (GA/INT), Figma Library (GA), Platform API.</p>
+                        <p class="mt-2 text-gray-600">Concrete realizations: Blueprints (always GA), native framework components (GA/INT), Figma Library (GA), Platform API.</p>
                         <p class="mt-2"><strong>Type:</strong> <code>object</code></p>
                         <p class="mt-2"><strong>Required properties:</strong></p>
                         <ul class="mt-1 ml-4 text-gray-600">
                             <li><code>blueprints</code> — object with <code>ga</code> (boolean, always <code>true</code>; blueprints are always GA)</li>
-                            <li><code>lbc</code> — object with <code>ga</code>, <code>int</code> (boolean)</li>
+                            <li><code>webComponent</code> — object with <code>ga</code>, <code>int</code> (boolean)</li>
                             <li><code>platformApi</code> — object with <code>supported</code> (boolean), optional <code>notes</code> (string)</li>
                         </ul>
-                        <p class="mt-2"><strong>Example:</strong> <code>{"blueprints": {"ga": true}, "lbc": {"ga": true, "int": true}, "platformApi": {"supported": false}}</code></p>
+                        <p class="mt-2"><strong>Example:</strong> <code>{"blueprints": {"ga": true}, "webComponent": {"ga": true, "int": true}, "platformApi": {"supported": false}}</code></p>
                     </div>
                 </div>
             </div>
@@ -704,11 +699,11 @@
       }
     },
     "context": {
-      "themes": ["cosmos", "lightning-blue"],
+      "themes": ["default", "legacy"],
       "modes": ["light", "dark"],
       "implementations": {
         "blueprints": { "ga": true },
-        "lbc": { "ga": true, "int": true },
+        "webComponent": { "ga": true, "int": true },
         "figma": { "ga": true },
         "platformApi": { "supported": false }
       }
@@ -759,7 +754,7 @@ node scripts/validate-components.js
 
     <footer class="footer">
         <div class="container">
-            <p>UX Foundations | SLDS | Built with Frustration and 💙.</p>
+            <p>Component Taxonomy · Built with Frustration and 💙.</p>
             <div class="footer-nav">
                 <a href="../index.html">← Back to Overview</a>
                 <a href="architecture.html">View Architecture</a>
@@ -824,7 +819,7 @@ node scripts/validate-components.js
             
             setTimeout(() => {
                 button.textContent = originalText;
-                button.style.background = originalBackground || '#667eea';
+                button.style.background = originalBackground || '#c4633a';
             }, 2000);
         }
     </script>

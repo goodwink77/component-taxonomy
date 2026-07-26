@@ -1,6 +1,6 @@
 {
   "core": {
-    "about": "Core states are foundational interactive behaviors that every interactive component must support, regardless of complexity, context, or use case. They aren't optional and establish the baseline for usability, accessibility, and consistency across the Salesforce ecosystem.",
+    "about": "Core states are foundational interactive behaviors that every interactive component must support, regardless of complexity, context, or use case. They aren't optional and establish the baseline for usability, accessibility, and consistency across the design system.",
     "enabled": {
       "description": "The default interactive state: ready for user input or action.",
       "appliesTo": "All interactive UI elements.",

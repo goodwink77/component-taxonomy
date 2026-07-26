@@ -21,7 +21,7 @@
         "icon": {
           "supported": true,
           "positions": ["leading", "trailing", "only"]
-        },
+        }
       },
       "states": {
         "core": ["enabled", "hover", "focus", "focusVisible", "pressed", "active", "disabled"],
@@ -30,11 +30,11 @@
       }
     },
     "context": {
-      "themes": ["cosmos", "lightning-blue"],
+      "themes": ["default", "legacy"],
       "modes": ["light", "dark"],
       "implementations": {
         "blueprints": { "ga": true },
-        "lbc": { "ga": true },
+        "webComponent": { "ga": true },
         "figma": { "ga": true },
         "platformApi": { "supported": false }
       }

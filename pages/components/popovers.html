@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Popovers - SLDS Taxonomy</title>
+    <title>Popovers - Component Taxonomy</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -12,11 +12,11 @@
                 extend: {
                     colors: {
                         'brand': {
-                            50: '#f0f4ff',
-                            100: '#e1e9ff',
-                            500: '#667eea',
-                            600: '#5a67d8',
-                            700: '#4c51bf'
+                            50: '#faf3ea',
+                            100: '#f1e2d4',
+                            500: '#c4633a',
+                            600: '#8a4527',
+                            700: '#6d3620'
                         },
                         'success': {
                             500: '#38a169',
@@ -30,7 +30,7 @@
                         }
                     },
                     fontFamily: {
-                        'inter': ['Inter', 'sans-serif']
+                        'inter': ['Space Grotesk', 'sans-serif']
                     }
                 }
             }
@@ -39,7 +39,7 @@
     <link rel="stylesheet" href="../../styles.css">
     <link rel="stylesheet" href="component-detail.css">
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap"
         rel="stylesheet">
 </head>
 
@@ -48,7 +48,8 @@
         <div class="container">
             <div class="nav-brand">
                 <a href="../../index.html" class="logo-link">
-                    <img src="../../images/sf-logo.png" alt="Salesforce Logo" class="salesforce-logo">
+                    <img src="../../images/logo.png" alt="Kyle Goodwin" class="site-logo">
+                    <span class="logo-wordmark">Component Taxonomy</span>
                 </a>
             </div>
             <ul class="nav-list">
@@ -73,7 +74,6 @@
                     <span class="nav-link nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Resources</span>
                     <ul class="nav-dropdown-menu">
                         <li><a href="../glossary.html">Glossary</a></li>
-                        <li><a href="../axis-index.html">Axis Index</a></li>
                         <li><a href="../faq.html">FAQs</a></li>
                     </ul>
                 </li>
@@ -83,13 +83,6 @@
 
     <header class="detail-header">
         <div class="container">
-            <nav class="breadcrumb">
-                <a href="../../index.html">SLDS Taxonomy</a>
-                <span>/</span>
-                <a href="../component-explorer.html">Pilot Components</a>
-                <span>/</span>
-                <span id="breadcrumb-current">Popovers</span>
-            </nav>
             <div class="component-hero">
                 <div class="component-title">
                     <h1 id="hero-title">Popovers</h1>
@@ -178,14 +171,14 @@
                     
                     <!-- Container-Level Elements -->
                     <div style="background: white; border-radius: 12px; padding: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
-                        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 2px solid #667eea;">
-                            <span style="background: linear-gradient(135deg, #667eea 0%, #5a67d8 100%); color: white; padding: 0.25rem 0.75rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600;">CONTAINER-LEVEL</span>
+                        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 2px solid #c4633a;">
+                            <span style="background: linear-gradient(135deg, #c4633a 0%, #8a4527 100%); color: white; padding: 0.25rem 0.75rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600;">CONTAINER-LEVEL</span>
                             <span style="font-size: 0.8125rem; color: #64748b;">Shared, non-standalone elements</span>
                         </div>
                         
                         <div style="display: flex; flex-direction: column; gap: 0.75rem;">
                             <!-- Header -->
-                            <div style="padding: 0.875rem; background: linear-gradient(135deg, #f0f4ff 0%, #e8eeff 100%); border-radius: 8px;">
+                            <div style="padding: 0.875rem; background: linear-gradient(135deg, #faf3ea 0%, #e8eeff 100%); border-radius: 8px;">
                                 <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
                                     <span style="font-weight: 600; color: #1e293b;">Header</span>
                                     <span style="font-size: 0.625rem; background: #dbeafe; color: #1d4ed8; padding: 0.125rem 0.5rem; border-radius: 4px;">SHARED</span>
@@ -207,7 +200,7 @@
                             </div>
                             
                             <!-- Footer -->
-                            <div style="padding: 0.875rem; background: linear-gradient(135deg, #f0f4ff 0%, #e8eeff 100%); border-radius: 8px;">
+                            <div style="padding: 0.875rem; background: linear-gradient(135deg, #faf3ea 0%, #e8eeff 100%); border-radius: 8px;">
                                 <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
                                     <span style="font-weight: 600; color: #1e293b;">Footer</span>
                                     <span style="font-size: 0.625rem; background: #dbeafe; color: #1d4ed8; padding: 0.125rem 0.5rem; border-radius: 4px;">SHARED</span>
@@ -495,9 +488,9 @@
                         <a href="https://www.figma.com/community/file/1399892502513202095" class="env-link" target="_blank" rel="noopener noreferrer">View in Figma</a>
                     </div>
                     <div class="context-card">
-                        <h4><span class="env-icon" aria-hidden="true"><i data-lucide="book-open"></i></span> SLDS Docs</h4>
+                        <h4><span class="env-icon" aria-hidden="true"><i data-lucide="book-open"></i></span> Design System Docs</h4>
                         <p class="env-name">popovers</p>
-                        <a href="https://www.lightningdesignsystem.com/components/popovers/" class="env-link" target="_blank" rel="noopener noreferrer">View Documentation</a>
+                        <a href="https://your-design-system.example/components/popovers/" class="env-link" target="_blank" rel="noopener noreferrer">View Documentation</a>
                     </div>
                     <div class="context-card">
                         <h4><span class="env-icon" aria-hidden="true"><i data-lucide="book"></i></span> Storybook</h4>
@@ -507,12 +500,12 @@
                     <div class="context-card">
                         <h4><span class="env-icon" aria-hidden="true"><i data-lucide="github"></i></span> GitHub</h4>
                         <p class="env-name">ui/components/popovers</p>
-                        <a href="https://github.com/salesforce/design-system/tree/master/ui/components/popovers" class="env-link" target="_blank" rel="noopener noreferrer">View Source Code</a>
+                        <a href="https://github.com/your-org/design-system/tree/master/ui/components/popovers" class="env-link" target="_blank" rel="noopener noreferrer">View Source Code</a>
                     </div>
                     <div class="context-card">
-                        <h4><span class="env-icon" aria-hidden="true"><i data-lucide="zap"></i></span> Lightning</h4>
-                        <p class="env-name">lightning-popover</p>
-                        <a href="https://developer.salesforce.com/docs/component-library/bundle/lightning-helptext" class="env-link" target="_blank" rel="noopener noreferrer">View Component Library</a>
+                        <h4><span class="env-icon" aria-hidden="true"><i data-lucide="zap"></i></span> Framework Component</h4>
+                        <p class="env-name">ds-popover</p>
+                        <a href="https://your-design-system.example/components/popover" class="env-link" target="_blank" rel="noopener noreferrer">View Component Library</a>
                     </div>
                 </div>
             </div>
@@ -674,7 +667,7 @@
                                     <td class="prop">taxonomy.context.themes</td>
                                     <td class="type"><code>array&lt;string&gt;</code></td>
                                     <td class="req"><span>✓</span></td>
-                                    <td>Design themes. Popovers: ["cosmos", "lightning-blue"]</td>
+                                    <td>Design themes. Popovers: ["default", "legacy"]</td>
                                 </tr>
                                 <tr class="alt">
                                     <td class="prop">taxonomy.context.modes</td>
@@ -707,7 +700,7 @@
 
     <footer class="footer">
         <div class="container">
-            <p>UX Foundations | SLDS | Built with Frustration and 💙.</p>
+            <p>Component Taxonomy · Built with Frustration and 💙.</p>
             <div class="footer-nav">
                 <a href="../../index.html">← Back to Overview</a>
                 <a href="../component-explorer.html">View All Pilot Components</a>

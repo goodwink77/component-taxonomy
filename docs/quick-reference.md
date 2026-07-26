@@ -1,4 +1,4 @@
-# SLDS Taxonomy Quick Reference
+# Component Taxonomy Quick Reference
 
 ## 🚀 Developer Quick Start
 
@@ -12,8 +12,8 @@ The taxonomy is organized into three variant groupings:
   "taxonomy": {
     "scaleAndContext": {
       "domain": "core|product",
-      "framework": [{ "name": "Lightning Web Component", "access": "GA" }],
-      "theme": ["cosmos", "lightning-blue"],
+      "framework": [{ "name": "Web Component", "access": "GA" }],
+      "theme": ["default", "legacy"],
       "agentic": ["true", "false"],
       "mode": ["light", "dark"]
     },
@@ -47,8 +47,8 @@ The component taxonomy is composed of independent, descriptive levels. Each leve
 | Property | Options | Description |
 |----------|---------|-------------|
 | **Domain** | `core`, `product` | How widely a component is used |
-| **Framework** | `HTML Blueprint`, `Lightning Web Component`, `Figma Library` | Development framework |
-| **Theme** | `cosmos`, `lightning-blue` | Visual theme |
+| **Framework** | `HTML Blueprint`, `Web Component`, `Figma Library` | Development framework |
+| **Theme** | `default`, `legacy` | Visual theme |
 | **Agentic** | `true`, `false` | AI automation rules |
 | **Mode** | `light`, `dark` | UI color mode |
 
@@ -57,7 +57,7 @@ The component taxonomy is composed of independent, descriptive levels. Each leve
 | Property | Options | Description |
 |----------|---------|-------------|
 | **Form Factor** | `desktop`, `mobile`, `tablet`, `watch` | Device context |
-| **Category** | LWC categories (see below) | Major UI function |
+| **Category** | Framework categories (see below) | Major UI function |
 | **Component** | Component name | Named entity with reusable role |
 | **Type** | `primary`, `secondary`, `tertiary`, etc. | Context-driven categorization |
 
@@ -72,11 +72,11 @@ The component taxonomy is composed of independent, descriptive levels. Each leve
 
 ---
 
-## 🎯 LWC Category Reference
+## 🎯 Framework Category Reference
 
-Categories align with [Lightning Web Component functional categories](https://developer.salesforce.com/docs/platform/lightning-component-reference/guide/components.html):
+Categories align with common design system functional categories, seen across frameworks like React, Web Components, and Vue:
 
-| Category | Description | Pilot Component(s) | LWC Examples |
+| Category | Description | Pilot Component(s) | Framework Examples |
 |----------|-------------|-------------------|--------------|
 | **Actions & Menus** | Trigger actions when clicked | Buttons | Button, Button Group, Button Menu |
 | **Containers** | Group related content | Accordions, Popovers | Accordion, Card, Modal, Tab Set |
@@ -212,4 +212,4 @@ docs/                # Documentation
 - **Follow the 3-axis architecture**: Core (Structural Classification) → Design (Component Configuration) → Context (Where It Exists)
 - **Test AI consumption** with simple queries
 - **Validate against schema** before committing changes
-- **Align with LWC categories** from the Lightning Component Library
+- **Align with framework categories** from your design system's component library

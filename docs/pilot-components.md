@@ -1,8 +1,8 @@
-# SLDS Taxonomy Pilot - 5 Components
+# Component Taxonomy Pilot - 5 Components
 
 ## Selected Components for Pilot
 
-Based on the strategic goals of the taxonomy project, these five components were selected to represent a range of categories and use cases. They will serve as the foundation for a user study evaluating how the Component Taxonomy Architecture informs component documentation on the SLDS 2 site.
+Based on the strategic goals of the taxonomy project, these five components were selected to represent a range of categories and use cases. They will serve as the foundation for a user study evaluating how the Component Taxonomy Architecture informs component documentation on a design system's site.
 
 ### 1. **Accordions** 🔄 _[Ready for Review]_
 - **Domain**: Core
@@ -36,18 +36,18 @@ Based on the strategic goals of the taxonomy project, these five components were
 
 ---
 
-## LWC Category Alignment
+## Framework Category Alignment
 
-The five pilot components align with the following Lightning Web Component categories:
+The five pilot components align with common design system functional categories:
 
-| Category | Pilot Component(s) | LWC Reference |
+| Category | Pilot Component(s) | Framework Reference |
 |----------|-------------------|---------------|
 | **Actions & Menus** | Buttons | Button, Button Group, Button Menu |
 | **Containers** | Accordions, Popovers | Accordion, Card, Modal |
 | **Input** | Text Inputs | Input, Text Area, Combobox |
 | **Notifications** | Toast | Toast, Alert, Prompt |
 
-> **Reference**: [Lightning Component Library](https://developer.salesforce.com/docs/platform/lightning-component-reference/guide/components.html)
+> **Reference**: Component Library documentation for your design system
 
 ---
 
@@ -57,8 +57,8 @@ Each pilot component uses the three-level variant grouping system:
 
 ### 🌐 Scale and Context Variants
 - **Domain**: Core / Product
-- **Framework**: HTML Blueprint / LWC / Figma
-- **Theme**: Cosmos / Lightning Blue
+- **Framework**: HTML Blueprint / Web Component / Figma
+- **Theme**: Default / Legacy
 - **Agentic**: True / False
 - **Mode**: Light / Dark
 

@@ -237,7 +237,7 @@
             },
             "implementations": {
               "type": "object",
-              "required": ["blueprints", "lbc", "platformApi"],
+              "required": ["blueprints", "webComponent", "platformApi"],
               "additionalProperties": false,
               "properties": {
                 "blueprints": {
@@ -253,7 +253,7 @@
                     }
                   }
                 },
-                "lbc": {
+                "webComponent": {
                   "type": "object",
                   "required": ["ga", "int"],
                   "additionalProperties": false,

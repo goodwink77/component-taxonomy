@@ -1,6 +1,6 @@
 # Component States Matrix
 
-> **Reference**: Based on `interactive_states.json` - the authoritative schema for all interactive states across SLDS components.
+> **Reference**: Based on `interactive_states.json` - the authoritative schema for all interactive states across design system components.
 
 ## 🎯 State Categories Overview
 

@@ -43,7 +43,7 @@ COMPLEXITY_MAPPING = {
 AI_CAPABILITIES = {
     "Button": {
         "🤖": ("Intelligent Recommendations", "AI can suggest button types based on context: primary for main actions, secondary for alternatives, tertiary for subtle interactions."),
-        "🔄": ("Design-to-Code Translation", "Seamless translation between Figma \"Primary Button\" and Lightning \"lightning-button variant='brand'\" implementation."),
+        "🔄": ("Design-to-Code Translation", "Seamless translation between Figma \"Primary Button\" and a framework's \"ds-button variant='brand'\" implementation."),
         "📊": ("Usage Analytics", "Track button usage patterns, identify optimal placements, and measure conversion rates across different styles."),
         "⚡": ("Automated Testing", "Validate button implementations against accessibility standards, focus states, and interactive behavior requirements.")
     },
@@ -207,10 +207,10 @@ def generate_component_page(component_data, template_content, interactive_states
     
     # Environment mapping (using existing data structure)
     figma_url = "https://www.figma.com/community/file/1399892502513202095"
-    slds_url = f"https://www.lightningdesignsystem.com/components/{component_name.lower().replace(' ', '')}/"
+    docs_url = f"https://your-design-system.example/components/{component_name.lower().replace(' ', '')}/"
     storybook_url = f"https://storybook.internal/?path=/story/{component_name.lower().replace(' ', '-')}"
-    github_url = f"https://github.com/salesforce/design-system/tree/master/ui/components/{component_name.lower().replace(' ', '')}"
-    lightning_url = f"https://developer.salesforce.com/docs/component-library/bundle/lightning-{component_name.lower().replace(' ', '-')}"
+    github_url = f"https://github.com/your-org/design-system/tree/master/ui/components/{component_name.lower().replace(' ', '')}"
+    framework_url = f"https://your-design-system.example/components/{component_name.lower().replace(' ', '-')}"
     
     # Get about descriptions from interactive states
     core_about = interactive_states_data.get("core", {}).get("about", "Foundational interactive behaviors required for usability and accessibility")
@@ -245,14 +245,14 @@ def generate_component_page(component_data, template_content, interactive_states
         "{{CONTENT_LIST}}": content_html,
         "{{FIGMA_NAME}}": f"{component_name} Component",
         "{{FIGMA_URL}}": figma_url,
-        "{{SLDS_NAME}}": component_name.lower().replace(" ", ""),
-        "{{SLDS_URL}}": slds_url,
+        "{{DOCS_NAME}}": component_name.lower().replace(" ", ""),
+        "{{DOCS_URL}}": docs_url,
         "{{STORYBOOK_NAME}}": component_name,
         "{{STORYBOOK_URL}}": storybook_url,
         "{{GITHUB_NAME}}": f"ui/components/{component_name.lower().replace(' ', '')}",
         "{{GITHUB_URL}}": github_url,
-        "{{LIGHTNING_NAME}}": f"lightning-{component_name.lower().replace(' ', '-')}",
-        "{{LIGHTNING_URL}}": lightning_url,
+        "{{FRAMEWORK_NAME}}": f"ds-{component_name.lower().replace(' ', '-')}",
+        "{{FRAMEWORK_URL}}": framework_url,
         "{{JSON_SCHEMA}}": json_content,
         "{{COMPONENT_FILE}}": component_file,
         "{{AI_CAPABILITIES}}": ai_capabilities_html

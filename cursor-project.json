@@ -1,13 +1,11 @@
 {
-  "name": "SLDS Taxonomy",
-  "description": "A comprehensive, AI-ready design system taxonomy for Salesforce Lightning Design System (SLDS). This project defines a unified component taxonomy with structured metadata, validation systems, and interactive web documentation to enable AI-driven automation and design-to-code workflows.",
+  "name": "Component Taxonomy",
+  "description": "A comprehensive, AI-ready design system taxonomy applicable to any design system. This project defines a unified component taxonomy with structured metadata, validation systems, and interactive web documentation to enable AI-driven automation and design-to-code workflows.",
   "version": "1.0.0",
   "type": "design-system",
   "tags": [
     "design-system",
     "taxonomy",
-    "slds",
-    "salesforce",
     "ai-ready",
     "component-library",
     "metadata",

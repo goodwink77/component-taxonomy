@@ -2,7 +2,7 @@
   "component": {
     "id": "toggle-switch",
     "name": "Toggle Switch",
-    "description": "A binary control that lets users choose between two values (on/off). Unlike a checkbox, a toggle is self-contained and is designed for a single form field; when switched, the change typically saves immediately. Implements the SLDS Checkbox Toggle blueprint; in LWC available as lightning-input type=\"toggle\".",
+    "description": "A binary control that lets users choose between two values (on/off). Unlike a checkbox, a toggle is self-contained and is designed for a single form field; when switched, the change typically saves immediately. Implements a standard Checkbox Toggle blueprint pattern; commonly available as a native toggle input component.",
     "version": "1.0",
     "related": ["Checkbox", "Checkbox Button Group", "Radio Group"]
   },
@@ -28,11 +28,11 @@
       }
     },
     "context": {
-      "themes": ["cosmos", "lightning-blue"],
+      "themes": ["default", "legacy"],
       "modes": ["light", "dark"],
       "implementations": {
         "blueprints": { "ga": true },
-        "lbc": { "ga": true },
+        "webComponent": { "ga": true },
         "platformApi": { "supported": false },
         "figma": { "ga": true }
       }

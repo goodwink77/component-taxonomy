@@ -4,7 +4,7 @@
 
 ### Current Mapping Status - Pilot Components
 
-| Component | Figma | SLDS Docs | Storybook | GitHub | Lightning | Status |
+| Component | Figma | Design System Docs | Storybook | GitHub | Framework Component | Status |
 |-----------|-------|-----------|-----------|--------|-----------|--------|
 | **Accordions** | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | Pending |
 | **Buttons** | ✅ | ✅ | ✅ | ✅ | ✅ | Complete |
@@ -27,8 +27,8 @@
 
 **URL Pattern**: `https://figma.com/design/{component-name}-component`
 
-### 📚 SLDS Documentation
-| Component | SLDS Path | Documentation | Examples |
+### 📚 Design System Documentation
+| Component | Docs Path | Documentation | Examples |
 |-----------|-----------|---------------|----------|
 | Accordions | `/components/accordion/` | Complete | 4+ variants |
 | Buttons | `/components/buttons/` | Complete | 15+ variants |
@@ -36,7 +36,7 @@
 | Text Inputs | `/components/input/` | Complete | 8+ types |
 | Toast | `/components/toast/` | Complete | 5+ variants |
 
-**URL Pattern**: `https://www.lightningdesignsystem.com/components/{component-path}/`
+**URL Pattern**: `https://your-design-system.example/components/{component-path}/`
 
 ### 🛠️ Storybook Development
 | Component | Story Path | Controls | Actions |
@@ -58,20 +58,20 @@
 | Text Inputs | `/ui/components/forms` | input.html, _index.scss | input.spec.js |
 | Toast | `/ui/components/toast` | toast.html, _index.scss | toast.spec.js |
 
-**URL Pattern**: `https://github.com/salesforce/design-system/tree/master/{component-path}`
+**URL Pattern**: `https://github.com/your-org/design-system/tree/master/{component-path}`
 
-### ⚡ Lightning Base Components
-| Component | Lightning Component | Attributes | Events |
+### ⚡ Native Framework Components
+| Component | Framework Component | Attributes | Events |
 |-----------|-------------------|------------|--------|
-| Accordions | `lightning-accordion` | allow-multiple-sections-open, active-section-name | onsectiontoggle |
-| Buttons | `lightning-button` | variant, size, label | onclick |
-| Popovers | `lightning-helptext` | content, icon-name | — |
-| Text Inputs | `lightning-input` | type, value, label | onchange, onblur |
-| Toast | `lightning-toast` (Platform Event) | title, message, variant | — |
+| Accordions | `ds-accordion` | allow-multiple-sections-open, active-section-name | onsectiontoggle |
+| Buttons | `ds-button` | variant, size, label | onclick |
+| Popovers | `ds-popover` | content, icon-name | — |
+| Text Inputs | `ds-input` | type, value, label | onchange, onblur |
+| Toast | `ds-toast` (Platform Event) | title, message, variant | — |
 
-**URL Pattern**: `https://developer.salesforce.com/docs/component-library/bundle/{component-name}`
+**URL Pattern**: `https://your-design-system.example/components/{component-name}`
 
-> **Reference**: [Lightning Component Library](https://developer.salesforce.com/docs/platform/lightning-component-reference/guide/components.html)
+> **Reference**: Component Library documentation for your design system
 
 ---
 
@@ -81,10 +81,10 @@
 ```
 For each pilot component:
 1. Search Figma library
-2. Check SLDS documentation
+2. Check design system documentation
 3. Find Storybook story
 4. Locate GitHub source
-5. Identify Lightning component
+5. Identify the framework component
 ```
 
 ### 2. Validation Phase
@@ -111,10 +111,10 @@ Update:
 | Context | Design | Development | Documentation | Testing | Production |
 |-------------|--------|-------------|---------------|---------|------------|
 | **Figma** | ✅ Primary | ❌ | ✅ Specs | ❌ | ❌ |
-| **SLDS Docs** | ✅ Examples | ✅ Guidelines | ✅ Primary | ❌ | ❌ |
+| **Design System Docs** | ✅ Examples | ✅ Guidelines | ✅ Primary | ❌ | ❌ |
 | **Storybook** | ✅ Visual | ✅ Interactive | ✅ Props | ✅ Testing | ❌ |
 | **GitHub** | ❌ | ✅ Source | ✅ Code docs | ✅ CI/CD | ✅ Deployment |
-| **Lightning** | ❌ | ✅ Framework | ✅ API docs | ✅ Runtime | ✅ Production |
+| **Framework Component** | ❌ | ✅ Framework | ✅ API docs | ✅ Runtime | ✅ Production |
 
 ---
 
@@ -124,13 +124,13 @@ Update:
 | Context | Pattern | Example |
 |-------------|---------|---------|
 | **Figma** | `{Component} Component` | `Button Component` |
-| **SLDS** | `{component-name}` | `button` |
+| **Design System Docs** | `{component-name}` | `button` |
 | **Storybook** | `{Component}` | `Button` |
 | **GitHub** | `{component-name}s` | `buttons` |
-| **Lightning** | `lightning-{component}` | `lightning-button` |
+| **Framework Component** | `ds-{component}` | `ds-button` |
 
 ### Variant Mapping
-| Taxonomy | Figma | SLDS | Lightning |
+| Taxonomy | Figma | Design System Docs | Framework Component |
 |----------|-------|------|-----------|
 | `primary` | `Primary` | `brand` | `brand` |
 | `secondary` | `Secondary` | `neutral` | `neutral` |
@@ -149,10 +149,10 @@ find . -name "*button*" -type f
 
 ### Manual Verification
 - [ ] Figma library search
-- [ ] SLDS site navigation
+- [ ] Design system site navigation
 - [ ] Storybook component list
 - [ ] GitHub repository structure
-- [ ] Lightning component library
+- [ ] Framework component library
 
 ---
 

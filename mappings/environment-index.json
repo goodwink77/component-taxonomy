@@ -2,7 +2,7 @@
   "index": {
     "version": "1.0.0",
     "lastUpdated": "2024-01-01",
-    "description": "Cross-context mapping for SLDS component taxonomy"
+    "description": "Cross-context mapping for the component taxonomy"
   },
   "environments": {
     "figma": {
@@ -11,10 +11,10 @@
       "baseUrl": "https://figma.com/",
       "components": {}
     },
-    "slds": {
-      "name": "Salesforce Lightning Design System",
+    "docs": {
+      "name": "Design System Documentation",
       "type": "documentation",
-      "baseUrl": "https://www.lightningdesignsystem.com/",
+      "baseUrl": "https://your-design-system.example/",
       "components": {}
     },
     "storybook": {
@@ -26,30 +26,30 @@
     "github": {
       "name": "GitHub Repository",
       "type": "code",
-      "baseUrl": "https://github.com/salesforce/",
+      "baseUrl": "https://github.com/your-org/",
       "components": {}
     },
-    "lightning": {
-      "name": "Lightning Base Components",
+    "framework": {
+      "name": "Framework Components",
       "type": "framework",
-      "baseUrl": "https://developer.salesforce.com/docs/component-library/",
+      "baseUrl": "https://your-design-system.example/components/",
       "components": {}
     }
   },
   "components": {
     "button": {
       "figma": "https://figma.com/design/button-component",
-      "slds": "https://www.lightningdesignsystem.com/components/buttons/",
+      "docs": "https://your-design-system.example/components/buttons/",
       "storybook": "https://storybook.internal/?path=/story/button",
-      "github": "https://github.com/salesforce/design-system/tree/master/ui/components/buttons",
-      "lightning": "https://developer.salesforce.com/docs/component-library/bundle/lightning-button"
+      "github": "https://github.com/your-org/design-system/tree/master/ui/components/buttons",
+      "framework": "https://your-design-system.example/components/button"
     },
     "input-field": {
       "figma": "https://figma.com/design/input-field-component",
-      "slds": "https://www.lightningdesignsystem.com/components/input/",
+      "docs": "https://your-design-system.example/components/input/",
       "storybook": "https://storybook.internal/?path=/story/input",
-      "github": "https://github.com/salesforce/design-system/tree/master/ui/components/forms",
-      "lightning": "https://developer.salesforce.com/docs/component-library/bundle/lightning-input"
+      "github": "https://github.com/your-org/design-system/tree/master/ui/components/forms",
+      "framework": "https://your-design-system.example/components/input"
     }
   }
 }

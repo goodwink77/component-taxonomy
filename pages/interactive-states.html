@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Interactive States - SLDS Taxonomy</title>
+    <title>Interactive States - Component Taxonomy</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -12,7 +12,7 @@
                     colors: {
                         'brand': {
                             50: 'var(--slds-c-brand-blue-tint)',
-                            100: 'rgba(2, 42, 192, 0.12)',
+                            100: 'rgba(196, 99, 58, 0.12)',
                             500: 'var(--slds-c-brand-primary)',
                             600: 'var(--slds-c-brand-primary-hover)',
                             700: 'var(--slds-c-brand-primary-active)'
@@ -29,7 +29,7 @@
         }
     </script>
     <link rel="stylesheet" href="../styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         .state-card {
             background: var(--slds-card-gradient);
@@ -53,7 +53,7 @@
         .state-name-text {
             font-size: 1.25rem;
             font-weight: 600;
-            color: #1e293b;
+            color: #111111;
             font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
         }
         .state-badge-icon,
@@ -65,11 +65,11 @@
         .state-name {
             font-size: 1.25rem;
             font-weight: 600;
-            color: #1e293b;
+            color: #111111;
             margin-bottom: 0.5rem;
             font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
         }
-        /* Component examples: SLDS 2 Cosmos theme (only these examples) */
+        /* Component examples: reference design system theme (only these examples) */
         .visual-example {
             background: var(--slds-c-background-primary);
             border: 1px solid var(--slds-c-border-secondary);
@@ -747,7 +747,8 @@
         <div class="container">
             <div class="nav-brand">
                 <a href="../index.html" class="logo-link">
-                    <img src="../images/sf-logo.png" alt="Salesforce Logo" class="salesforce-logo">
+                    <img src="../images/logo.png" alt="Kyle Goodwin" class="site-logo">
+                    <span class="logo-wordmark">Component Taxonomy</span>
                 </a>
             </div>
             <ul class="nav-list">
@@ -772,7 +773,6 @@
                     <span class="nav-link nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Resources</span>
                     <ul class="nav-dropdown-menu">
                         <li><a href="glossary.html">Glossary</a></li>
-                        <li><a href="axis-index.html">Axis Index</a></li>
                         <li><a href="faq.html">FAQs</a></li>
                     </ul>
                 </li>
@@ -782,15 +782,10 @@
 
     <header class="hero">
         <div class="container">
-            <nav class="breadcrumb">
-                <a href="../index.html">Component Taxonomy Architecture</a>
-                <span>/</span>
-                <span>Interactive States</span>
-            </nav>
             <h1>Interactive States Guide</h1>
             <p class="hero-subtitle">Comprehensive Reference for Component State Metadata</p>
             <p class="hero-description">
-                Explore all interactive states available in the SLDS taxonomy system. Each state includes descriptions, use cases, visual examples, and component applications.
+                Explore all interactive states available in the component taxonomy system. Each state includes descriptions, use cases, visual examples, and component applications.
             </p>
         </div>
     </header>
@@ -829,7 +824,7 @@
             <div class="container">
                 <h2>Statefulness</h2>
                 <p class="section-intro">
-                    Stateful is a broad category in which a component holds and reflects its own state—whether that's selection, visibility, validity, or something else. That state influences the component's appearance, behavior, or both. In the SLDS context, this means the component visually and semantically reflects its current condition, whether selected, open, invalid, loading, or otherwise.
+                    Stateful is a broad category in which a component holds and reflects its own state—whether that's selection, visibility, validity, or something else. That state influences the component's appearance, behavior, or both. In this context, this means the component visually and semantically reflects its current condition, whether selected, open, invalid, loading, or otherwise.
                 </p>
 
                 <div class="benefit-grid" style="margin-top: 2rem;">
@@ -845,15 +840,15 @@
                 </div>
 
                 <div style="margin-top: 3rem;">
-                    <h3 style="font-size: 1.5rem; font-weight: 600; color: #1e293b; margin-bottom: 1.5rem;">Stateless vs. Stateful</h3>
+                    <h3 style="font-size: 1.5rem; font-weight: 600; color: #111111; margin-bottom: 1.5rem;">Stateless vs. Stateful</h3>
                     <div class="benefit-grid" style="grid-template-columns: repeat(2, 1fr); gap: 1.5rem;">
                         <div class="benefit-card">
-                            <h4 style="font-size: 1.125rem; font-weight: 600; color: #1e293b; margin-bottom: 0.75rem;">Stateless</h4>
+                            <h4 style="font-size: 1.125rem; font-weight: 600; color: #111111; margin-bottom: 0.75rem;">Stateless</h4>
                             <p style="color: #64748b; margin-bottom: 0.75rem;">Only responds to input but doesn't remember anything</p>
                             <p style="font-size: 0.875rem; color: #94a3b8; font-style: italic;">Example: a plain button</p>
                         </div>
                         <div class="benefit-card">
-                            <h4 style="font-size: 1.125rem; font-weight: 600; color: #1e293b; margin-bottom: 0.75rem;">Stateful</h4>
+                            <h4 style="font-size: 1.125rem; font-weight: 600; color: #111111; margin-bottom: 0.75rem;">Stateful</h4>
                             <p style="color: #64748b; margin-bottom: 0.75rem;">Remembers and reflects its current value or condition</p>
                             <p style="font-size: 0.875rem; color: #94a3b8; font-style: italic;">Example: a toggle button that stays pressed</p>
                         </div>
@@ -867,38 +862,38 @@
                 </div>
 
                 <div style="margin-top: 3rem;">
-                    <h3 style="font-size: 1.5rem; font-weight: 600; color: #1e293b; margin-bottom: 1.5rem;">Examples of Toggled and Stateful</h3>
+                    <h3 style="font-size: 1.5rem; font-weight: 600; color: #111111; margin-bottom: 1.5rem;">Examples of Toggled and Stateful</h3>
                     <div style="overflow-x: auto; margin-top: 1.5rem;">
                         <table style="width: 100%; border-collapse: collapse; background: white; border-radius: 0.5rem; overflow: hidden; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);">
                             <thead>
                                 <tr style="background: #f8fafc; border-bottom: 2px solid #e2e8f0;">
-                                    <th style="padding: 1rem; text-align: left; font-weight: 600; color: #1e293b; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em;">Component</th>
-                                    <th style="padding: 1rem; text-align: center; font-weight: 600; color: #1e293b; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em;">Toggled?</th>
-                                    <th style="padding: 1rem; text-align: center; font-weight: 600; color: #1e293b; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em;">Stateful?</th>
-                                    <th style="padding: 1rem; text-align: left; font-weight: 600; color: #1e293b; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em;">State</th>
+                                    <th style="padding: 1rem; text-align: left; font-weight: 600; color: #111111; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em;">Component</th>
+                                    <th style="padding: 1rem; text-align: center; font-weight: 600; color: #111111; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em;">Toggled?</th>
+                                    <th style="padding: 1rem; text-align: center; font-weight: 600; color: #111111; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em;">Stateful?</th>
+                                    <th style="padding: 1rem; text-align: left; font-weight: 600; color: #111111; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em;">State</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr style="border-bottom: 1px solid #e2e8f0;">
-                                    <td style="padding: 1rem; color: #1e293b; font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace; font-size: 0.875rem;">lightning-button-stateful</td>
+                                    <td style="padding: 1rem; color: #111111; font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace; font-size: 0.875rem;">&lt;ToggleButton /&gt;</td>
                                     <td style="padding: 1rem; text-align: center; color: #10b981; font-weight: 600;">✅</td>
                                     <td style="padding: 1rem; text-align: center; color: #10b981; font-weight: 600;">✅</td>
                                     <td style="padding: 1rem; color: #64748b; font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace; font-size: 0.875rem;">pressed=true/false</td>
                                 </tr>
                                 <tr style="border-bottom: 1px solid #e2e8f0; background: #f8fafc;">
-                                    <td style="padding: 1rem; color: #1e293b; font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace; font-size: 0.875rem;">lightning-accordion-section</td>
+                                    <td style="padding: 1rem; color: #111111; font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace; font-size: 0.875rem;">&lt;Accordion.Section /&gt;</td>
                                     <td style="padding: 1rem; text-align: center; color: #10b981; font-weight: 600;">✅</td>
                                     <td style="padding: 1rem; text-align: center; color: #10b981; font-weight: 600;">✅</td>
                                     <td style="padding: 1rem; color: #64748b; font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace; font-size: 0.875rem;">expanded=true/false</td>
                                 </tr>
                                 <tr style="border-bottom: 1px solid #e2e8f0;">
-                                    <td style="padding: 1rem; color: #1e293b; font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace; font-size: 0.875rem;">lightning-combobox</td>
+                                    <td style="padding: 1rem; color: #111111; font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace; font-size: 0.875rem;">&lt;Combobox /&gt;</td>
                                     <td style="padding: 1rem; text-align: center; color: #e53e3e; font-weight: 600;">❌</td>
                                     <td style="padding: 1rem; text-align: center; color: #10b981; font-weight: 600;">✅</td>
                                     <td style="padding: 1rem; color: #64748b; font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace; font-size: 0.875rem;">selectedItem, isOpen</td>
                                 </tr>
                                 <tr style="background: #f8fafc;">
-                                    <td style="padding: 1rem; color: #1e293b; font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace; font-size: 0.875rem;">lightning-input</td>
+                                    <td style="padding: 1rem; color: #111111; font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace; font-size: 0.875rem;">&lt;Input /&gt;</td>
                                     <td style="padding: 1rem; text-align: center; color: #e53e3e; font-weight: 600;">❌</td>
                                     <td style="padding: 1rem; text-align: center; color: #10b981; font-weight: 600;">✅</td>
                                     <td style="padding: 1rem; color: #64748b; font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace; font-size: 0.875rem;">value, valid/invalid</td>
@@ -915,7 +910,7 @@
             <div class="container">
                 <h2>Core States</h2>
                 <p class="section-intro">
-                    Core states are foundational interactive behaviors that every interactive component must support, regardless of complexity, context, or use case. They're required and establish the baseline for usability, accessibility, and consistency across the Salesforce ecosystem.
+                    Core states are foundational interactive behaviors that every interactive component must support, regardless of complexity, context, or use case. They're required and establish the baseline for usability, accessibility, and consistency across the design system.
                 </p>
 
                 <div id="core-states-container">
@@ -950,7 +945,7 @@
                 </p>
 
                 <div class="usage-notes-card" style="margin-top: 2.5rem;">
-                    <h3 style="font-size: 1.25rem; font-weight: 600; color: #1e293b; margin-bottom: 1rem;">Usage Notes</h3>
+                    <h3 style="font-size: 1.25rem; font-weight: 600; color: #111111; margin-bottom: 1rem;">Usage Notes</h3>
                     <ul style="text-align: left; margin-top: 0.5rem; padding-left: 1.5rem; list-style: none; color: #64748b;">
                         <li style="margin-bottom: 0.75rem;">These system-driven states don't reflect direct interaction states, but rather the status or lifecycle of the component.</li>
                         <li style="margin-bottom: 0.75rem;">System-driven states often depend on smaller interactive elements, such as a dismiss button.</li>
@@ -1007,7 +1002,7 @@
 
     <footer class="footer">
         <div class="container">
-            <p>UX Foundations | SLDS | Built with Frustration and 💙.</p>
+            <p>Component Taxonomy · Built with Frustration and 💙.</p>
             <div class="footer-nav">
                 <a href="../index.html">← Back to Overview</a>
                 <a href="schema-guide.html">View Schema Guide</a>
@@ -1019,7 +1014,7 @@
         // Interactive states data - synced with interactive_states.json
         const interactiveStates = {
             "core": {
-                "about": "Core states are foundational interactive behaviors that every interactive component must support, regardless of complexity, context, or use case. They aren't optional and establish the baseline for usability, accessibility, and consistency across the Salesforce ecosystem.",
+                "about": "Core states are foundational interactive behaviors that every interactive component must support, regardless of complexity, context, or use case. They aren't optional and establish the baseline for usability, accessibility, and consistency across the design system.",
                 "enabled": {
                     "description": "The default interactive state: ready for user input or action.",
                     "appliesTo": "All interactive UI elements.",
@@ -1279,7 +1274,7 @@
                 'info': '<div class="example-alert-banner"><svg class="example-alert-banner-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg><span class="example-alert-banner-message">The system is running as normal</span></div>',
                 'errorFailure': '<div class="example-file-upload"><div class="example-file-upload-header"><svg class="example-file-upload-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z" clip-rule="evenodd"></path></svg><div><div class="example-file-upload-name">document.pdf</div><div class="example-file-upload-size">2.4 MB</div></div></div><div class="example-file-upload-progress"><div class="example-file-upload-progress-bar"></div></div><div class="example-file-upload-error"><svg class="example-file-upload-error-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path></svg><span>Disconnected from server</span></div></div>',
                 'success': '<div class="example-toast success-toast" id="persistentSuccessToast" style="background: #2e844a; position: relative;"><svg class="example-toast-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg><span class="example-toast-message">Successfully saved!</span><button class="toast-close-btn" onclick="dismissPersistentSuccessToast()" aria-label="Close" style="background: transparent; border: none; color: white; cursor: pointer; padding: 0; margin-left: 0.5rem; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; border-radius: 0.25rem; transition: background 0.2s;"><svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg></button></div>',
-                'warning': '<div class="example-toast warning-toast" id="persistentWarningToast" style="background: #fe9339; position: relative;"><svg class="example-toast-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg><span class="example-toast-message">Warning: Please review your changes</span><button class="toast-close-btn" onclick="dismissPersistentWarningToast()" aria-label="Close" style="background: transparent; border: none; color: #1e293b; cursor: pointer; padding: 0; margin-left: 0.5rem; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; border-radius: 0.25rem; transition: background 0.2s;"><svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg></button></div>',
+                'warning': '<div class="example-toast warning-toast" id="persistentWarningToast" style="background: #fe9339; position: relative;"><svg class="example-toast-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg><span class="example-toast-message">Warning: Please review your changes</span><button class="toast-close-btn" onclick="dismissPersistentWarningToast()" aria-label="Close" style="background: transparent; border: none; color: #111111; cursor: pointer; padding: 0; margin-left: 0.5rem; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; border-radius: 0.25rem; transition: background 0.2s;"><svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg></button></div>',
                 'empty': '<div class="state-empty">No data available</div>',
                 'required': '<div class="example-required-field"><label class="example-required-label"><span class="example-required-asterisk">*</span>Email Address</label><input type="text" class="example-input" placeholder="Enter your email" required><div class="example-required-help"><svg class="example-required-help-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path></svg><span>This field is required.</span></div></div>'
             };

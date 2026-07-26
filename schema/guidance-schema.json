@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "SLDS Component Guidance Schema",
+  "title": "Component Guidance Schema",
   "description": "Schema for component guidance and ontology rules",
   "type": "object",
   "required": ["componentRef", "rules"],

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 """
-SLDS Taxonomy Component Validator
+Component Taxonomy Validator
 Validates all component JSON files against the schema requirements
 """
 
@@ -61,7 +61,7 @@ def validate_enum_values(component_data, component_file):
     # Define allowed values
     allowed_values = {
         "scope": ["core", "product"],
-        "theme": ["cosmos", "lightning"],
+        "theme": ["default", "legacy"],
         "agentic": [True, False],
         "domain": [
             "actions", 
@@ -140,7 +140,7 @@ def validate_component(component_data, component_file):
 
 def main():
     """Main validation function"""
-    print("🔍 SLDS Taxonomy Component Validation\n")
+    print("🔍 Component Taxonomy Validation\n")
     
     component_files = get_component_files()
     

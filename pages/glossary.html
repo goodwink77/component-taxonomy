@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Glossary - SLDS Taxonomy</title>
+    <title>Glossary - Component Taxonomy</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -11,11 +11,11 @@
                 extend: {
                     colors: {
                         'brand': {
-                            50: '#f0f4ff',
-                            100: '#e1e9ff',
-                            500: '#667eea',
-                            600: '#5a67d8',
-                            700: '#4c51bf'
+                            50: '#faf3ea',
+                            100: '#f1e2d4',
+                            500: '#c4633a',
+                            600: '#8a4527',
+                            700: '#6d3620'
                         },
                         'success': {
                             500: '#38a169',
@@ -29,14 +29,14 @@
                         }
                     },
                     fontFamily: {
-                        'inter': ['Inter', 'sans-serif']
+                        'inter': ['Space Grotesk', 'sans-serif']
                     }
                 }
             }
         }
     </script>
     <link rel="stylesheet" href="../styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         /* Terms are static — no hover/interactive styling */
         .glossary-term {
@@ -141,7 +141,8 @@
         <div class="container">
             <div class="nav-brand">
                 <a href="../index.html" class="logo-link">
-                    <img src="../images/sf-logo.png" alt="Salesforce Logo" class="salesforce-logo">
+                    <img src="../images/logo.png" alt="Kyle Goodwin" class="site-logo">
+                    <span class="logo-wordmark">Component Taxonomy</span>
                 </a>
             </div>
             <ul class="nav-list">
@@ -166,7 +167,6 @@
                     <span class="nav-link nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Resources</span>
                     <ul class="nav-dropdown-menu">
                         <li><a href="glossary.html" class="active">Glossary</a></li>
-                        <li><a href="axis-index.html">Axis Index</a></li>
                         <li><a href="faq.html">FAQs</a></li>
                     </ul>
                 </li>
@@ -176,11 +176,6 @@
 
     <header class="hero">
         <div class="container">
-            <nav class="breadcrumb">
-                <a href="../index.html">Component Taxonomy Architecture</a>
-                <span>/</span>
-                <span>Glossary</span>
-            </nav>
             <h1>Glossary</h1>
             <p class="hero-subtitle">Terminology for the 3-Axis Component Taxonomy</p>
             <p class="hero-description">
@@ -348,7 +343,7 @@
 
     <footer class="footer">
         <div class="container">
-            <p>UX Foundations | SLDS | Built with Frustration and 💙.</p>
+            <p>Component Taxonomy · Built with Frustration and 💙.</p>
             <div class="footer-nav">
                 <a href="../index.html">← Back to Overview</a>
                 <a href="component-explorer.html">View All Pilot Components</a>

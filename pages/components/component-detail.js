@@ -17,7 +17,7 @@ const componentJSONData = {
         "taxonomy": {
             "core": { "universal": "standard", "functionalGroup": "containers", "structure": "compound" },
             "design": { "variants": ["single-expand", "multi-expand"], "styles": ["standard"], "sizes": ["medium"], "content": { "label": { "required": true }, "icon": { "supported": true, "positions": ["leading"] }, "overflowMenu": { "supported": true, "optional": true }, "nested": { "supported": true, "optional": true } }, "states": { "core": ["enabled", "hover", "focus", "focusVisible", "focusWithin", "disabled"], "functional": ["expandedCollapsed"], "systemDriven": ["loading", "hidden"] } },
-            "context": { "themes": ["cosmos", "lightning-blue"], "modes": ["light", "dark"], "implementations": { "blueprints": { "ga": true }, "lbc": { "ga": true, "int": false }, "figma": { "ga": true }, "platformApi": { "supported": false } } }
+            "context": { "themes": ["default", "legacy"], "modes": ["light", "dark"], "implementations": { "blueprints": { "ga": true }, "webComponent": { "ga": true, "int": false }, "figma": { "ga": true }, "platformApi": { "supported": false } } }
         }
     },
     "avatar": {
@@ -25,7 +25,7 @@ const componentJSONData = {
         "taxonomy": {
             "core": { "universal": "standard", "functionalGroup": "images (visual)", "structure": "atomic" },
             "design": { "variants": ["single", "group"], "styles": ["square", "round"], "sizes": ["x-small", "small", "medium", "large"], "content": { "imageAvatar": { "supported": true }, "initialsAvatar": { "supported": true }, "iconAvatar": { "supported": true } }, "states": { "core": ["enabled", "hover", "focus", "focusVisible", "pressed", "active", "disabled"], "functional": [], "systemDriven": [] } },
-            "context": { "themes": ["cosmos", "lightning-blue"], "modes": ["light", "dark"], "implementations": { "blueprints": { "ga": true }, "lbc": { "ga": true }, "figma": { "ga": true }, "platformApi": { "supported": false } } }
+            "context": { "themes": ["default", "legacy"], "modes": ["light", "dark"], "implementations": { "blueprints": { "ga": true }, "webComponent": { "ga": true }, "figma": { "ga": true }, "platformApi": { "supported": false } } }
         }
     },
     "buttons": {
@@ -33,7 +33,7 @@ const componentJSONData = {
         "taxonomy": {
             "core": { "universal": "standard", "functionalGroup": "actions & menus", "structure": "atomic" },
             "design": { "variants": ["primary (filled)", "secondary (outlined)", "tertiary (plain)"], "styles": ["brand", "neutral", "destructive", "success", "inverse"], "sizes": ["x-small", "small", "medium", "large"], "content": { "label": { "required": false }, "icon": { "supported": true, "positions": ["leading", "trailing", "only"] } }, "states": { "core": ["enabled", "hover", "focus", "focusVisible", "pressed", "active", "disabled"], "functional": [], "systemDriven": ["loading"] } },
-            "context": { "themes": ["cosmos", "lightning-blue"], "modes": ["light", "dark"], "implementations": { "blueprints": { "ga": true }, "lbc": { "ga": true }, "figma": { "ga": true }, "platformApi": { "supported": false } } }
+            "context": { "themes": ["default", "legacy"], "modes": ["light", "dark"], "implementations": { "blueprints": { "ga": true }, "webComponent": { "ga": true }, "figma": { "ga": true }, "platformApi": { "supported": false } } }
         }
     },
     "text-inputs": {
@@ -53,7 +53,7 @@ const componentJSONData = {
                 },
                 "states": { "core": ["enabled", "hover", "focus", "focusVisible", "disabled"], "functional": ["readOnly", "viewOnly", "unsavedDirty"], "systemDriven": ["loading", "required", "errorFailure"] }
             },
-            "context": { "themes": ["cosmos", "lightning-blue"], "modes": ["light", "dark"], "implementations": { "blueprints": { "ga": true }, "lbc": { "ga": true }, "figma": { "ga": true }, "platformApi": { "supported": false } } }
+            "context": { "themes": ["default", "legacy"], "modes": ["light", "dark"], "implementations": { "blueprints": { "ga": true }, "webComponent": { "ga": true }, "figma": { "ga": true }, "platformApi": { "supported": false } } }
         }
     },
     "toast": {
@@ -61,7 +61,7 @@ const componentJSONData = {
         "taxonomy": {
             "core": { "universal": "standard", "functionalGroup": "notifications", "structure": "compound" },
             "design": { "variants": ["standard", "small column"], "styles": ["error", "success", "info", "warning"], "sizes": ["medium", "large"], "content": { "icon": { "supported": true, "positions": ["leading"], "optional": false }, "extensions": { "title": { "required": true }, "detailText": { "optional": true }, "leadingIconRequiredOnSizes": ["large"], "leadingIconOptionalOnSizes": ["medium"] } }, "states": { "core": [], "functional": [], "systemDriven": ["visible", "hidden", "autoDismiss", "persistent", "triggered", "info", "success", "errorFailure", "warning"] } },
-            "context": { "themes": ["cosmos", "lightning-blue"], "modes": ["light", "dark"], "implementations": { "blueprints": { "ga": true }, "figma": { "ga": true }, "platformApi": { "supported": true } } }
+            "context": { "themes": ["default", "legacy"], "modes": ["light", "dark"], "implementations": { "blueprints": { "ga": true }, "figma": { "ga": true }, "platformApi": { "supported": true } } }
         }
     },
     "popovers": {
@@ -69,7 +69,7 @@ const componentJSONData = {
         "taxonomy": {
             "core": { "universal": "standard", "functionalGroup": "containers", "structure": "recipe" },
             "design": { "variants": ["standard", "prompt"], "styles": ["neutral", "brand", "error", "warning", "dark", "feature"], "sizes": ["small", "medium", "large"], "content": { "header": { "optional": true }, "icon": { "supported": true, "positions": ["leading"], "optional": true }, "body": { "required": true }, "footer": { "optional": true }, "footerButtons": { "optional": true }, "nubbin": { "required": true, "variants": ["standard"] }, "closeButton": { "required": true }, "badge": { "optional": true }, "gripper": { "optional": true } }, "states": { "core": [], "functional": [], "systemDriven": ["visible", "hidden", "triggered", "persistent"] } },
-            "context": { "themes": ["cosmos", "lightning-blue"], "modes": ["light", "dark"], "implementations": { "blueprints": { "ga": true }, "lbc": { "ga": false, "int": false }, "figma": { "ga": true }, "platformApi": { "supported": false } } }
+            "context": { "themes": ["default", "legacy"], "modes": ["light", "dark"], "implementations": { "blueprints": { "ga": true }, "webComponent": { "ga": false, "int": false }, "figma": { "ga": true }, "platformApi": { "supported": false } } }
         }
     },
     "badges": {
@@ -77,15 +77,15 @@ const componentJSONData = {
         "taxonomy": {
             "core": { "universal": "standard", "functionalGroup": "notifications", "structure": "atomic" },
             "design": { "variants": ["text-only", "numeric"], "styles": ["default", "dark/inverse", "light", "success", "warning", "error"], "sizes": ["standard"], "content": { "label": { "required": true }, "icon": { "supported": true, "positions": ["leading", "trailing"], "optional": true } }, "states": { "core": [], "functional": ["viewOnly"], "systemDriven": [] } },
-            "context": { "themes": ["cosmos", "lightning-blue"], "modes": ["light", "dark"], "implementations": { "blueprints": { "ga": true }, "lbc": { "ga": true }, "platformApi": { "supported": false }, "figma": { "ga": true } } }
+            "context": { "themes": ["default", "legacy"], "modes": ["light", "dark"], "implementations": { "blueprints": { "ga": true }, "webComponent": { "ga": true }, "platformApi": { "supported": false }, "figma": { "ga": true } } }
         }
     },
     "toggle-switch": {
-        "component": { "id": "toggle-switch", "name": "Toggle Switch", "description": "A binary control that lets users choose between two values (on/off). Unlike a checkbox, a toggle is self-contained and is designed for a single form field; when switched, the change typically saves immediately. Implements the SLDS Checkbox Toggle blueprint; in LWC available as lightning-input type=\"toggle\".", "version": "1.0", "related": ["Checkbox", "Checkbox Button Group", "Radio Group"] },
+        "component": { "id": "toggle-switch", "name": "Toggle Switch", "description": "A binary control that lets users choose between two values (on/off). Unlike a checkbox, a toggle is self-contained and is designed for a single form field; when switched, the change typically saves immediately. Implements a standard Checkbox Toggle blueprint pattern; commonly available as a native toggle input component.", "version": "1.0", "related": ["Checkbox", "Checkbox Button Group", "Radio Group"] },
         "taxonomy": {
             "core": { "universal": "standard", "functionalGroup": "input", "structure": "atomic" },
             "design": { "variants": ["standard", "label-hidden"], "styles": ["standard"], "sizes": ["medium"], "content": { "label": { "required": true }, "messageToggleActive": { "optional": true, "defaultLabel": "Enabled" }, "messageToggleInactive": { "optional": true, "defaultLabel": "Disabled" } }, "states": { "core": ["enabled", "hover", "focus", "focusVisible", "pressed", "disabled"], "functional": ["checked", "unchecked"], "systemDriven": [] } },
-            "context": { "themes": ["cosmos", "lightning-blue"], "modes": ["light", "dark"], "implementations": { "blueprints": { "ga": true }, "lbc": { "ga": true }, "platformApi": { "supported": false }, "figma": { "ga": true } } }
+            "context": { "themes": ["default", "legacy"], "modes": ["light", "dark"], "implementations": { "blueprints": { "ga": true }, "webComponent": { "ga": true }, "platformApi": { "supported": false }, "figma": { "ga": true } } }
         }
     }
 };
@@ -94,8 +94,8 @@ function getImplementationsList(impl) {
     if (!impl) return [];
     const parts = [];
     if (impl.blueprints && impl.blueprints.ga === true) parts.push('Blueprints (GA)');
-    if (impl.lbc && impl.lbc.ga === true) parts.push('LBC (GA)');
-    if (impl.lbc && impl.lbc.int === true) parts.push('LBC (INT)');
+    if (impl.webComponent && impl.webComponent.ga === true) parts.push('Web Component (GA)');
+    if (impl.webComponent && impl.webComponent.int === true) parts.push('Web Component (INT)');
     if (impl.figma && impl.figma.ga === true) parts.push('Figma Library (GA)');
     if (impl.platformApi && impl.platformApi.supported === true) parts.push('Platform API');
     return parts;
@@ -204,7 +204,7 @@ function populateTaxonomyGrid(data) {
         else setHtml('taxonomy-content', '<ul class="taxonomy-value-list">' + contentParts.map(x => '<li>' + x + '</li>').join('') + '</ul>');
     }
     if (t.context) {
-        const themeLabel = (th) => th === 'lightning-blue' ? 'Lightning Blue' : toTitleCase(th);
+        const themeLabel = (th) => th === 'legacy' ? 'Legacy' : toTitleCase(th);
         function formatListOrSingleThemes(arr) {
             if (!Array.isArray(arr) || !arr.length) return '—';
             const items = arr.map(themeLabel);
@@ -317,7 +317,7 @@ function showCopyFeedback() {
     
     setTimeout(() => {
         copyBtn.textContent = originalText;
-        copyBtn.style.background = '#667eea';
+        copyBtn.style.background = '#c4633a';
     }, 2000);
 }
 
@@ -386,7 +386,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Embedded interactive states data to avoid CORS issues with file:// protocol
     const interactiveStatesData = {
         "core": {
-            "about": "Core states are foundational interactive behaviors that every interactive component must support, regardless of complexity, context, or use case. They aren't optional and establish the baseline for usability, accessibility, and consistency across the Salesforce ecosystem.",
+            "about": "Core states are foundational interactive behaviors that every interactive component must support, regardless of complexity, context, or use case. They aren't optional and establish the baseline for usability, accessibility, and consistency across the design system.",
             "enabled": {
                 "description": "The default interactive state: ready for user input or action.",
                 "appliesTo": "All interactive UI elements.",
@@ -559,7 +559,7 @@ document.addEventListener('DOMContentLoaded', function() {
     
     if (generateCodeBtn && codeBlockSection) {
         // Generate preview function
-        function generateLWCCode() {
+        function generatePreview() {
             const componentType = getComponentType();
             
             // Get selected values
@@ -586,7 +586,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 const previewContainer = document.getElementById('component-preview');
                 if (!previewContainer) return;
                 const styleColors = {
-                    'default': { bg: '#e5e5e5', text: '#181818' },
+                    'default': { bg: '#e0d8cc', text: '#181818' },
                     'dark-inverse': { bg: '#181818', text: '#ffffff' },
                     'light': { bg: '#f3f3f3', text: '#444444' },
                     'success': { bg: '#0d9488', text: '#ffffff' },
@@ -631,19 +631,19 @@ document.addEventListener('DOMContentLoaded', function() {
                 track.setAttribute('aria-checked', 'false');
                 track.setAttribute('tabindex', '0');
                 track.setAttribute('aria-label', 'Toggle switch');
-                track.style.cssText = 'width:' + trackWidth + 'px;height:' + trackHeight + 'px;border-radius:999px;background:#c9c9c9;position:relative;cursor:pointer;transition:background 0.2s;flex-shrink:0;';
+                track.style.cssText = 'width:' + trackWidth + 'px;height:' + trackHeight + 'px;border-radius:999px;background:#c7bdae;position:relative;cursor:pointer;transition:background 0.2s;flex-shrink:0;';
                 const thumb = document.createElement('div');
                 thumb.style.cssText = 'width:' + thumbSize + 'px;height:' + thumbSize + 'px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,0.2);position:absolute;top:2px;left:2px;transition:left 0.2s;pointer-events:none;';
                 track.appendChild(thumb);
                 const msg = document.createElement('div');
-                msg.style.cssText = 'font-size:0.75rem;color:#706e6b;margin-top:0.25rem;text-align:right;width:100%;box-sizing:border-box;';
+                msg.style.cssText = 'font-size:0.75rem;color:#666666;margin-top:0.25rem;text-align:right;width:100%;box-sizing:border-box;';
                 msg.textContent = inactiveLabel;
                 const switchColumn = document.createElement('div');
                 switchColumn.style.cssText = 'display:flex;flex-direction:column;align-items:flex-end;width:' + trackWidth + 'px;';
                 switchColumn.appendChild(track);
                 if (activeLabel || inactiveLabel) switchColumn.appendChild(msg);
                 function updateState() {
-                    track.style.background = isChecked ? '#0176d3' : '#c9c9c9';
+                    track.style.background = isChecked ? '#c4633a' : '#c7bdae';
                     thumb.style.left = isChecked ? (trackWidth - thumbSize - 2) + 'px' : '2px';
                     track.setAttribute('aria-checked', isChecked ? 'true' : 'false');
                     if (activeLabel || inactiveLabel) msg.textContent = isChecked ? activeLabel : inactiveLabel;
@@ -719,8 +719,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 } else {
                     // Style colors (only apply if not agentic)
                     const styleColors = {
-                        'brand': { bg: '#0176d3', text: '#ffffff', border: '#0176d3' },
-                        'neutral': { bg: '#706e6b', text: '#ffffff', border: '#706e6b' },
+                        'brand': { bg: '#c4633a', text: '#ffffff', border: '#c4633a' },
+                        'neutral': { bg: '#666666', text: '#ffffff', border: '#666666' },
                         'destructive': { bg: '#ba0517', text: '#ffffff', border: '#ba0517' },
                         'success': { bg: '#2e844a', text: '#ffffff', border: '#2e844a' },
                         'inverse': { bg: '#ffffff', text: '#181818', border: '#ffffff' }
@@ -757,7 +757,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 
                 // Special handling for inverse style: change preview container background
                 if (style === 'inverse' && !isAgentic) {
-                    previewContainer.style.backgroundColor = '#03234D';
+                    previewContainer.style.backgroundColor = '#111111';
                     previewContainer.style.padding = '1rem';
                     previewContainer.style.borderRadius = '8px';
                 } else {
@@ -797,9 +797,9 @@ document.addEventListener('DOMContentLoaded', function() {
                 var styleEl = document.createElement('style');
                 styleEl.textContent = [
                     '.preview-avatar { transition: box-shadow 0.15s ease, transform 0.15s ease, filter 0.15s ease; cursor: pointer; border: none; padding: 0; font: inherit; overflow: hidden; }',
-                    '.preview-avatar:hover { box-shadow: 0 0 0 2px #0176d3; transform: scale(1.05); }',
+                    '.preview-avatar:hover { box-shadow: 0 0 0 2px #c4633a; transform: scale(1.05); }',
                     '.preview-avatar:focus { outline: none; }',
-                    '.preview-avatar:focus-visible { box-shadow: 0 0 0 2px #0176d3, 0 0 0 4px rgba(1, 118, 211, 0.3); }',
+                    '.preview-avatar:focus-visible { box-shadow: 0 0 0 2px #c4633a, 0 0 0 4px rgba(196, 99, 58, 0.3); }',
                     '.preview-avatar:active { transform: scale(0.98); filter: brightness(0.95); }',
                     '.preview-avatar.avatar-disabled { opacity: 0.5; cursor: not-allowed; pointer-events: none; }',
                     '.preview-avatar .preview-avatar-img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }',
@@ -814,7 +814,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 previewContainer.style.gap = '0.5rem';
                 previewContainer.style.alignItems = 'center';
 
-                var baseStyle = 'width:' + sizePx + 'px;height:' + sizePx + 'px;border-radius:' + borderRadius + ';background:#0176d3;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:' + (sizePx * 0.4) + 'px;font-weight:600;box-sizing:border-box;';
+                var baseStyle = 'width:' + sizePx + 'px;height:' + sizePx + 'px;border-radius:' + borderRadius + ';background:#c4633a;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:' + (sizePx * 0.4) + 'px;font-weight:600;box-sizing:border-box;';
 
                 function fillAvatarContent(el, type, index) {
                     if (type === 'imageAvatar') {
@@ -868,8 +868,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 const styleConfig = {
                     'error': { bg: '#ba0517', icon: '✕', textColor: 'white', title: 'Error' },
                     'success': { bg: '#2e844a', icon: '✓', textColor: 'white', title: 'Success' },
-                    'info': { bg: '#0176d3', icon: 'i', textColor: 'white', title: 'Information' },
-                    'warning': { bg: '#f9d71c', icon: '!', textColor: '#1e293b', title: 'Warning' }
+                    'info': { bg: '#c4633a', icon: 'i', textColor: 'white', title: 'Information' },
+                    'warning': { bg: '#f9d71c', icon: '!', textColor: '#111111', title: 'Warning' }
                 };
                 const config = styleConfig[style] || styleConfig['info'];
                 
@@ -885,7 +885,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     gap: 0.75rem;
                     padding: 1rem 1.25rem;
                     border-radius: 6px;
-                    background: ${isAgentic ? 'linear-gradient(135deg, #7c3aed 0%, #9333ea 100%)' : config.bg};
+                    background: ${isAgentic ? 'linear-gradient(135deg, #8a4527 0%, #111111 100%)' : config.bg};
                     color: ${isAgentic ? 'white' : config.textColor};
                     min-width: 420px;
                     width: ${toastWidth};
@@ -973,7 +973,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 indicator.style.cssText = `
                     margin-top: 1rem;
                     font-size: 0.75rem;
-                    color: #64748b;
+                    color: #666666;
                     display: flex;
                     align-items: center;
                     gap: 0.5rem;
@@ -993,13 +993,13 @@ document.addEventListener('DOMContentLoaded', function() {
                 // Agentic badge
                 if (isAgentic) {
                     const agenticBadge = document.createElement('span');
-                    agenticBadge.style.cssText = 'background: #9333ea; color: white; padding: 0.125rem 0.5rem; border-radius: 4px; font-size: 0.625rem; font-weight: 600; margin-left: auto;';
+                    agenticBadge.style.cssText = 'background: #111111; color: white; padding: 0.125rem 0.5rem; border-radius: 4px; font-size: 0.625rem; font-weight: 600; margin-left: auto;';
                     agenticBadge.textContent = 'AGENTIC';
                     indicator.appendChild(agenticBadge);
                 }
                 
                 previewContainer.innerHTML = '';
-                previewContainer.style.cssText = 'display: flex; flex-direction: column; align-items: center; padding: 2rem; background: #f8fafc; border-radius: 8px;';
+                previewContainer.style.cssText = 'display: flex; flex-direction: column; align-items: center; padding: 2rem; background: #ede6da; border-radius: 8px;';
                 previewContainer.appendChild(toast);
                 previewContainer.appendChild(indicator);
                 
@@ -1049,7 +1049,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 
                 const avatar = document.createElement('div');
                 const sizeValue = size === 'xsm' ? '32px' : size === 'sm' ? '40px' : size === 'med' ? '48px' : size === 'lrg' ? '64px' : '80px';
-                avatar.style.cssText = `width: ${sizeValue}; height: ${sizeValue}; border-radius: ${style === 'square' ? '4px' : style === 'rounded' ? '8px' : '50%'}; background: #0176d3; color: white; display: flex; align-items: center; justify-content: center; font-weight: 600;`;
+                avatar.style.cssText = `width: ${sizeValue}; height: ${sizeValue}; border-radius: ${style === 'square' ? '4px' : style === 'rounded' ? '8px' : '50%'}; background: #c4633a; color: white; display: flex; align-items: center; justify-content: center; font-weight: 600;`;
                 avatar.textContent = content === 'initials' ? 'AB' : content === 'icon' ? '👤' : 'IMG';
                 
                 previewContainer.innerHTML = '';
@@ -1088,7 +1088,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     
                     const groupLabel = document.createElement('div');
                     groupLabel.textContent = 'Group Label';
-                    groupLabel.style.cssText = 'font-size: 1rem; font-weight: 600; color: #2c3e50;';
+                    groupLabel.style.cssText = 'font-size: 1rem; font-weight: 600; color: #111111;';
                     groupLabelContainer.appendChild(groupLabel);
                     
                     // Add tooltip to group label if enabled (content === 'tooltip')
@@ -1148,7 +1148,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         width: 20px;
                         height: 20px;
                         cursor: ${disabled ? 'not-allowed' : 'pointer'};
-                        accent-color: ${agentic ? '#9333ea' : '#0176d3'};
+                        accent-color: ${agentic ? '#111111' : '#c4633a'};
                         opacity: ${disabled ? '0.5' : '1'};
                     `;
                     
@@ -1169,7 +1169,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     label.textContent = labelText;
                     label.style.cssText = `
                         font-size: 1rem;
-                        color: ${disabled ? '#9ca3af' : '#2c3e50'};
+                        color: ${disabled ? '#9c9284' : '#111111'};
                     `;
                     labelContainer.appendChild(label);
                     
@@ -1194,7 +1194,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     
                     // Apply agentic styling
                     if (agentic) {
-                        checkbox.style.accentColor = '#9333ea';
+                        checkbox.style.accentColor = '#111111';
                         checkbox.style.filter = 'drop-shadow(0 0 4px rgba(147, 51, 234, 0.5))';
                     }
                     
@@ -1219,11 +1219,11 @@ document.addEventListener('DOMContentLoaded', function() {
                 accordion.style.cssText = `
                     width: 100%;
                     max-width: 600px;
-                    border: 1px solid #e2e8f0;
+                    border: 1px solid #d9d0c2;
                     border-radius: 8px;
                     overflow: hidden;
                     background: white;
-                    ${isAgentic ? 'box-shadow: 0 0 20px rgba(147, 51, 234, 0.3); border-color: #9333ea;' : ''}
+                    ${isAgentic ? 'box-shadow: 0 0 20px rgba(147, 51, 234, 0.3); border-color: #111111;' : ''}
                 `;
                 
                 // Section data (Lucide icon names)
@@ -1260,7 +1260,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     section.className = 'accordion-section';
                     section.setAttribute('data-section-id', sectionData.id);
                     section.style.cssText = `
-                        border-bottom: ${index < sections.length - 1 ? '1px solid #e2e8f0' : 'none'};
+                        border-bottom: ${index < sections.length - 1 ? '1px solid #d9d0c2' : 'none'};
                     `;
                     
                     // Header
@@ -1275,16 +1275,16 @@ document.addEventListener('DOMContentLoaded', function() {
                         align-items: center;
                         justify-content: space-between;
                         padding: 1rem 1.25rem;
-                        background: ${sectionData.expanded ? '#f8fafc' : 'white'};
+                        background: ${sectionData.expanded ? '#ede6da' : 'white'};
                         border: none;
                         cursor: ${isDisabled ? 'not-allowed' : 'pointer'};
                         text-align: left;
                         font-size: 0.9375rem;
                         font-weight: 600;
-                        color: ${isDisabled ? '#94a3b8' : '#1e293b'};
+                        color: ${isDisabled ? '#9c9284' : '#111111'};
                         transition: background 0.2s ease;
                         opacity: ${isDisabled ? '0.6' : '1'};
-                        ${isAgentic ? 'color: #7c3aed;' : ''}
+                        ${isAgentic ? 'color: #8a4527;' : ''}
                     `;
                     
                     // Header left content (chevron + icon + title)
@@ -1297,9 +1297,9 @@ document.addEventListener('DOMContentLoaded', function() {
                     chevron.innerHTML = sectionData.expanded ? '▼' : '▶';
                     chevron.style.cssText = `
                         font-size: 0.625rem;
-                        color: #64748b;
+                        color: #666666;
                         transition: transform 0.2s ease;
-                        ${isAgentic ? 'color: #9333ea;' : ''}
+                        ${isAgentic ? 'color: #111111;' : ''}
                     `;
                     headerLeft.appendChild(chevron);
                     
@@ -1308,7 +1308,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         const iconWrap = document.createElement('span');
                         iconWrap.setAttribute('aria-hidden', 'true');
                         iconWrap.innerHTML = `<i data-lucide="${sectionData.icon}"></i>`;
-                        iconWrap.style.cssText = 'font-size: 1.125rem; width: 1.125rem; height: 1.125rem; display: inline-flex; align-items: center; justify-content: center; color: #64748b;';
+                        iconWrap.style.cssText = 'font-size: 1.125rem; width: 1.125rem; height: 1.125rem; display: inline-flex; align-items: center; justify-content: center; color: #666666;';
                         headerLeft.appendChild(iconWrap);
                     }
                     
@@ -1331,9 +1331,9 @@ document.addEventListener('DOMContentLoaded', function() {
                         overflowBtn.innerHTML = '▾';
                         overflowBtn.style.cssText = `
                             background: none;
-                            border: 1px solid #e2e8f0;
+                            border: 1px solid #d9d0c2;
                             font-size: 0.875rem;
-                            color: #64748b;
+                            color: #666666;
                             cursor: pointer;
                             padding: 0.25rem 0.5rem;
                             border-radius: 4px;
@@ -1352,7 +1352,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             right: 0;
                             margin-top: 0.25rem;
                             background: white;
-                            border: 1px solid #e2e8f0;
+                            border: 1px solid #d9d0c2;
                             border-radius: 6px;
                             box-shadow: 0 4px 12px rgba(0,0,0,0.15);
                             min-width: 120px;
@@ -1372,11 +1372,11 @@ document.addEventListener('DOMContentLoaded', function() {
                                 border: none;
                                 text-align: left;
                                 font-size: 0.8125rem;
-                                color: #334155;
+                                color: #111111;
                                 cursor: pointer;
-                                border-bottom: ${optIndex < 2 ? '1px solid #f1f5f9' : 'none'};
+                                border-bottom: ${optIndex < 2 ? '1px solid #ede6da' : 'none'};
                             `;
-                            menuItem.onmouseenter = () => menuItem.style.background = '#f8fafc';
+                            menuItem.onmouseenter = () => menuItem.style.background = '#ede6da';
                             menuItem.onmouseleave = () => menuItem.style.background = 'white';
                             menuItem.onclick = (e) => {
                                 e.stopPropagation();
@@ -1418,10 +1418,10 @@ document.addEventListener('DOMContentLoaded', function() {
                         display: ${sectionData.expanded ? 'block' : 'none'};
                         padding: 1rem 1.25rem;
                         background: white;
-                        color: #475569;
+                        color: #666666;
                         font-size: 0.875rem;
                         line-height: 1.6;
-                        border-top: 1px solid #e2e8f0;
+                        border-top: 1px solid #d9d0c2;
                     `;
                     
                     // Add content text
@@ -1433,19 +1433,19 @@ document.addEventListener('DOMContentLoaded', function() {
                     // Add nested accordion if toggle is on
                     if (isNested && index === 0) {
                         const nestedContainer = document.createElement('div');
-                        nestedContainer.style.cssText = 'margin-top: 1rem; padding-top: 1rem; border-top: 1px dashed #e2e8f0;';
+                        nestedContainer.style.cssText = 'margin-top: 1rem; padding-top: 1rem; border-top: 1px dashed #d9d0c2;';
                         
                         const nestedLabel = document.createElement('div');
-                        nestedLabel.style.cssText = 'font-size: 0.75rem; color: #94a3b8; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.05em;';
+                        nestedLabel.style.cssText = 'font-size: 0.75rem; color: #9c9284; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.05em;';
                         nestedLabel.textContent = 'Nested Accordion';
                         nestedContainer.appendChild(nestedLabel);
                         
                         const nestedAccordion = document.createElement('div');
                         nestedAccordion.style.cssText = `
-                            border: 1px solid #e2e8f0;
+                            border: 1px solid #d9d0c2;
                             border-radius: 6px;
                             overflow: hidden;
-                            ${isAgentic ? 'border-color: #c4b5fd;' : ''}
+                            ${isAgentic ? 'border-color: #d9a98a;' : ''}
                         `;
                         
                         // Nested sections
@@ -1456,7 +1456,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         
                         nestedSections.forEach((nested, nIndex) => {
                             const nestedSection = document.createElement('div');
-                            nestedSection.style.cssText = `border-bottom: ${nIndex < nestedSections.length - 1 ? '1px solid #e2e8f0' : 'none'};`;
+                            nestedSection.style.cssText = `border-bottom: ${nIndex < nestedSections.length - 1 ? '1px solid #d9d0c2' : 'none'};`;
                             
                             const nestedHeader = document.createElement('button');
                             nestedHeader.style.cssText = `
@@ -1465,16 +1465,16 @@ document.addEventListener('DOMContentLoaded', function() {
                                 align-items: center;
                                 justify-content: space-between;
                                 padding: 0.75rem 1rem;
-                                background: #f8fafc;
+                                background: #ede6da;
                                 border: none;
                                 cursor: pointer;
                                 font-size: 0.8125rem;
                                 font-weight: 500;
-                                color: #334155;
+                                color: #111111;
                             `;
                             const nestedChevron = document.createElement('span');
                             nestedChevron.className = 'nested-accordion-chevron';
-                            nestedChevron.style.cssText = 'font-size: 0.625rem; color: #64748b; margin-right: 0.5rem; flex-shrink: 0;';
+                            nestedChevron.style.cssText = 'font-size: 0.625rem; color: #666666; margin-right: 0.5rem; flex-shrink: 0;';
                             nestedChevron.textContent = nested.expanded ? '▼' : '▶';
                             const nestedTitle = document.createElement('span');
                             nestedTitle.textContent = nested.title;
@@ -1482,7 +1482,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             nestedHeader.appendChild(nestedTitle);
                             
                             const nestedContent = document.createElement('div');
-                            nestedContent.style.cssText = 'display: none; padding: 0.75rem 1rem; font-size: 0.8125rem; color: #64748b;';
+                            nestedContent.style.cssText = 'display: none; padding: 0.75rem 1rem; font-size: 0.8125rem; color: #666666;';
                             nestedContent.textContent = nested.content;
                             
                             nestedHeader.onclick = (e) => {
@@ -1526,20 +1526,20 @@ document.addEventListener('DOMContentLoaded', function() {
                             // Toggle current section
                             contentPanel.style.display = isExpanded ? 'none' : 'block';
                             header.setAttribute('aria-expanded', !isExpanded);
-                            header.style.background = isExpanded ? 'white' : '#f8fafc';
+                            header.style.background = isExpanded ? 'white' : '#ede6da';
                             chevron.innerHTML = isExpanded ? '▶' : '▼';
                         };
                         
                         // Hover effect
                         header.onmouseenter = () => {
                             if (!isDisabled) {
-                                header.style.background = '#f1f5f9';
+                                header.style.background = '#ede6da';
                             }
                         };
                         header.onmouseleave = () => {
                             if (!isDisabled) {
                                 const isExpanded = header.getAttribute('aria-expanded') === 'true';
-                                header.style.background = isExpanded ? '#f8fafc' : 'white';
+                                header.style.background = isExpanded ? '#ede6da' : 'white';
                             }
                         };
                     }
@@ -1554,17 +1554,17 @@ document.addEventListener('DOMContentLoaded', function() {
                 variantIndicator.style.cssText = `
                     margin-top: 1rem;
                     padding: 0.75rem 1rem;
-                    background: ${isAgentic ? 'linear-gradient(135deg, #f3e8ff 0%, #ede9fe 100%)' : '#f8fafc'};
+                    background: ${isAgentic ? 'linear-gradient(135deg, #f1e2d4 0%, #f1e2d4 100%)' : '#ede6da'};
                     border-radius: 6px;
                     font-size: 0.8125rem;
-                    color: ${isAgentic ? '#7c3aed' : '#64748b'};
+                    color: ${isAgentic ? '#8a4527' : '#666666'};
                     display: flex;
                     align-items: center;
                     gap: 0.5rem;
                 `;
                 variantIndicator.innerHTML = `
                     <strong>Behavior:</strong> ${variant === 'single-expand' ? 'Single-expand (one section at a time)' : 'Multi-expand (multiple sections can be open)'}
-                    ${isAgentic ? '<span style="margin-left: auto; background: #9333ea; color: white; padding: 0.125rem 0.5rem; border-radius: 4px; font-size: 0.6875rem; font-weight: 600;">AGENTIC</span>' : ''}
+                    ${isAgentic ? '<span style="margin-left: auto; background: #111111; color: white; padding: 0.125rem 0.5rem; border-radius: 4px; font-size: 0.6875rem; font-weight: 600;">AGENTIC</span>' : ''}
                 `;
                 
                 previewContainer.innerHTML = '';
@@ -1607,10 +1607,10 @@ document.addEventListener('DOMContentLoaded', function() {
                             gap: 0.125rem;
                             font-size: 0.875rem;
                             font-weight: 500;
-                            color: ${isDisabled ? '#94a3b8' : '#1e293b'};
+                            color: ${isDisabled ? '#9c9284' : '#111111'};
                             margin-bottom: ${labelPosition === 'label-above' ? '0.5rem' : '0'};
                             ${labelPosition === 'label-inline' ? 'white-space: nowrap; min-width: 80px;' : ''}
-                            ${isAgentic ? 'color: #7c3aed;' : ''}
+                            ${isAgentic ? 'color: #8a4527;' : ''}
                         `;
                         
                         // Add required indicator TO THE LEFT of label
@@ -1638,7 +1638,7 @@ document.addEventListener('DOMContentLoaded', function() {
                                 display: inline-flex;
                                 align-items: center;
                                 justify-content: center;
-                                color: ${isAgentic ? '#9333ea' : '#64748b'};
+                                color: ${isAgentic ? '#111111' : '#666666'};
                                 border-radius: 50%;
                                 transition: background 0.2s ease, color 0.2s ease;
                                 position: relative;
@@ -1652,7 +1652,7 @@ document.addEventListener('DOMContentLoaded', function() {
                                 bottom: calc(100% + 8px);
                                 left: 50%;
                                 transform: translateX(-50%);
-                                background: #1e293b;
+                                background: #111111;
                                 color: white;
                                 padding: 0.5rem 0.75rem;
                                 border-radius: 6px;
@@ -1674,7 +1674,7 @@ document.addEventListener('DOMContentLoaded', function() {
                                 left: 50%;
                                 transform: translateX(-50%);
                                 border: 6px solid transparent;
-                                border-top-color: #1e293b;
+                                border-top-color: #111111;
                             `;
                             tooltip.appendChild(arrow);
                             
@@ -1682,13 +1682,13 @@ document.addEventListener('DOMContentLoaded', function() {
                             
                             // Show/hide tooltip on hover
                             helpBtn.onmouseenter = () => {
-                                helpBtn.style.color = isAgentic ? '#7c3aed' : '#0176d3';
-                                helpBtn.style.background = isAgentic ? 'rgba(147, 51, 234, 0.1)' : 'rgba(1, 118, 211, 0.1)';
+                                helpBtn.style.color = isAgentic ? '#8a4527' : '#c4633a';
+                                helpBtn.style.background = isAgentic ? 'rgba(147, 51, 234, 0.1)' : 'rgba(196, 99, 58, 0.1)';
                                 tooltip.style.opacity = '1';
                                 tooltip.style.visibility = 'visible';
                             };
                             helpBtn.onmouseleave = () => {
-                                helpBtn.style.color = isAgentic ? '#9333ea' : '#64748b';
+                                helpBtn.style.color = isAgentic ? '#111111' : '#666666';
                                 helpBtn.style.background = 'none';
                                 tooltip.style.opacity = '0';
                                 tooltip.style.visibility = 'hidden';
@@ -1713,10 +1713,10 @@ document.addEventListener('DOMContentLoaded', function() {
                         width: 100%;
                         padding: 0.625rem 0.875rem;
                         font-size: 0.9375rem;
-                        border: 1px solid ${isDisabled ? '#e2e8f0' : isAgentic ? '#9333ea' : '#cbd5e1'};
+                        border: 1px solid ${isDisabled ? '#d9d0c2' : isAgentic ? '#111111' : '#c7bdae'};
                         border-radius: 6px;
-                        background: ${isDisabled ? '#f8fafc' : 'white'};
-                        color: ${isDisabled ? '#94a3b8' : '#1e293b'};
+                        background: ${isDisabled ? '#ede6da' : 'white'};
+                        color: ${isDisabled ? '#9c9284' : '#111111'};
                         outline: none;
                         transition: border-color 0.2s ease, box-shadow 0.2s ease;
                         ${isAgentic ? 'box-shadow: 0 0 0 3px rgba(147, 51, 234, 0.1);' : ''}
@@ -1725,13 +1725,13 @@ document.addEventListener('DOMContentLoaded', function() {
                     // Add focus styles
                     if (!isDisabled) {
                         input.onfocus = () => {
-                            input.style.borderColor = isAgentic ? '#7c3aed' : '#0176d3';
+                            input.style.borderColor = isAgentic ? '#8a4527' : '#c4633a';
                             input.style.boxShadow = isAgentic 
                                 ? '0 0 0 3px rgba(147, 51, 234, 0.2)' 
-                                : '0 0 0 3px rgba(1, 118, 211, 0.1)';
+                                : '0 0 0 3px rgba(196, 99, 58, 0.1)';
                         };
                         input.onblur = () => {
-                            input.style.borderColor = isAgentic ? '#9333ea' : '#cbd5e1';
+                            input.style.borderColor = isAgentic ? '#111111' : '#c7bdae';
                             input.style.boxShadow = isAgentic ? '0 0 0 3px rgba(147, 51, 234, 0.1)' : 'none';
                         };
                     }
@@ -1743,7 +1743,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         const supportText = document.createElement('div');
                         supportText.style.cssText = `
                             font-size: 0.75rem;
-                            color: #64748b;
+                            color: #666666;
                             margin-top: 0.375rem;
                             display: flex;
                             align-items: center;
@@ -1751,7 +1751,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         `;
                         if (hasSupportTextIcon) {
                             const iconSpan = document.createElement('span');
-                            iconSpan.style.cssText = 'display: inline-flex; align-items: center; color: #0176d3;';
+                            iconSpan.style.cssText = 'display: inline-flex; align-items: center; color: #c4633a;';
                             iconSpan.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>';
                             supportText.appendChild(iconSpan);
                         }
@@ -1776,10 +1776,10 @@ document.addEventListener('DOMContentLoaded', function() {
                     groupLabel.style.cssText = `
                         font-size: 1rem;
                         font-weight: 600;
-                        color: ${isAgentic ? '#7c3aed' : '#1e293b'};
+                        color: ${isAgentic ? '#8a4527' : '#111111'};
                         margin-bottom: 1rem;
                         padding-bottom: 0.5rem;
-                        border-bottom: 2px solid ${isAgentic ? '#9333ea' : '#e2e8f0'};
+                        border-bottom: 2px solid ${isAgentic ? '#111111' : '#d9d0c2'};
                         display: flex;
                         align-items: center;
                         gap: 0.25rem;
@@ -1809,7 +1809,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             display: inline-flex;
                             align-items: center;
                             justify-content: center;
-                            color: ${isAgentic ? '#9333ea' : '#64748b'};
+                            color: ${isAgentic ? '#111111' : '#666666'};
                             border-radius: 50%;
                             transition: background 0.2s ease, color 0.2s ease;
                             position: relative;
@@ -1822,7 +1822,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             bottom: calc(100% + 8px);
                             left: 50%;
                             transform: translateX(-50%);
-                            background: #1e293b;
+                            background: #111111;
                             color: white;
                             padding: 0.5rem 0.75rem;
                             border-radius: 6px;
@@ -1843,19 +1843,19 @@ document.addEventListener('DOMContentLoaded', function() {
                             left: 50%;
                             transform: translateX(-50%);
                             border: 6px solid transparent;
-                            border-top-color: #1e293b;
+                            border-top-color: #111111;
                         `;
                         tooltip.appendChild(arrow);
                         helpBtn.appendChild(tooltip);
                         
                         helpBtn.onmouseenter = () => {
-                            helpBtn.style.color = isAgentic ? '#7c3aed' : '#0176d3';
-                            helpBtn.style.background = isAgentic ? 'rgba(147, 51, 234, 0.1)' : 'rgba(1, 118, 211, 0.1)';
+                            helpBtn.style.color = isAgentic ? '#8a4527' : '#c4633a';
+                            helpBtn.style.background = isAgentic ? 'rgba(147, 51, 234, 0.1)' : 'rgba(196, 99, 58, 0.1)';
                             tooltip.style.opacity = '1';
                             tooltip.style.visibility = 'visible';
                         };
                         helpBtn.onmouseleave = () => {
-                            helpBtn.style.color = isAgentic ? '#9333ea' : '#64748b';
+                            helpBtn.style.color = isAgentic ? '#111111' : '#666666';
                             helpBtn.style.background = 'none';
                             tooltip.style.opacity = '0';
                             tooltip.style.visibility = 'hidden';
@@ -1891,10 +1891,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 indicator.style.cssText = `
                     margin-top: 1.5rem;
                     padding: 0.75rem 1rem;
-                    background: ${isAgentic ? 'linear-gradient(135deg, #f3e8ff 0%, #ede9fe 100%)' : '#f8fafc'};
+                    background: ${isAgentic ? 'linear-gradient(135deg, #f1e2d4 0%, #f1e2d4 100%)' : '#ede6da'};
                     border-radius: 6px;
                     font-size: 0.8125rem;
-                    color: ${isAgentic ? '#7c3aed' : '#64748b'};
+                    color: ${isAgentic ? '#8a4527' : '#666666'};
                     display: flex;
                     flex-wrap: wrap;
                     align-items: center;
@@ -1904,11 +1904,11 @@ document.addEventListener('DOMContentLoaded', function() {
                 let indicatorHTML = `<strong>Variant:</strong> ${variant || 'single'}`;
                 indicatorHTML += ` | <strong>Type:</strong> ${variant === 'group' ? 'mixed' : (content || 'text')}`;
                 indicatorHTML += ` | <strong>Label:</strong> ${labelPosition.replace('label-', '')}`;
-                if (hasHelp) indicatorHTML += ' | <span style="color: #0176d3;">+ help</span>';
-                if (hasSupportText) indicatorHTML += hasSupportTextIcon ? ' | <span style="color: #0176d3;">+ support-text + icon</span>' : ' | <span style="color: #0176d3;">+ support-text</span>';
+                if (hasHelp) indicatorHTML += ' | <span style="color: #c4633a;">+ help</span>';
+                if (hasSupportText) indicatorHTML += hasSupportTextIcon ? ' | <span style="color: #c4633a;">+ support-text + icon</span>' : ' | <span style="color: #c4633a;">+ support-text</span>';
                 if (isRequired) indicatorHTML += ' | <span style="color: #ba0517;">required</span>';
-                if (isDisabled) indicatorHTML += ' | <span style="color: #94a3b8;">disabled</span>';
-                if (isAgentic) indicatorHTML += '<span style="margin-left: auto; background: #9333ea; color: white; padding: 0.125rem 0.5rem; border-radius: 4px; font-size: 0.6875rem; font-weight: 600;">AGENTIC</span>';
+                if (isDisabled) indicatorHTML += ' | <span style="color: #9c9284;">disabled</span>';
+                if (isAgentic) indicatorHTML += '<span style="margin-left: auto; background: #111111; color: white; padding: 0.125rem 0.5rem; border-radius: 4px; font-size: 0.6875rem; font-weight: 600;">AGENTIC</span>';
                 
                 indicator.innerHTML = indicatorHTML;
                 
@@ -1940,12 +1940,12 @@ document.addEventListener('DOMContentLoaded', function() {
                 
                 // Style configurations
                 const styleConfig = {
-                    'neutral': { bg: '#ffffff', border: '#e2e8f0', text: '#1e293b', headerBg: '#f8fafc' },
-                    'brand': { bg: '#ffffff', border: '#0176d3', text: '#1e293b', headerBg: '#f0f7ff' },
-                    'error': { bg: '#ffffff', border: '#ba0517', text: '#1e293b', headerBg: '#fef2f2' },
-                    'warning': { bg: '#ffffff', border: '#f59e0b', text: '#1e293b', headerBg: '#fffbeb' },
-                    'dark': { bg: '#1e293b', border: '#334155', text: '#ffffff', headerBg: '#334155' },
-                    'feature': { bg: '#0176d3', border: '#0176d3', text: '#ffffff', headerBg: 'rgba(255,255,255,0.1)' }
+                    'neutral': { bg: '#ffffff', border: '#d9d0c2', text: '#111111', headerBg: '#ede6da' },
+                    'brand': { bg: '#ffffff', border: '#c4633a', text: '#111111', headerBg: '#faf3ea' },
+                    'error': { bg: '#ffffff', border: '#ba0517', text: '#111111', headerBg: '#fef2f2' },
+                    'warning': { bg: '#ffffff', border: '#f59e0b', text: '#111111', headerBg: '#fffbeb' },
+                    'dark': { bg: '#111111', border: '#111111', text: '#ffffff', headerBg: '#111111' },
+                    'feature': { bg: '#c4633a', border: '#c4633a', text: '#ffffff', headerBg: 'rgba(255,255,255,0.1)' }
                 };
                 const config = styleConfig[style] || styleConfig['neutral'];
                 
@@ -1966,7 +1966,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 const trigger = document.createElement('button');
                 trigger.style.cssText = `
                     padding: 0.75rem 1.5rem;
-                    background: #0176d3;
+                    background: #c4633a;
                     color: white;
                     border: none;
                     border-radius: 6px;
@@ -1975,8 +1975,8 @@ document.addEventListener('DOMContentLoaded', function() {
                     transition: background 0.2s ease;
                 `;
                 trigger.textContent = 'Trigger Element';
-                trigger.onmouseenter = () => trigger.style.background = '#014486';
-                trigger.onmouseleave = () => trigger.style.background = '#0176d3';
+                trigger.onmouseenter = () => trigger.style.background = '#8a4527';
+                trigger.onmouseleave = () => trigger.style.background = '#c4633a';
                 
                 // Create popover wrapper (for nubbin positioning)
                 const popoverWrapper = document.createElement('div');
@@ -2001,7 +2001,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 if (variant === 'standard') {
                     const nubbin = document.createElement('div');
                     const nubbinSize = 12;
-                    const nubbinColor = style === 'dark' ? '#1e293b' : style === 'feature' ? '#0176d3' : '#ffffff';
+                    const nubbinColor = style === 'dark' ? '#111111' : style === 'feature' ? '#c4633a' : '#ffffff';
                     
                     let nubbinStyles = `
                         position: absolute;
@@ -2137,7 +2137,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     header.style.cssText = `
                         padding: ${showBadge ? '0.5rem' : '1rem'} 1.25rem 1rem 1.25rem;
                         background: ${config.headerBg};
-                        ${showBody || showFooter ? 'border-bottom: 1px solid ' + (style === 'dark' || style === 'feature' ? 'rgba(255,255,255,0.1)' : '#e2e8f0') + ';' : ''}
+                        ${showBody || showFooter ? 'border-bottom: 1px solid ' + (style === 'dark' || style === 'feature' ? 'rgba(255,255,255,0.1)' : '#d9d0c2') + ';' : ''}
                         display: flex;
                         align-items: center;
                         justify-content: space-between;
@@ -2209,7 +2209,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             align-items: center;
                             justify-content: center;
                             cursor: grab;
-                            border-left: 1px solid ${style === 'dark' || style === 'feature' ? 'rgba(255,255,255,0.1)' : '#e2e8f0'};
+                            border-left: 1px solid ${style === 'dark' || style === 'feature' ? 'rgba(255,255,255,0.1)' : '#d9d0c2'};
                         `;
                         
                         const gripperDotsContainer = document.createElement('div');
@@ -2225,7 +2225,7 @@ document.addEventListener('DOMContentLoaded', function() {
                                     width: 4px;
                                     height: 4px;
                                     border-radius: 50%;
-                                    background: ${style === 'dark' || style === 'feature' ? 'rgba(255,255,255,0.4)' : '#94a3b8'};
+                                    background: ${style === 'dark' || style === 'feature' ? 'rgba(255,255,255,0.4)' : '#9c9284'};
                                 `;
                                 column.appendChild(dot);
                             }
@@ -2245,7 +2245,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     footer.style.cssText = `
                         padding: 0.75rem 1.25rem;
                         background: ${config.headerBg};
-                        border-top: 1px solid ${style === 'dark' || style === 'feature' ? 'rgba(255,255,255,0.1)' : '#e2e8f0'};
+                        border-top: 1px solid ${style === 'dark' || style === 'feature' ? 'rgba(255,255,255,0.1)' : '#d9d0c2'};
                         display: flex;
                         justify-content: flex-end;
                         gap: 0.5rem;
@@ -2255,7 +2255,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     cancelBtn.style.cssText = `
                         padding: 0.5rem 1rem;
                         background: transparent;
-                        border: 1px solid ${style === 'dark' || style === 'feature' ? 'rgba(255,255,255,0.3)' : '#cbd5e1'};
+                        border: 1px solid ${style === 'dark' || style === 'feature' ? 'rgba(255,255,255,0.3)' : '#c7bdae'};
                         border-radius: 4px;
                         color: ${config.text};
                         font-size: 0.875rem;
@@ -2263,12 +2263,12 @@ document.addEventListener('DOMContentLoaded', function() {
                         transition: background 0.2s ease;
                     `;
                     cancelBtn.textContent = 'Cancel';
-                    cancelBtn.onmouseenter = () => cancelBtn.style.background = style === 'dark' || style === 'feature' ? 'rgba(255,255,255,0.1)' : '#f1f5f9';
+                    cancelBtn.onmouseenter = () => cancelBtn.style.background = style === 'dark' || style === 'feature' ? 'rgba(255,255,255,0.1)' : '#ede6da';
                     cancelBtn.onmouseleave = () => cancelBtn.style.background = 'transparent';
                     footer.appendChild(cancelBtn);
                     
                     const confirmBtn = document.createElement('button');
-                    const confirmBg = style === 'error' ? '#ba0517' : style === 'warning' ? '#f59e0b' : style === 'feature' ? 'rgba(255,255,255,0.2)' : '#0176d3';
+                    const confirmBg = style === 'error' ? '#ba0517' : style === 'warning' ? '#f59e0b' : style === 'feature' ? 'rgba(255,255,255,0.2)' : '#c4633a';
                     confirmBtn.style.cssText = `
                         padding: 0.5rem 1rem;
                         background: ${confirmBg};
@@ -2291,7 +2291,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 // If nothing selected, show a placeholder
                 if (!showHeader && !showBody && !showFooter && !showBadge && !showGripper) {
                     const placeholder = document.createElement('div');
-                    placeholder.style.cssText = 'padding: 2rem; text-align: center; color: #64748b; font-size: 0.875rem;';
+                    placeholder.style.cssText = 'padding: 2rem; text-align: center; color: #666666; font-size: 0.875rem;';
                     placeholder.textContent = 'Select content options to preview';
                     popover.appendChild(placeholder);
                 }
@@ -2303,7 +2303,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 
                 // Info label
                 const infoLabel = document.createElement('div');
-                infoLabel.style.cssText = 'font-size: 0.75rem; color: #64748b; text-align: center; margin-top: 0.5rem;';
+                infoLabel.style.cssText = 'font-size: 0.75rem; color: #666666; text-align: center; margin-top: 0.5rem;';
                 const contentList = selectedContent.length > 0 ? selectedContent.join(', ') : 'none';
                 infoLabel.innerHTML = `<strong>Variant:</strong> ${variant} &nbsp;|&nbsp; <strong>Style:</strong> ${style} &nbsp;|&nbsp; <strong>Size:</strong> ${size?.split(' ')[0] || 'medium'}${variant === 'standard' ? ' &nbsp;|&nbsp; <strong>Nubbin:</strong> ' + nubbinPosition : ''} &nbsp;|&nbsp; <strong>Content:</strong> ${contentList}`;
                 wrapper.appendChild(infoLabel);
@@ -2317,7 +2317,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 
                 const preview = document.createElement('div');
                 preview.className = 'preview-placeholder';
-                preview.style.cssText = 'padding: 2rem; background: #f8f9fa; border: 2px dashed #cbd5e1; border-radius: 8px; text-align: center; color: #64748b;';
+                preview.style.cssText = 'padding: 2rem; background: #ede6da; border: 2px dashed #c7bdae; border-radius: 8px; text-align: center; color: #666666;';
                 preview.textContent = 'Preview not available for this component type';
                 
                 previewContainer.innerHTML = '';
@@ -2326,7 +2326,7 @@ document.addEventListener('DOMContentLoaded', function() {
         };
         
         // Generate preview button click
-        generateCodeBtn.addEventListener('click', generateLWCCode);
+        generateCodeBtn.addEventListener('click', generatePreview);
         
         // Add event listeners to toggles to regenerate preview when changed
         const disabledToggle = document.getElementById('toggle-disabled');
@@ -2338,7 +2338,7 @@ document.addEventListener('DOMContentLoaded', function() {
             disabledToggle.addEventListener('change', function() {
                 // Only regenerate if preview section is already visible
                 if (codeBlockSection.style.display !== 'none') {
-                    generateLWCCode();
+                    generatePreview();
                 }
             });
         }
@@ -2347,7 +2347,7 @@ document.addEventListener('DOMContentLoaded', function() {
             agenticToggle.addEventListener('change', function() {
                 // Only regenerate if preview section is already visible
                 if (codeBlockSection.style.display !== 'none') {
-                    generateLWCCode();
+                    generatePreview();
                 }
             });
         }
@@ -2356,7 +2356,7 @@ document.addEventListener('DOMContentLoaded', function() {
             selectedToggle.addEventListener('change', function() {
                 // Only regenerate if preview section is already visible
                 if (codeBlockSection.style.display !== 'none') {
-                    generateLWCCode();
+                    generatePreview();
                 }
             });
         }
@@ -2365,7 +2365,7 @@ document.addEventListener('DOMContentLoaded', function() {
             requiredToggle.addEventListener('change', function() {
                 // Only regenerate if preview section is already visible
                 if (codeBlockSection.style.display !== 'none') {
-                    generateLWCCode();
+                    generatePreview();
                 }
             });
         }
@@ -2378,7 +2378,7 @@ document.addEventListener('DOMContentLoaded', function() {
         if (iconToggle) {
             iconToggle.addEventListener('change', function() {
                 if (codeBlockSection.style.display !== 'none') {
-                    generateLWCCode();
+                    generatePreview();
                 }
             });
         }
@@ -2386,7 +2386,7 @@ document.addEventListener('DOMContentLoaded', function() {
         if (overflowMenuToggle) {
             overflowMenuToggle.addEventListener('change', function() {
                 if (codeBlockSection.style.display !== 'none') {
-                    generateLWCCode();
+                    generatePreview();
                 }
             });
         }
@@ -2394,7 +2394,7 @@ document.addEventListener('DOMContentLoaded', function() {
         if (nestedToggle) {
             nestedToggle.addEventListener('change', function() {
                 if (codeBlockSection.style.display !== 'none') {
-                    generateLWCCode();
+                    generatePreview();
                 }
             });
         }
@@ -2407,7 +2407,7 @@ document.addEventListener('DOMContentLoaded', function() {
         if (helpToggle) {
             helpToggle.addEventListener('change', function() {
                 if (codeBlockSection.style.display !== 'none') {
-                    generateLWCCode();
+                    generatePreview();
                 }
             });
         }
@@ -2415,7 +2415,7 @@ document.addEventListener('DOMContentLoaded', function() {
         if (supportTextToggle) {
             supportTextToggle.addEventListener('change', function() {
                 if (codeBlockSection.style.display !== 'none') {
-                    generateLWCCode();
+                    generatePreview();
                 }
             });
         }
@@ -2424,7 +2424,7 @@ document.addEventListener('DOMContentLoaded', function() {
         if (supportTextIconToggle) {
             supportTextIconToggle.addEventListener('change', function() {
                 if (codeBlockSection.style.display !== 'none') {
-                    generateLWCCode();
+                    generatePreview();
                 }
             });
         }
@@ -2432,7 +2432,7 @@ document.addEventListener('DOMContentLoaded', function() {
         labelPositionRadios.forEach(radio => {
             radio.addEventListener('change', function() {
                 if (codeBlockSection.style.display !== 'none') {
-                    generateLWCCode();
+                    generatePreview();
                 }
             });
         });
@@ -2442,7 +2442,7 @@ document.addEventListener('DOMContentLoaded', function() {
         allRadios.forEach(radio => {
             radio.addEventListener('change', function() {
                 if (codeBlockSection.style.display !== 'none') {
-                    generateLWCCode();
+                    generatePreview();
                 }
             });
         });
@@ -2452,7 +2452,7 @@ document.addEventListener('DOMContentLoaded', function() {
         allCheckboxes.forEach(checkbox => {
             checkbox.addEventListener('change', function() {
                 if (codeBlockSection.style.display !== 'none') {
-                    generateLWCCode();
+                    generatePreview();
                 }
             });
         });

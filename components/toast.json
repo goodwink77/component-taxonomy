@@ -67,8 +67,8 @@
     },
     "context": {
       "themes": [
-        "cosmos",
-        "lightning-blue"
+        "default",
+        "legacy"
       ],
       "modes": [
         "light",
